@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>PROTOCOLO 6 MESES — Barra Fixa • Halteres 12kg • Corrida 5K</title>
+
+  <!-- PWA & Mobile App Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Protocolo 6M" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link id="pwa-manifest" rel="manifest" href='data:application/manifest+json,{"name":"Protocolo 6 Meses","short_name":"Treino 6M","start_url":"./","display":"standalone","orientation":"portrait","background_color":"#0b0f19","theme_color":"#0b0f19"}' />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0f19'/%3E%3Cpath d='M36 8L14 36h16l-2 20 22-28H34l2-20z' fill='%2310B981'/%3E%3C/svg%3E" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0f19'/%3E%3Cpath d='M36 8L14 36h16l-2 20 22-28H34l2-20z' fill='%2310B981'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            bg: '#0B1120',
+            card: '#131C31',
+            border: '#1E2D4A'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #0b0f19;
+      color: #F1F5F9;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+      user-select: none;
+      -webkit-user-select: none;
+      padding-bottom: max(120px, calc(104px + env(safe-area-inset-bottom)));
+    }
+    .pwa-header {
+      padding-top: max(12px, env(safe-area-inset-top));
+    }
+    .pwa-bottom-bar {
+      bottom: max(12px, env(safe-area-inset-bottom));
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .glass-card {
+      background: linear-gradient(180deg, #131C31 0%, #0F172A 100%);
+      border: 1px solid #1E2D4A;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .canvas-stage {
+      background: radial-gradient(circle at 50% 35%, #1A2847 0%, #0A101F 100%);
+      border: 1px solid #243554;
+    }
+    .set-btn {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .set-btn.done {
+      background: #10B981;
+      border-color: #10B981;
+      color: #05261C;
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.42);
+    }
+    #toast { transition: transform 0.25s ease, opacity 0.25s ease; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-300">
+
+  <!-- Top Sticky Header -->
+  <header class="pwa-header sticky top-0 z-30 bg-[#0b0f19]/95 backdrop-blur-md border-b border-[#1E2D4A]">
+    <div class="max-w-3xl mx-auto px-4 pb-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-sky-400 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
+          <svg class="w-5 h-5 text-[#0B1120]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="installAppBtn" onclick="triggerInstallPrompt()" class="hidden px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/25 text-[11px] font-extrabold transition">
+          ⬇ Instalar App
+        </button>
+        <div class="px-2.5 py-1.5 rounded-xl bg-[#131C31] border border-[#1E2D4A] flex items-center gap-1.5 shrink-0">
+          <span class="text-amber-400 text-xs">🔥</span>
+          <span id="streakCount" class="text-xs font-black text-white tabular-nums">0</span>
+          <span class="text-[10px] text-slate-400 hidden sm:inline font-semibold">treinos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-3xl mx-auto px-4 pb-2.5 flex gap-1.5 overflow-x-auto no-scrollbar">
+      <button onclick="switchTab('today')" data-tab="today" class="tab-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all bg-emerald-500 text-[#0B1120]">
+        Treino do Dia
+      </button>
+      <button onclick="switchTab('schedule')" data-tab="schedule" class="tab-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
+        Cronograma
+      </button>
+      <button onclick="switchTab('running')" data-tab="running" class="tab-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
+        Corrida 5km
+      </button>
+      <button onclick="switchTab('goals')" data-tab="goals" class="tab-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
+        Metas &amp; Evolução
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
+
+    <!-- ==================== TAB 1: TREINO DO DIA ==================== -->
+    <section id="tab-today" class="tab-panel space-y-4">
+
+      <!-- Quick Pill Switcher + Auto-Detected Day -->
+      <div class="glass-card rounded-2xl p-3 space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Acesso Rápido</span>
+          <span id="todayBadge" class="text-[11px] font-bold text-emerald-400"></span>
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          <button onclick="quickSwitch('A')" id="pill-A" class="quick-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all shrink-0">Treino A</button>
+          <button onclick="quickSwitch('B')" id="pill-B" class="quick-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all shrink-0">Treino B</button>
+          <button onclick="quickSwitch('RUN')" id="pill-RUN" class="quick-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all shrink-0">Corrida 5K</button>
+          <button onclick="scrollToVacuum()" id="pill-VAC" class="quick-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border border-sky-500/40 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20 transition-all shrink-0">Vacuum</button>
+        </div>
+      </div>
+
+      <!-- Daily Stomach Vacuum Card -->
+      <div id="vacuumCard" class="glass-card rounded-2xl p-4 border-l-4 border-l-sky-400">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-32 h-24 rounded-xl canvas-stage shrink-0 overflow-hidden relative">
+              <canvas id="canvas-stomach_vacuum" class="w-full h-full block"></canvas>
+            </div>
+            <div>
+              <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-400 text-[10px] font-extrabold uppercase tracking-wider">Matinal • Em Jejum</span>
+              <h2 class="text-sm sm:text-base font-extrabold text-white mt-1">Stomach Vacuum (4 × 25s)</h2>
+              <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">Inspirar 4s → Expirar tudo 4s → Sugar umbigo 25s → Relaxar 10s.</p>
+            </div>
+          </div>
+
+          <div class="flex sm:flex-col items-center justify-between sm:items-end gap-2 bg-[#0B1120]/80 p-2.5 rounded-xl border border-[#1E2D4A] min-w-[155px]">
+            <div class="text-left sm:text-right">
+              <div id="vacuumPhase" class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Pronto</div>
+              <div id="vacuumClock" class="text-xl font-black tabular-nums text-white leading-tight">00:25</div>
+            </div>
+            <button id="vacuumBtn" onclick="toggleVacuumTimer()" class="px-3.5 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-[#0B1120] text-xs font-black transition">
+              Iniciar Guia
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-[#1E2D4A] flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs text-slate-400 font-semibold">Séries matinais:</span>
+          <div id="vacuumSets" class="flex items-center gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Workout Header & Progress Bar -->
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span id="dayTypeTag" class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider mb-1.5"></span>
+            <h2 id="dayTitle" class="text-lg sm:text-xl font-black text-white"></h2>
+            <p id="daySubtitle" class="text-xs text-slate-400 mt-0.5"></p>
+          </div>
+          <div class="text-right shrink-0">
+            <div id="dayProgressText" class="text-lg font-black text-emerald-400 tabular-nums">0%</div>
+            <div class="text-[10px] text-slate-400 font-semibold">Concluído</div>
+          </div>
+        </div>
+        <div class="mt-3 w-full h-2.5 bg-[#0B1120] rounded-full overflow-hidden border border-[#1E2D4A]">
+          <div id="dayProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Exercise Cards -->
+      <div id="exerciseContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 2: CRONOGRAMA ==================== -->
+    <section id="tab-schedule" class="tab-panel hidden space-y-4">
+      <div class="glass-card rounded-2xl p-4">
+        <h2 class="text-base font-black text-white">Cronograma Semanal Fixo</h2>
+        <p class="text-xs text-slate-400 mt-1">Rotina repetitiva de 6 meses. Toque em qualquer dia para abrir o treino.</p>
+        <div id="scheduleList" class="mt-4 space-y-2.5"></div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 space-y-2.5">
+        <h3 class="text-xs font-black text-emerald-400 uppercase tracking-wider">Regras de Progressão (Halteres até 12kg)</h3>
+        <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+          <li class="flex gap-2"><span class="text-emerald-400 font-black">1.</span><span><strong>Cadência controlada:</strong> Desça em 3 segundos, pause 1 segundo no ponto de maior alongamento e suba firme.</span></li>
+          <li class="flex gap-2"><span class="text-emerald-400 font-black">2.</span><span><strong>Descanso progressivo:</strong> Meses 1–2: 90s; Meses 3–4: 60s; Meses 5–6: 45s.</span></li>
+          <li class="flex gap-2"><span class="text-emerald-400 font-black">3.</span><span><strong>Pernas unilaterais:</strong> Búlgaro, Afundo e Panturrilha unilateral dobram a carga efetiva dos seus halteres de 12kg.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CORRIDA 5KM ==================== -->
+    <section id="tab-running" class="tab-panel hidden space-y-4">
+      <div class="glass-card rounded-2xl p-4 border-t-4 border-t-amber-500">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 text-[10px] font-extrabold uppercase tracking-wider">Quarta-Feira • Progressão 5K</span>
+            <h2 class="text-lg font-black text-white mt-1">Rumo ao Pace 5:00 / km</h2>
+            <p class="text-xs text-slate-400">Alterne Semana Ímpar (tiros) e Semana Par (5 km contínuos).</p>
+          </div>
+          <div class="flex bg-[#0B1120] p-1 rounded-xl border border-[#1E2D4A] self-start">
+            <button id="btnWeekOdd" onclick="setRunWeek('odd')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-[#0B1120] transition">Semana Ímpar</button>
+            <button id="btnWeekEven" onclick="setRunWeek('even')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">Semana Par</button>
+          </div>
+        </div>
+
+        <!-- Running Canvas -->
+        <div class="canvas-stage rounded-2xl overflow-hidden relative h-48 mb-4">
+          <canvas id="canvas-corrida_5k" class="w-full h-full block"></canvas>
+          <div class="absolute top-2.5 right-2.5 flex gap-1.5">
+            <button onclick="toggleAnimPlay('corrida_5k')" id="play-corrida_5k" class="px-2.5 py-1 rounded-lg bg-[#0B1120]/85 border border-[#1E2D4A] text-[11px] font-bold text-white">⏸ Pausar</button>
+            <button onclick="toggleAnimSpeed('corrida_5k')" id="speed-corrida_5k" class="px-2.5 py-1 rounded-lg bg-[#0B1120]/85 border border-[#1E2D4A] text-[11px] font-bold text-amber-400">1.0x</button>
+          </div>
+          <div class="absolute bottom-2.5 left-3 text-[11px] font-bold text-amber-400 bg-[#0B1120]/85 px-2.5 py-1 rounded-lg border border-[#1E2D4A]">
+            Cadência alvo: 170–180 passos/min
+          </div>
+        </div>
+
+        <!-- Odd Week -->
+        <div id="runWeekOdd" class="space-y-4">
+          <div class="bg-[#0B1120] rounded-xl p-3.5 border border-[#1E2D4A]">
+            <h3 class="text-sm font-extrabold text-amber-400">Tiros 8× (1m30s forte / 1m30s leve)</h3>
+            <ul class="text-xs text-slate-300 mt-2 space-y-1.5">
+              <li>• <strong>Aquecimento:</strong> 5 min de trote leve.</li>
+              <li>• <strong>Bloco Principal:</strong> <strong>8 tiros de 1m30s</strong> em ritmo forte (pace 5:00–5:20/km).</li>
+              <li>• <strong>Recuperação:</strong> <strong>1m30s</strong> andando ou trotando leve entre tiros.</li>
+            </ul>
+          </div>
+
+          <div class="bg-gradient-to-br from-[#131C31] to-[#0E1629] rounded-2xl p-4 border border-amber-500/30">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Timer Intervalado (8 Tiros)</span>
+              <span id="intervalRound" class="text-xs font-bold text-slate-300">Aquec.</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 my-2 flex-wrap">
+              <div>
+                <div id="intervalPhaseLabel" class="text-xs font-bold text-emerald-400 uppercase">Aquecimento (5:00)</div>
+                <div id="intervalClock" class="text-4xl font-black tabular-nums text-white tracking-tight">05:00</div>
+              </div>
+              <div class="flex gap-2">
+                <button id="intervalStartBtn" onclick="toggleIntervalTimer()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0B1120] text-xs font-black transition">Iniciar</button>
+                <button onclick="skipIntervalPhase()" class="px-3 py-2.5 rounded-xl bg-[#0B1120] border border-[#1E2D4A] text-slate-300 hover:text-white text-xs font-bold">Pular ⏭</button>
+                <button onclick="resetIntervalTimer()" class="px-3 py-2.5 rounded-xl bg-[#0B1120] border border-[#1E2D4A] text-slate-400 hover:text-white text-xs font-bold">↺</button>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-[#0B1120] rounded-full overflow-hidden mt-3">
+              <div id="intervalProgressBar" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Even Week -->
+        <div id="runWeekEven" class="hidden space-y-3">
+          <div class="bg-[#0B1120] rounded-xl p-4 border border-[#1E2D4A]">
+            <h3 class="text-sm font-extrabold text-amber-400">5 km Contínuos (Progressão 7:30 → 5:00/km)</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              Mantenha ritmo constante do início ao fim, reduzindo de <strong>10 a 15 segundos por km</strong> a cada mês.
+            </p>
+            <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+              <div class="p-2.5 rounded-xl bg-[#131C31] border border-[#1E2D4A]">
+                <div class="text-[10px] text-slate-400 font-bold">MÊS 1</div>
+                <div class="text-sm font-black text-white mt-0.5">6:45–7:00</div>
+                <div class="text-[10px] text-slate-400">~34 min</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#131C31] border border-[#1E2D4A]">
+                <div class="text-[10px] text-slate-400 font-bold">MÊS 3</div>
+                <div class="text-sm font-black text-sky-400 mt-0.5">5:45–6:00</div>
+                <div class="text-[10px] text-slate-400">~29 min</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#131C31] border border-amber-500/40">
+                <div class="text-[10px] text-amber-400 font-bold">MÊS 6</div>
+                <div class="text-sm font-black text-amber-400 mt-0.5">5:00–5:20</div>
+                <div class="text-[10px] text-slate-400">~25 min</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: METAS & EVOLUÇÃO ==================== -->
+    <section id="tab-goals" class="tab-panel hidden space-y-4">
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-white">Evolução do Pace (7:30 → 5:00/km)</h2>
+            <p class="text-[11px] text-slate-400">Base inicial: 7:30/km • Meta final: 5:00/km</p>
+          </div>
+          <span id="bestPaceBadge" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 text-xs font-black">Sem registro</span>
+        </div>
+        <div class="w-full h-3 bg-[#0B1120] rounded-full overflow-hidden border border-[#1E2D4A] mt-2">
+          <div id="paceGoalBar" class="h-full bg-gradient-to-r from-amber-500 via-sky-400 to-emerald-500 transition-all duration-500" style="width: 5%"></div>
+        </div>
+        <div class="flex justify-between text-[10px] font-bold text-slate-400 mt-1.5">
+          <span>7:30/km</span>
+          <span>6:15/km</span>
+          <span class="text-emerald-400">5:00/km (Meta)</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="glass-card rounded-2xl p-4 border-t-2 border-t-sky-400">
+          <span class="text-[10px] font-black uppercase tracking-wider text-sky-400">Meta 1 Mês</span>
+          <h3 class="text-sm font-extrabold text-white mt-1">Adaptação &amp; Desinchaço</h3>
+          <ul class="text-xs text-slate-400 mt-2 space-y-1.5">
+            <li>• Menos projeção abdominal (Vacuum + postura).</li>
+            <li>• Peito e braços firmes; barra fixa sobe rápido.</li>
+            <li>• <strong class="text-white">Pace 5K:</strong> 6:45 – 7:00/km.</li>
+          </ul>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border-t-2 border-t-emerald-400">
+          <span class="text-[10px] font-black uppercase tracking-wider text-emerald-400">Meta 3 Meses</span>
+          <h3 class="text-sm font-extrabold text-white mt-1">Queima Gordura Visceral</h3>
+          <ul class="text-xs text-slate-400 mt-2 space-y-1.5">
+            <li>• Queda forte da gordura visceral; gomos surgindo.</li>
+            <li>• Domínio dos halteres 12kg (descida 3s).</li>
+            <li>• <strong class="text-white">Pace 5K:</strong> 5:45 – 6:00/km.</li>
+          </ul>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border-t-2 border-t-amber-400">
+          <span class="text-[10px] font-black uppercase tracking-wider text-amber-400">Meta 6 Meses</span>
+          <h3 class="text-sm font-extrabold text-white mt-1">Abdômen Rígido &amp; Pace 5</h3>
+          <ul class="text-xs text-slate-400 mt-2 space-y-1.5">
+            <li>• Abdômen marcado e rígido mesmo relaxado.</li>
+            <li>• 12 a 15+ barras fixas limpas e core blindado.</li>
+            <li>• <strong class="text-white">Pace 5K:</strong> 5:00 – 5:20/km.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4">
+        <h3 class="text-sm font-extrabold text-white mb-3">Registrar Evolução</h3>
+        <form id="metricsForm" onsubmit="saveMetric(event)" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Data</label>
+            <input type="date" id="mDate" required class="w-full px-3 py-2 rounded-xl bg-[#0B1120] border border-[#1E2D4A] text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Cintura (cm)</label>
+            <input type="number" step="0.5" id="mWaist" placeholder="Ex: 88.5" required class="w-full px-3 py-2 rounded-xl bg-[#0B1120] border border-[#1E2D4A] text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Máx. Barras</label>
+            <input type="number" id="mPullups" placeholder="Ex: 8" required class="w-full px-3 py-2 rounded-xl bg-[#0B1120] border border-[#1E2D4A] text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Tempo 5km (mm:ss)</label>
+            <input type="text" id="mRunTime" placeholder="Ex: 35:30" pattern="^\d{1,2}:\d{2}$" required class="w-full px-3 py-2 rounded-xl bg-[#0B1120] border border-[#1E2D4A] text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div class="col-span-2 sm:col-span-4 flex justify-end">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0B1120] text-xs font-black transition shadow-lg shadow-emerald-500/20">
+              + Salvar Medição
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 overflow-x-auto">
+        <h3 class="text-sm font-extrabold text-white mb-3">Histórico de Medições</h3>
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[#1E2D4A] text-slate-400">
+              <th class="py-2 pr-3">Data</th>
+              <th class="py-2 px-3">Cintura</th>
+              <th class="py-2 px-3">Barras</th>
+              <th class="py-2 px-3">5 km</th>
+              <th class="py-2 px-3">Pace</th>
+              <th class="py-2 pl-3 text-right">Ação</th>
+            </tr>
+          </thead>
+          <tbody id="metricsTableBody" class="divide-y divide-[#1E2D4A]/60"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Rest Timer Bar -->
+  <div id="restTimerBar" class="pwa-bottom-bar fixed left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-xl z-40 glass-card rounded-2xl p-3 border-emerald-500/40 transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="relative w-11 h-11 flex items-center justify-center">
+          <svg class="w-11 h-11 -rotate-90" viewBox="0 0 44 44">
+            <circle cx="22" cy="22" r="18" fill="none" stroke="#1E2D4A" stroke-width="3.5" />
+            <circle id="restCircle" cx="22" cy="22" r="18" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" />
+          </svg>
+          <span id="restClock" class="absolute text-xs font-black tabular-nums text-white">60s</span>
+        </div>
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Descanso Entre Séries</div>
+          <div class="flex gap-1.5 mt-1">
+            <button onclick="startRestTimer(45)" class="px-2 py-0.5 rounded-md bg-[#0B1120] border border-[#1E2D4A] text-[10px] font-bold text-slate-300 hover:border-emerald-500">45s</button>
+            <button onclick="startRestTimer(60)" class="px-2 py-0.5 rounded-md bg-[#0B1120] border border-[#1E2D4A] text-[10px] font-bold text-slate-300 hover:border-emerald-500">60s</button>
+            <button onclick="startRestTimer(90)" class="px-2 py-0.5 rounded-md bg-[#0B1120] border border-[#1E2D4A] text-[10px] font-bold text-slate-300 hover:border-emerald-500">90s</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="addRestTime(15)" class="px-2.5 py-1.5 rounded-lg bg-[#0B1120] border border-[#1E2D4A] text-xs font-bold text-sky-400">+15s</button>
+        <button onclick="stopRestTimer()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/30 text-xs font-bold text-rose-400">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-emerald-500 text-[#0B1120] text-xs font-extrabold shadow-xl opacity-0 -translate-y-4 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. WORKOUT DATA & SCHEDULE
+    // =========================================================================
+    const DAYS = [
+      { idx: 1, short: 'Seg', name: 'Segunda-feira', type: 'A', label: 'Treino A', title: 'Treino A — Superior + Core Rígido', subtitle: 'Costas, Peitoral, Ombros, Braços e Elevação de Pernas na Barra', color: 'emerald' },
+      { idx: 2, short: 'Ter', name: 'Terça-feira', type: 'B', label: 'Treino B', title: 'Treino B — Inferior + Core Anti-Extensão', subtitle: 'Pernas Unilaterais com Halteres 12kg, Prancha e Infra', color: 'sky' },
+      { idx: 3, short: 'Qua', name: 'Quarta-feira', type: 'RUN', label: 'Corrida 5K', title: 'Corrida 5 km — Progressão Pace 5:00/km', subtitle: 'Alterne Semana Ímpar (8 tiros) e Semana Par (5 km contínuos)', color: 'amber' },
+      { idx: 4, short: 'Qui', name: 'Quinta-feira', type: 'REC', label: 'Descanso + Vacuum', title: 'Descanso Ativo + Stomach Vacuum', subtitle: 'Caminhada leve opcional (20–30 min), mobilidade e hidratação', color: 'sky' },
+      { idx: 5, short: 'Sex', name: 'Sexta-feira', type: 'A', label: 'Treino A', title: 'Treino A — Superior + Core Rígido', subtitle: 'Repetir ficha de Segunda buscando manter ou superar as repetições', color: 'emerald' },
+      { idx: 6, short: 'Sáb', name: 'Sábado', type: 'B', label: 'Treino B', title: 'Treino B — Inferior + Core Anti-Extensão', subtitle: 'Repetir ficha de Terça com controle total na descida', color: 'sky' },
+      { idx: 0, short: 'Dom', name: 'Domingo', type: 'REST', label: 'Descanso Total', title: 'Descanso Total', subtitle: 'Recuperação muscular completa, sono de qualidade e proteína em dia', color: 'slate' }
+    ];
+
+    const EXERCISES = {
+      A: [
+        { id: 'barra_fixa', name: 'Barra Fixa (Pegada Pronada)', muscle: 'Dorsais & Bíceps', sets: 4, reps: '1–2 reps antes da falha', load: 'Peso corporal', rest: 90, tip: 'Pegada aberta pronada. Suba até o queixo passar a barra puxando os cotovelos para baixo em direção às costelas; desça em 3s.' },
+        { id: 'flexao', name: 'Flexão de Braço', muscle: 'Peitoral & Tríceps', sets: 4, reps: '12–20 reps', load: 'Peso corporal', rest: 60, tip: 'Corpo rígido em linha reta da cabeça aos calcanhares. Desça o peito próximo ao chão com cotovelos a ~45° e empurre até estender.' },
+        { id: 'supino_chao', name: 'Supino no Chão com Halteres', muscle: 'Peitoral & Tríceps', sets: 3, reps: '15 reps (pausa 1s)', load: '12 kg cada', rest: 60, tip: 'Deitado no colchonete com joelhos dobrados para cima e pés firmes no chão. Encoste os cotovelos no chão, pause 1s e empurre verticalmente.' },
+        { id: 'desenvolvimento_ombros', name: 'Desenvolvimento de Ombros', muscle: 'Deltoides', sets: 3, reps: '12–15 reps', load: '12 kg cada', rest: 60, tip: 'Em pé, core travado e pés firmes. Comece com os halteres na altura das orelhas e empurre acima da cabeça sem arquear a lombar.' },
+        { id: 'elevacao_lateral', name: 'Elevação Lateral', muscle: 'Deltoide Lateral', sets: 4, reps: '15 reps', load: '6 a 10 kg cada', rest: 45, tip: 'Eleve os braços lateralmente até 90° (altura dos ombros) mantendo leve flexão nos cotovelos; segure 1s no topo e desça devagar.' },
+        { id: 'rosca_direta', name: 'Biset 1/2 — Rosca Direta', muscle: 'Bíceps', sets: 3, reps: '12–15 reps (sem descanso)', load: '12 kg cada', rest: 0, tip: 'Mantenha o braço (úmero) travado verticalmente ao lado do tronco. Apenas o antebraço gira subindo o halter até o ombro.' },
+        { id: 'triceps_frances', name: 'Biset 2/2 — Tríceps Francês', muscle: 'Tríceps', sets: 3, reps: '12–15 reps', load: '12 kg (1 halter)', rest: 60, tip: 'Braço apontado reto para o teto ao lado da orelha. Flexione apenas o cotovelo descendo o halter atrás da cabeça e estenda totalmente.' },
+        { id: 'abdominal_barra', name: 'Abdominal na Barra (Elevação de Pernas)', muscle: 'Core / Reto Abdominal', sets: 4, reps: '10–15 reps', load: 'Peso corporal', rest: 60, tip: 'Suspenso na barra com braços estendidos, eleve as pernas unidas acima da horizontal enrolando levemente a pelve e desça sem balançar.' }
+      ],
+      B: [
+        { id: 'agachamento_bulgaro', name: 'Agachamento Búlgaro (Unilateral)', muscle: 'Quadríceps & Glúteos', sets: 4, reps: '10–12 reps / perna', load: '12 kg cada', rest: 90, tip: 'Pé da frente firme no chão, peito do pé de trás no banco. Desça o quadril verticalmente com leve inclinação do tronco à frente (~15°).' },
+        { id: 'stiff', name: 'Stiff com Halteres', muscle: 'Posteriores & Glúteos', sets: 4, reps: '15 reps', load: '12 kg cada', rest: 60, tip: 'Joelhos com leve flexão fixa (~15°). Empurre o quadril para trás mantendo a coluna reta enquanto os halteres deslizam rente às pernas.' },
+        { id: 'afundo', name: 'Afundo / Passada', muscle: 'Quadríceps & Glúteos', sets: 3, reps: '12 reps / perna', load: '12 kg cada', rest: 60, tip: 'Tronco ereto. Desça verticalmente até formar ~90° nos dois joelhos (joelho de trás quase tocando o chão) e suba empurrando o calcanhar.' },
+        { id: 'panturrilha_unilateral', name: 'Panturrilha Unilateral no Degrau', muscle: 'Panturrilhas', sets: 4, reps: '20 reps / perna', load: '12 kg (1 mão)', rest: 45, tip: 'Ponta do pé na borda do degrau. Desça o calcanhar abaixo da linha do degrau para alongar bem e suba ao máximo segurando 1s no topo.' },
+        { id: 'prancha_avancada', name: 'Prancha Avançada', muscle: 'Core Anti-Extensão', sets: 3, reps: '45–60 segundos', load: 'Isometria', rest: 60, hasPlankTimer: true, tip: 'Antebraços posicionados levemente à frente dos ombros (long-lever plank). Contraia abdômen e glúteos mantendo linha reta perfeita.' },
+        { id: 'abdominal_infra', name: 'Abdominal Infra / Dragon Flag', muscle: 'Core Inferior', sets: 3, reps: '12 reps', load: 'Peso corporal', rest: 60, tip: 'Deitado segurando apoio firme atrás da cabeça. Suba as pernas estendidas até 90° elevando levemente o quadril e desça em 3 segundos.' }
+      ]
+    };
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'protocolo6m_canvas_v3';
+    const todayDateStr = () => new Date().toISOString().slice(0, 10);
+    let state = loadState();
+    let currentViewType = DAYS.find(d => d.idx === new Date().getDay()).type;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { dailySets: {}, completedDays: [], metrics: [] };
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function getTodayData() {
+      const k = todayDateStr();
+      if (!state.dailySets[k]) state.dailySets[k] = {};
+      return state.dailySets[k];
+    }
+
+    // =========================================================================
+    // 3. WEB AUDIO API & TOAST
+    // =========================================================================
+    let audioCtx = null;
+    function playBeep(freq = 880, duration = 0.15, count = 1) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        for (let i = 0; i < count; i++) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.18, audioCtx.currentTime + i * 0.2);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.2 + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + i * 0.2);
+          osc.stop(audioCtx.currentTime + i * 0.2 + duration);
+        }
+        if (navigator.vibrate) navigator.vibrate(count > 1 ? [100, 60, 100] : 65);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', '-translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => {
+        t.classList.add('opacity-0', '-translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 4. HIGH-DPI CANVAS BIOMECHANICAL ENGINE (SAFE IK + FK)
+    // =========================================================================
+    const animRegistry = {};
+    const LOGICAL_W = 300;
+    const LOGICAL_H = 185;
+
+    const COL = {
+      skinFront: '#E2E8F0',
+      skinBack: '#64748B',
+      torso: '#CBD5E1',
+      shortsFront: '#1E293B',
+      shortsBack: '#0F172A',
+      shoeFront: '#38BDF8',
+      shoeBack: '#0284C7',
+      hair: '#0F172A',
+      outline: '#0B1120',
+      emerald: '#10B981',
+      cyan: '#38BDF8',
+      amber: '#F59E0B',
+      orange: '#FB923C'
+    };
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function deg2rad(d) { return (d * Math.PI) / 180; }
+    function fk(p, len, angDeg) {
+      const r = deg2rad(angDeg);
+      return { x: p.x + Math.cos(r) * len, y: p.y + Math.sin(r) * len };
+    }
+
+    // Realistic Tempo Easing: 0..0.48 eccentric (slow), 0.48..0.60 pause, 0.60..0.92 concentric (crisp), 0.92..1.0 top pause
+    function tempoProfile(t) {
+      const easeInOut = u => u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      if (t < 0.48) return { p: easeInOut(t / 0.48), phase: 'Descida 3s' };
+      if (t < 0.60) return { p: 1, phase: 'Pausa 1s' };
+      if (t < 0.92) return { p: 1 - easeInOut((t - 0.60) / 0.32), phase: 'Subida' };
+      return { p: 0, phase: 'Topo' };
+    }
+
+    // Safe 2-Bone Inverse Kinematics Solver (Clamped distance -> NEVER NaN)
+    function solveIK(p1, p2, L1, L2, bendDir = 1) {
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const rawDist = Math.hypot(dx, dy) || 0.001;
+      const d = Math.max(Math.abs(L1 - L2) + 0.5, Math.min(L1 + L2 - 0.5, rawDist));
+      const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+      const h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+      const ux = dx / rawDist;
+      const uy = dy / rawDist;
+      const xm = p1.x + a * ux;
+      const ym = p1.y + a * uy;
+      return {
+        x: xm + bendDir * h * (-uy),
+        y: ym + bendDir * h * (ux)
+      };
+    }
+
+    // ---- Canvas Anatomical Drawing Primitives ----
+    function drawFloor(ctx, floorY) {
+      ctx.save();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(16, floorY);
+      ctx.lineTo(LOGICAL_W - 16, floorY);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawMat(ctx, x1, x2, floorY) {
+      ctx.save();
+      ctx.fillStyle = '#1E293B';
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(x1, floorY - 4, x2 - x1, 5, 2.5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawCapsule(ctx, p1, p2, r1, r2, fill) {
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const len = Math.hypot(dx, dy) || 0.001;
+      const ang = Math.atan2(dy, dx);
+      ctx.save();
+      ctx.translate(p1.x, p1.y);
+      ctx.rotate(ang);
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = COL.outline;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(0, 0, r1, Math.PI / 2, -Math.PI / 2, false);
+      ctx.lineTo(len, -r2);
+      ctx.arc(len, 0, r2, -Math.PI / 2, Math.PI / 2, false);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawMuscleGlow(ctx, p1, p2, radius, color, opacity) {
+      const mx = (p1.x + p2.x) / 2;
+      const my = (p1.y + p2.y) / 2;
+      const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+      const len = Math.max(6, Math.hypot(p2.x - p1.x, p2.y - p1.y) * 0.45);
+      ctx.save();
+      ctx.translate(mx, my);
+      ctx.rotate(ang);
+      ctx.fillStyle = color;
+      ctx.globalAlpha = opacity;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, len, radius, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawHeadSide(ctx, c, facingRight = true, tiltDeg = 0) {
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(deg2rad(tiltDeg));
+      ctx.scale(facingRight ? 1 : -1, 1);
+      ctx.fillStyle = COL.skinFront;
+      ctx.strokeStyle = COL.outline;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(0, 0, 9.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Hairline
+      ctx.fillStyle = COL.hair;
+      ctx.beginPath();
+      ctx.moveTo(-9, -2);
+      ctx.bezierCurveTo(-9, -11, 5, -12, 8.5, -4.5);
+      ctx.bezierCurveTo(4, -6, -1, -6, -4, -2);
+      ctx.closePath();
+      ctx.fill();
+      // Eye
+      ctx.fillStyle = COL.outline;
+      ctx.beginPath();
+      ctx.arc(5.5, -1.5, 1.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawHeadFront(ctx, cx, cy) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = COL.skinFront;
+      ctx.strokeStyle = COL.outline;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(0, 0, 9.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = COL.hair;
+      ctx.beginPath();
+      ctx.moveTo(-9, -2);
+      ctx.bezierCurveTo(-9, -12, 9, -12, 9, -2);
+      ctx.bezierCurveTo(4, -6, -4, -6, -9, -2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSneaker(ctx, ankle, angleDeg = 0, facingRight = true, isBack = false) {
+      ctx.save();
+      ctx.translate(ankle.x, ankle.y);
+      ctx.rotate(deg2rad(angleDeg));
+      ctx.scale(facingRight ? 1 : -1, 1);
+      ctx.fillStyle = isBack ? COL.shoeBack : COL.shoeFront;
+      ctx.strokeStyle = COL.outline;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-5, -2);
+      ctx.lineTo(4, -2);
+      ctx.lineTo(13, 2);
+      ctx.quadraticCurveTo(14, 5.5, 11, 5.5);
+      ctx.lineTo(-5, 5.5);
+      ctx.quadraticCurveTo(-7, 5.5, -5, -2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // White sole
+      ctx.strokeStyle = '#F8FAFC';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-5, 5);
+      ctx.lineTo(12, 5);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawSneakerFront(ctx, cx, cy) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = COL.shoeFront;
+      ctx.strokeStyle = COL.outline;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(-7, -3, 14, 7, 3);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = '#F8FAFC';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-6, 3.5);
+      ctx.lineTo(6, 3.5);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawDumbbell(ctx, p, angleDeg = 0, scale = 1) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(deg2rad(angleDeg));
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#94A3B8';
+      ctx.strokeStyle = COL.outline;
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.roundRect(-11, -2, 22, 4, 1.5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#06B6D4';
+      ctx.beginPath();
+      ctx.roundRect(-14, -6.5, 5.5, 13, 1.8);
+      ctx.roundRect(8.5, -6.5, 5.5, 13, 1.8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawTorsoSide(ctx, hip, sh, facingRight = true) {
+      const ang = Math.atan2(sh.y - hip.y, sh.x - hip.x) + Math.PI / 2;
+      const len = Math.hypot(sh.x - hip.x, sh.y - hip.y);
+      ctx.save();
+      ctx.translate(hip.x, hip.y);
+      ctx.rotate(ang);
+      ctx.scale(facingRight ? 1 : -1, 1);
+      ctx.fillStyle = COL.torso;
+      ctx.strokeStyle = COL.outline;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(-7, 2);
+      ctx.bezierCurveTo(-9, -len * 0.3, -10, -len * 0.7, -8, -len);
+      ctx.lineTo(8, -len);
+      ctx.bezierCurveTo(12, -len * 0.75, 10, -len * 0.42, 7.5, -len * 0.25);
+      ctx.bezierCurveTo(8, -len * 0.1, 8, -2, 7, 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Shorts waist
+      ctx.fillStyle = COL.shortsFront;
+      ctx.beginPath();
+      ctx.moveTo(-8, -6);
+      ctx.lineTo(8, -6);
+      ctx.lineTo(9, 6);
+      ctx.quadraticCurveTo(0, 8, -9, 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawTorsoFront(ctx, cx, hipY, shY) {
+      ctx.save();
+      ctx.fillStyle = COL.torso;
+      ctx.strokeStyle = COL.outline;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(cx - 17, shY);
+      ctx.lineTo(cx + 17, shY);
+      ctx.lineTo(cx + 11, hipY);
+      ctx.lineTo(cx - 11, hipY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Chest line
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx - 12, shY + 12);
+      ctx.quadraticCurveTo(cx - 6, shY + 15, cx, shY + 12);
+      ctx.quadraticCurveTo(cx + 6, shY + 15, cx + 12, shY + 12);
+      ctx.stroke();
+      // Shorts
+      ctx.fillStyle = COL.shortsFront;
+      ctx.strokeStyle = COL.outline;
+      ctx.beginPath();
+      ctx.moveTo(cx - 12, hipY - 4);
+      ctx.lineTo(cx + 12, hipY - 4);
+      ctx.lineTo(cx + 14, hipY + 14);
+      ctx.lineTo(cx + 2, hipY + 14);
+      ctx.lineTo(cx, hipY + 7);
+      ctx.lineTo(cx - 2, hipY + 14);
+      ctx.lineTo(cx - 14, hipY + 14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawLegSide(ctx, hip, knee, ankle, isBack = false, facingRight = true, shoeAng = 0) {
+      const skin = isBack ? COL.skinBack : COL.skinFront;
+      const shorts = isBack ? COL.shortsBack : COL.shortsFront;
+      const midThigh = { x: lerp(hip.x, knee.x, 0.45), y: lerp(hip.y, knee.y, 0.45) };
+      drawCapsule(ctx, hip, knee, 7.2, 5.2, skin);
+      drawCapsule(ctx, hip, midThigh, 8.0, 6.8, shorts);
+      drawCapsule(ctx, knee, ankle, 5.2, 3.6, skin);
+      drawSneaker(ctx, ankle, shoeAng, facingRight, isBack);
+    }
+
+    function drawArmSide(ctx, sh, elb, hand, isBack = false) {
+      const skin = isBack ? COL.skinBack : COL.skinFront;
+      drawCapsule(ctx, sh, elb, 5.2, 4.2, skin);
+      drawCapsule(ctx, elb, hand, 4.2, 3.2, skin);
+    }
+
+    function drawDashedArrow(ctx, x1, y1, x2, y2, color = '#38BDF8') {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 1.6;
+      ctx.globalAlpha = 0.65;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 6 * Math.cos(ang - 0.5), y2 - 6 * Math.sin(ang - 0.5));
+      ctx.lineTo(x2 - 6 * Math.cos(ang + 0.5), y2 - 6 * Math.sin(ang + 0.5));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 5. ALL 16 VERIFIED BIOMECHANICAL ANIMATIONS
+    // =========================================================================
+    function renderExerciseCanvas(ctx, id, t) {
+      ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+      const floorY = 166;
+      const { p, phase } = tempoProfile(t);
+      const pulse = 0.22 + p * 0.45;
+      let livePhase = phase;
+
+      // 1. STOMACH VACUUM (Side view, standing upright, abdominal wall retracts inward)
+      if (id === 'stomach_vacuum') {
+        const pull = lerp(0, 14, p);
+        const chest = lerp(0, 3.5, p);
+        livePhase = p > 0.7 ? 'Sugar & Segurar' : (p < 0.2 ? 'Inspirar' : 'Expirar');
+        ctx.save();
+        ctx.translate(65, 10);
+        // Back spine line
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(64, 38);
+        ctx.bezierCurveTo(60, 68, 60, 96, 66, 126);
+        ctx.stroke();
+        // Front chest & retracting belly
+        ctx.strokeStyle = COL.cyan;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(92, 38);
+        ctx.bezierCurveTo(106 + chest, 54, 102 + chest, 68, 94, 76);
+        ctx.bezierCurveTo(98 - pull, 88, 96 - pull, 106, 92, 122);
+        ctx.stroke();
+        // Shorts
+        ctx.fillStyle = COL.shortsFront;
+        ctx.strokeStyle = COL.outline;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.roundRect(62, 120, 34, 20, 4);
+        ctx.fill();
+        ctx.stroke();
+        // Core glow
+        ctx.fillStyle = COL.cyan;
+        ctx.globalAlpha = pulse;
+        ctx.beginPath();
+        ctx.ellipse(80 - pull * 0.4, 96, 10 - pull * 0.2, 18, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        // Head & Arm on hip
+        drawHeadSide(ctx, { x: 80, y: 24 }, true, 0);
+        drawArmSide(ctx, { x: 76, y: 48 }, { x: 56, y: 80 }, { x: 76, y: 112 }, false);
+        // Inward arrow
+        drawDashedArrow(ctx, 134, 96, 104 - pull * 0.4, 96, COL.cyan);
+        ctx.restore();
+      }
+
+      // 2. BARRA FIXA (Front view, hands locked wide on bar, clamped IK elbows flaring outward)
+      else if (id === 'barra_fixa') {
+        const barY = 24;
+        const shY = lerp(80, 36, 1 - p); // p=0 top (chin over bar), p=1 bottom (hang)
+        const hipY = shY + 40;
+        const shL = { x: 133, y: shY }, shR = { x: 167, y: shY };
+        const handL = { x: 110, y: barY }, handR = { x: 190, y: barY };
+        // shL->handL goes UP-LEFT -> (-uy, ux) is (+, -) RIGHT-UP -> bendDir=-1 flares elbow OUTWARD (LEFT-DOWN)
+        const elbL = solveIK(shL, handL, 29, 29, -1);
+        const elbR = solveIK(shR, handR, 29, 29, 1);
+
+        // Bar
+        ctx.strokeStyle = '#64748B';
+        ctx.lineWidth = 5.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(68, barY);
+        ctx.lineTo(232, barY);
+        ctx.stroke();
+
+        // Crossed legs neatly
+        drawCapsule(ctx, { x: 142, y: hipY + 8 }, { x: 140, y: hipY + 38 }, 6.5, 4.8, COL.skinFront);
+        drawCapsule(ctx, { x: 140, y: hipY + 38 }, { x: 148, y: hipY + 62 }, 4.8, 3.4, COL.skinFront);
+        drawCapsule(ctx, { x: 158, y: hipY + 8 }, { x: 160, y: hipY + 38 }, 6.5, 4.8, COL.skinFront);
+        drawCapsule(ctx, { x: 160, y: hipY + 38 }, { x: 152, y: hipY + 62 }, 4.8, 3.4, COL.skinFront);
+
+        drawTorsoFront(ctx, 150, hipY, shY);
+        drawMuscleGlow(ctx, { x: 136, y: shY + 8 }, { x: 138, y: shY + 26 }, 5, COL.cyan, pulse);
+        drawMuscleGlow(ctx, { x: 164, y: shY + 8 }, { x: 162, y: shY + 26 }, 5, COL.cyan, pulse);
+        drawArmSide(ctx, shL, elbL, handL, false);
+        drawArmSide(ctx, shR, elbR, handR, false);
+        drawHeadFront(ctx, 150, shY - 14);
+        drawDashedArrow(ctx, 218, 72, 218, 38, COL.emerald);
+      }
+
+      // 3. FLEXÃO DE BRAÇO (Side view, rigid plank, elbows flex backward/upward, NEVER into floor)
+      else if (id === 'flexao') {
+        drawFloor(ctx, floorY);
+        const ankle = { x: 74, y: floorY - 6 };
+        const hand = { x: 212, y: floorY - 4 };
+        const bodyAng = lerp(-24, -7, p);
+        const knee = fk(ankle, 38, bodyAng);
+        const hip = fk(knee, 40, bodyAng);
+        const sh = fk(hip, 52, bodyAng);
+        const head = fk(sh, 17, bodyAng - 3);
+        // sh->hand goes DOWN -> (-uy, ux) = (-1, 0) LEFT (backward) -> bendDir=+1 bends elbow BACKWARD/UPWARD!
+        const elbow = solveIK(sh, hand, 26, 26, 1);
+
+        drawLegSide(ctx, hip, knee, ankle, true, true, 76);
+        drawArmSide(ctx, { x: sh.x + 2, y: sh.y - 2 }, { x: elbow.x + 2, y: elbow.y - 2 }, { x: hand.x + 2, y: hand.y }, true);
+        drawTorsoSide(ctx, hip, sh, true);
+        drawMuscleGlow(ctx, sh, { x: sh.x - 10, y: sh.y + 8 }, 6.5, COL.orange, pulse);
+        drawLegSide(ctx, hip, knee, ankle, false, true, 76);
+        drawHeadSide(ctx, head, true, bodyAng + 12);
+        drawArmSide(ctx, sh, elbow, hand, false);
+        drawDashedArrow(ctx, 236, 108, 236, 146, COL.orange);
+      }
+
+      // 4. SUPINO NO CHÃO (Side view — CRITICAL FIX: Knees bent UPWARD above floorY, feet flat on floorY!)
+      else if (id === 'supino_chao') {
+        drawFloor(ctx, floorY);
+        drawMat(ctx, 42, 258, floorY);
+
+        const sh = { x: 108, y: floorY - 14 };
+        const hip = { x: 158, y: floorY - 13 };
+        const foot = { x: 222, y: floorY - 6 };
+        // hip->foot goes RIGHT -> (-uy, ux) points DOWN -> bendDir=-1 bends knee UPWARD toward ceiling!
+        const knee = solveIK(hip, foot, 42, 42, -1);
+
+        // Arm: at bottom (p=1), elbow rests on mat (floorY - 9) & forearm is vertical; at top (p=0), full vertical extension
+        const elbow = { x: lerp(108, 98, p), y: lerp(floorY - 42, floorY - 9, p) };
+        const hand = { x: lerp(108, 100, p), y: lerp(floorY - 72, floorY - 40, p) };
+
+        drawLegSide(ctx, { x: hip.x + 3, y: hip.y }, { x: knee.x + 3, y: knee.y }, { x: foot.x + 3, y: foot.y }, true, true, 0);
+        drawTorsoSide(ctx, hip, sh, true);
+        drawMuscleGlow(ctx, { x: 106, y: floorY - 20 }, { x: 124, y: floorY - 20 }, 6.5, COL.orange, pulse);
+        drawHeadSide(ctx, { x: 84, y: floorY - 15 }, true, -85);
+        drawLegSide(ctx, hip, knee, foot, false, true, 0);
+        drawArmSide(ctx, sh, elbow, hand, false);
+        drawDumbbell(ctx, hand, 0, 1.0);
+        drawDashedArrow(ctx, 134, floorY - 42, 134, floorY - 74, COL.orange);
+      }
+
+      // 5. DESENVOLVIMENTO DE OMBROS (Front view — CRITICAL FIX: Full body + feet on floorY, pure symmetric FK!)
+      else if (id === 'desenvolvimento_ombros') {
+        drawFloor(ctx, floorY);
+        const cx = 150, shY = 60, hipY = 100;
+        const shL = { x: cx - 17, y: shY }, shR = { x: cx + 17, y: shY };
+        const press = 1 - p; // 0 = bottom (ear height), 1 = top (overhead)
+
+        // Right arm pure FK
+        const uAngR = lerp(12, -78, press);
+        const fAngR = lerp(-90, -100, press);
+        const elbR = fk(shR, 23, uAngR);
+        const handR = fk(elbR, 23, fAngR);
+        // Mirror Left arm
+        const elbL = { x: cx - (elbR.x - cx), y: elbR.y };
+        const handL = { x: cx - (handR.x - cx), y: handR.y };
+
+        // Full legs & sneakers firmly on floorY
+        drawCapsule(ctx, { x: cx - 8, y: hipY + 10 }, { x: cx - 10, y: 134 }, 6.8, 5.2, COL.skinFront);
+        drawCapsule(ctx, { x: cx - 10, y: 134 }, { x: cx - 12, y: floorY - 5 }, 5.2, 3.6, COL.skinFront);
+        drawSneakerFront(ctx, cx - 12, floorY - 4);
+
+        drawCapsule(ctx, { x: cx + 8, y: hipY + 10 }, { x: cx + 10, y: 134 }, 6.8, 5.2, COL.skinFront);
+        drawCapsule(ctx, { x: cx + 10, y: 134 }, { x: cx + 12, y: floorY - 5 }, 5.2, 3.6, COL.skinFront);
+        drawSneakerFront(ctx, cx + 12, floorY - 4);
+
+        drawTorsoFront(ctx, cx, hipY, shY);
+        // Deltoid glow
+        ctx.save();
+        ctx.fillStyle = COL.orange;
+        ctx.globalAlpha = pulse;
+        ctx.beginPath(); ctx.arc(shL.x, shL.y, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(shR.x, shR.y, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        drawHeadFront(ctx, cx, shY - 15);
+        drawArmSide(ctx, shL, elbL, handL, false);
+        drawArmSide(ctx, shR, elbR, handR, false);
+        drawDumbbell(ctx, handL, 0, 0.85);
+        drawDumbbell(ctx, handR, 0, 0.85);
+        drawDashedArrow(ctx, 224, 52, 224, 18, COL.orange);
+      }
+
+      // 6. ELEVAÇÃO LATERAL (Front view, full body on floorY, pure FK to 90° horizontal)
+      else if (id === 'elevacao_lateral') {
+        drawFloor(ctx, floorY);
+        const cx = 150, shY = 58, hipY = 98;
+        const shL = { x: cx - 17, y: shY }, shR = { x: cx + 17, y: shY };
+        const lift = 1 - p;
+
+        const uAngR = lerp(80, 0, lift);
+        const elbR = fk(shR, 25, uAngR);
+        const handR = fk(elbR, 24, uAngR - 12);
+        const elbL = { x: cx - (elbR.x - cx), y: elbR.y };
+        const handL = { x: cx - (handR.x - cx), y: handR.y };
+
+        drawCapsule(ctx, { x: cx - 8, y: hipY + 10 }, { x: cx - 10, y: 134 }, 6.8, 5.2, COL.skinFront);
+        drawCapsule(ctx, { x: cx - 10, y: 134 }, { x: cx - 12, y: floorY - 5 }, 5.2, 3.6, COL.skinFront);
+        drawSneakerFront(ctx, cx - 12, floorY - 4);
+        drawCapsule(ctx, { x: cx + 8, y: hipY + 10 }, { x: cx + 10, y: 134 }, 6.8, 5.2, COL.skinFront);
+        drawCapsule(ctx, { x: cx + 10, y: 134 }, { x: cx + 12, y: floorY - 5 }, 5.2, 3.6, COL.skinFront);
+        drawSneakerFront(ctx, cx + 12, floorY - 4);
+
+        drawTorsoFront(ctx, cx, hipY, shY);
+        ctx.save();
+        ctx.fillStyle = COL.orange; ctx.globalAlpha = pulse;
+        ctx.beginPath(); ctx.arc(shL.x, shL.y, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(shR.x, shR.y, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        drawHeadFront(ctx, cx, shY - 15);
+        drawArmSide(ctx, shL, elbL, handL, false);
+        drawArmSide(ctx, shR, elbR, handR, false);
+        drawDumbbell(ctx, handL, 90, 0.85);
+        drawDumbbell(ctx, handR, 90, 0.85);
+      }
+
+      // 7. ROSCA DIRETA (Side view, humerus LOCKED vertically, pure FK forearm curl)
+      else if (id === 'rosca_direta') {
+        drawFloor(ctx, floorY);
+        const hip = { x: 146, y: 100 };
+        const sh = { x: 146, y: 58 };
+        const knee = { x: 148, y: 132 };
+        const ankle = { x: 146, y: floorY - 6 };
+        const elbow = { x: 148, y: 84 }; // LOCKED!
+        const foreAng = lerp(-42, 82, p); // p=0 curled top, p=1 extended bottom
+        const hand = fk(elbow, 26, foreAng);
+
+        drawLegSide(ctx, { x: hip.x - 3, y: hip.y }, { x: knee.x - 3, y: knee.y }, { x: ankle.x - 3, y: ankle.y }, true, true, 0);
+        drawTorsoSide(ctx, hip, sh, true);
+        drawLegSide(ctx, hip, knee, ankle, false, true, 0);
+        drawHeadSide(ctx, { x: 149, y: 42 }, true, 0);
+        drawMuscleGlow(ctx, sh, elbow, 6, COL.cyan, pulse);
+        drawArmSide(ctx, sh, elbow, hand, false);
+        drawDumbbell(ctx, hand, foreAng + 90, 0.9);
+      }
+
+      // 8. TRÍCEPS FRANCÊS (Side view — CRITICAL FIX: Humerus LOCKED straight UP, forearm pivots BEHIND head!)
+      else if (id === 'triceps_frances') {
+        drawFloor(ctx, floorY);
+        const hip = { x: 150, y: 102 };
+        const sh = { x: 150, y: 62 };
+        const knee = { x: 152, y: 134 };
+        const ankle = { x: 150, y: floorY - 6 };
+        const elbow = { x: 146, y: 31 }; // FIXED overhead beside ear!
+        // p=0 full vertical lockout (-90°), p=1 bent behind head (145°, zero head clipping!)
+        const foreAng = lerp(-90, 145, p);
+        const hand = fk(elbow, 26, foreAng);
+
+        drawLegSide(ctx, { x: hip.x - 3, y: hip.y }, { x: knee.x - 3, y: knee.y }, { x: ankle.x - 3, y: ankle.y }, true, true, 0);
+        drawTorsoSide(ctx, hip, sh, true);
+        drawLegSide(ctx, hip, knee, ankle, false, true, 0);
+        drawHeadSide(ctx, { x: 154, y: 45 }, true, 0);
+        drawMuscleGlow(ctx, { x: sh.x - 3, y: sh.y }, { x: elbow.x - 3, y: elbow.y }, 5.5, COL.orange, pulse);
+        drawArmSide(ctx, sh, elbow, hand, false);
+        drawDumbbell(ctx, hand, foreAng, 0.9);
+      }
+
+      // 9. ABDOMINAL NA BARRA (Side view, hands locked on bar, pure FK legs 0° -> 100°)
+      else if (id === 'abdominal_barra') {
+        const barY = 18;
+        ctx.strokeStyle = '#64748B'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(75, barY); ctx.lineTo(225, barY); ctx.stroke();
+
+        const hand = { x: 132, y: barY };
+        const sh = { x: 132, y: 56 };
+        const hip = { x: lerp(138, 132, p), y: lerp(94, 98, p) };
+        const legAng = lerp(-10, 88, p); // p=0 raised (100°), p=1 hanging down
+        const knee = fk(hip, 34, legAng);
+        const ankle = fk(knee, 32, legAng + 6);
+
+        drawArmSide(ctx, sh, { x: 132, y: 37 }, hand, true);
+        drawLegSide(ctx, { x: hip.x - 2, y: hip.y }, { x: knee.x - 2, y: knee.y }, { x: ankle.x - 2, y: ankle.y }, true, true, legAng - 72);
+        drawTorsoSide(ctx, hip, sh, true);
+        drawMuscleGlow(ctx, { x: 136, y: 74 }, { x: 136, y: 92 }, 6.5, COL.cyan, pulse);
+        drawHeadSide(ctx, { x: 140, y: 45 }, true, 0);
+        drawLegSide(ctx, hip, knee, ankle, false, true, legAng - 72);
+        drawArmSide(ctx, sh, { x: 132, y: 37 }, hand, false);
+      }
+
+      // 10. AGACHAMENTO BÚLGARO (Side view — CRITICAL FIX: Bench on right, front foot on left, clamped IK!)
+      else if (id === 'agachamento_bulgaro') {
+        drawFloor(ctx, floorY);
+        const benchTopY = floorY - 40;
+        // Stable bench on RIGHT
+        ctx.fillStyle = '#1E293B'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(198, benchTopY, 54, 40, 4); ctx.fill(); ctx.stroke();
+
+        const footF = { x: 102, y: floorY - 5 }; // Front foot LOCKED on floor (LEFT)
+        const footR = { x: 206, y: benchTopY - 4 }; // Back foot LOCKED on bench (RIGHT)
+        const hip = { x: lerp(146, 154, p), y: lerp(90, 122, p) };
+        const sh = { x: hip.x - 10, y: hip.y - 40 }; // ~15° forward lean (facing LEFT)
+        const head = { x: sh.x - 4, y: sh.y - 16 };
+
+        // Front leg (hip->footF goes DOWN-LEFT): bendDir=+1 bends knee FORWARD (left) over toes
+        const kneeF = solveIK(hip, footF, 40, 40, 1);
+        // Back leg (hip->footR goes DOWN-RIGHT): bendDir=+1 bends knee DOWNWARD; clamp safely above floorY!
+        const kneeR = solveIK(hip, footR, 40, 40, 1);
+        kneeR.y = Math.min(kneeR.y, floorY - 12);
+
+        const handF = { x: sh.x - 2, y: sh.y + 38 };
+        const handB = { x: sh.x + 5, y: sh.y + 38 };
+
+        drawArmSide(ctx, sh, { x: sh.x + 4, y: sh.y + 19 }, handB, true);
+        drawDumbbell(ctx, handB, 0, 0.85);
+        drawLegSide(ctx, hip, kneeR, footR, true, false, -30);
+        drawTorsoSide(ctx, hip, sh, false);
+        drawHeadSide(ctx, head, false, -8);
+        drawLegSide(ctx, hip, kneeF, footF, false, false, 0);
+        drawMuscleGlow(ctx, hip, kneeF, 7.5, COL.cyan, pulse);
+        drawArmSide(ctx, sh, { x: sh.x - 1, y: sh.y + 19 }, handF, false);
+        drawDumbbell(ctx, handF, 0, 0.9);
+        drawDashedArrow(ctx, 64, 92, 64, 128, COL.cyan);
+      }
+
+      // 11. STIFF COM HALTERES (Side view, pure hip hinge, fixed 15° knee bend, straight back)
+      else if (id === 'stiff') {
+        drawFloor(ctx, floorY);
+        const ankle = { x: 146, y: floorY - 6 };
+        const knee = { x: 150, y: 128 }; // ~15° fixed knee bend
+        const hip = { x: lerp(146, 118, p), y: lerp(92, 96, p) };
+        const torsoAng = lerp(-90, -15, p);
+        const sh = fk(hip, 44, torsoAng);
+        const head = fk(sh, 16, torsoAng);
+        const hand = { x: sh.x + 2, y: sh.y + 40 };
+
+        drawLegSide(ctx, { x: hip.x - 3, y: hip.y }, { x: knee.x - 3, y: knee.y }, { x: ankle.x - 3, y: ankle.y }, true, true, 0);
+        drawTorsoSide(ctx, hip, sh, true);
+        drawLegSide(ctx, hip, knee, ankle, false, true, 0);
+        drawMuscleGlow(ctx, { x: hip.x - 4, y: hip.y }, { x: knee.x - 4, y: knee.y }, 7, COL.cyan, pulse);
+        drawHeadSide(ctx, head, true, torsoAng + 90);
+        drawArmSide(ctx, sh, { x: sh.x + 1, y: sh.y + 20 }, hand, false);
+        drawDumbbell(ctx, hand, 0, 0.95);
+      }
+
+      // 12. AFUNDO / PASSADA (Side view, split stance, both knees 90°, back knee hovers above floorY)
+      else if (id === 'afundo') {
+        drawFloor(ctx, floorY);
+        const footF = { x: 196, y: floorY - 5 };
+        const footR = { x: 102, y: floorY - 5 };
+        const hip = { x: 149, y: lerp(90, 122, p) };
+        const sh = { x: 149, y: hip.y - 40 };
+        const head = { x: 151, y: sh.y - 16 };
+        const kneeF = solveIK(hip, footF, 40, 40, -1);
+        const kneeR = solveIK(hip, footR, 40, 40, -1);
+        kneeR.y = Math.min(kneeR.y, floorY - 10);
+        const handF = { x: 149, y: sh.y + 38 };
+
+        drawLegSide(ctx, hip, kneeR, footR, true, true, 40);
+        drawTorsoSide(ctx, hip, sh, true);
+        drawHeadSide(ctx, head, true, 0);
+        drawLegSide(ctx, hip, kneeF, footF, false, true, 0);
+        drawMuscleGlow(ctx, hip, kneeF, 7.5, COL.cyan, pulse);
+        drawArmSide(ctx, sh, { x: 149, y: sh.y + 19 }, handF, false);
+        drawDumbbell(ctx, handF, 0, 0.9);
+      }
+
+      // 13. PANTURRILHA UNILATERAL NO DEGRAU (Side view, step block + vertical support bar)
+      else if (id === 'panturrilha_unilateral') {
+        drawFloor(ctx, floorY);
+        const stepY = floorY - 22;
+        // Step block & support bar
+        ctx.fillStyle = '#1E293B'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(104, stepY, 64, 22, 3); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#64748B'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(204, 30); ctx.lineTo(204, floorY); ctx.stroke();
+
+        const lift = lerp(-14, 10, p); // p=0 high tiptoes, p=1 heel drops below step
+        const ankle = { x: 158, y: stepY - 5 + lift };
+        const knee = { x: 160, y: ankle.y - 34 };
+        const hip = { x: 158, y: knee.y - 36 };
+        const sh = { x: 158, y: hip.y - 38 };
+        const head = { x: 160, y: sh.y - 15 };
+
+        // Free leg bent behind ankle
+        drawLegSide(ctx, hip, { x: 146, y: knee.y + 4 }, { x: 128, y: ankle.y - 8 }, true, true, 25);
+        // Free arm touching support bar
+        drawArmSide(ctx, sh, { x: 182, y: sh.y + 12 }, { x: 204, y: sh.y + 8 }, true);
+        drawTorsoSide(ctx, hip, sh, true);
+        drawHeadSide(ctx, head, true, 0);
+        drawLegSide(ctx, hip, knee, ankle, false, true, lerp(32, -24, p));
+        drawMuscleGlow(ctx, knee, ankle, 5.5, COL.cyan, pulse);
+        // Working arm with 12kg dumbbell
+        const hand = { x: 158, y: sh.y + 38 };
+        drawArmSide(ctx, sh, { x: 158, y: sh.y + 19 }, hand, false);
+        drawDumbbell(ctx, hand, 0, 0.85);
+      }
+
+      // 14. PRANCHA AVANÇADA (Side view, long-lever plank, isometric core glow)
+      else if (id === 'prancha_avancada') {
+        drawFloor(ctx, floorY);
+        drawMat(ctx, 40, 260, floorY);
+        livePhase = 'Isometria';
+        const breath = Math.sin(t * Math.PI * 2) * 1.5;
+        const ankle = { x: 64, y: floorY - 6 };
+        const knee = { x: 102, y: floorY - 15 };
+        const hip = { x: 142, y: floorY - 24 + breath };
+        const sh = { x: 196, y: floorY - 28 + breath };
+        const head = { x: 216, y: floorY - 30 + breath };
+        const elbow = { x: 212, y: floorY - 6 };
+        const hand = { x: 238, y: floorY - 6 };
+
+        drawLegSide(ctx, hip, knee, ankle, true, true, 78);
+        drawTorsoSide(ctx, hip, sh, true);
+        drawMuscleGlow(ctx, hip, sh, 8.5, COL.cyan, 0.35 + Math.abs(Math.sin(t * Math.PI * 2)) * 0.35);
+        drawLegSide(ctx, hip, knee, ankle, false, true, 78);
+        drawHeadSide(ctx, head, true, 12);
+        drawArmSide(ctx, sh, elbow, hand, false);
+      }
+
+      // 15. ABDOMINAL INFRA / DRAGON FLAG (Side view, anchor behind head, straight legs 10° -> 90°)
+      else if (id === 'abdominal_infra') {
+        drawFloor(ctx, floorY);
+        drawMat(ctx, 48, 252, floorY);
+        // Anchor post behind head
+        ctx.fillStyle = '#334155';
+        ctx.beginPath(); ctx.roundRect(44, floorY - 42, 12, 42, 2); ctx.fill();
+
+        const sh = { x: 106, y: floorY - 12 };
+        const hip = { x: 152, y: floorY - 12 - (1 - p) * 10 };
+        const legAng = lerp(-86, -10, p); // p=0 90° vertical, p=1 10° above floor
+        const knee = fk(hip, 36, legAng);
+        const ankle = fk(knee, 34, legAng);
+
+        drawLegSide(ctx, { x: hip.x - 2, y: hip.y }, { x: knee.x - 2, y: knee.y }, { x: ankle.x - 2, y: ankle.y }, true, true, legAng - 72);
+        drawTorsoSide(ctx, hip, sh, true);
+        drawMuscleGlow(ctx, { x: 126, y: floorY - 16 }, { x: 146, y: floorY - 16 }, 7, COL.cyan, pulse);
+        drawHeadSide(ctx, { x: 84, y: floorY - 13 }, true, -85);
+        drawArmSide(ctx, sh, { x: 80, y: floorY - 24 }, { x: 56, y: floorY - 18 }, false);
+        drawLegSide(ctx, hip, knee, ankle, false, true, legAng - 72);
+      }
+
+      // 16. CORRIDA 5KM (Side view, smooth opposite arm/leg FK swing & ground speed dashes)
+      else if (id === 'corrida_5k') {
+        drawFloor(ctx, floorY);
+        livePhase = 'Ritmo 5:00/km';
+        const a = t * Math.PI * 2;
+        const bounce = Math.abs(Math.sin(a)) * -8;
+        const hip = { x: 146, y: 96 + bounce };
+        const sh = { x: 156, y: 56 + bounce };
+        const head = { x: 162, y: 39 + bounce };
+
+        const l1Thigh = 90 - Math.sin(a) * 40;
+        const l1Knee = fk(hip, 32, l1Thigh);
+        const l1Ankle = fk(l1Knee, 30, l1Thigh + Math.max(10, Math.cos(a) * 52 + 34));
+
+        const l2Thigh = 90 - Math.sin(a + Math.PI) * 40;
+        const l2Knee = fk(hip, 32, l2Thigh);
+        const l2Ankle = fk(l2Knee, 30, l2Thigh + Math.max(10, Math.cos(a + Math.PI) * 52 + 34));
+
+        const a1Ang = 90 + Math.sin(a) * 42;
+        const a1Elb = fk(sh, 20, a1Ang);
+        const a1Hand = fk(a1Elb, 18, a1Ang - 82);
+
+        const a2Ang = 90 + Math.sin(a + Math.PI) * 42;
+        const a2Elb = fk(sh, 20, a2Ang);
+        const a2Hand = fk(a2Elb, 18, a2Ang - 82);
+
+        // Speed dashes
+        const off = (t * 300) % 42;
+        ctx.strokeStyle = COL.amber;
+        ctx.lineWidth = 2;
+        ctx.globalAlpha = 0.5;
+        for (let gx = -off; gx < LOGICAL_W; gx += 42) {
+          ctx.beginPath(); ctx.moveTo(gx, floorY + 7); ctx.lineTo(gx + 18, floorY + 7); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        drawArmSide(ctx, sh, a2Elb, a2Hand, true);
+        drawLegSide(ctx, hip, l2Knee, l2Ankle, true, true, 12);
+        drawTorsoSide(ctx, hip, sh, true);
+        drawHeadSide(ctx, head, true, 8);
+        drawLegSide(ctx, hip, l1Knee, l1Ankle, false, true, 12);
+        drawArmSide(ctx, sh, a1Elb, a1Hand, false);
+      }
+
+      return livePhase;
+    }
+
+    // High-DPI Canvas Setup & Master Animation Loop
+    function registerCanvas(id, canvasEl) {
+      if (!canvasEl) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      canvasEl.width = LOGICAL_W * dpr;
+      canvasEl.height = LOGICAL_H * dpr;
+      const ctx = canvasEl.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const ex = animRegistry[id];
+      animRegistry[id] = {
+        canvas: canvasEl,
+        ctx,
+        playing: ex ? ex.playing : true,
+        speed: ex ? ex.speed : 1.0,
+        phase: ex ? ex.phase : 0
+      };
+      renderExerciseCanvas(ctx, id, animRegistry[id].phase);
+    }
+
+    let lastTs = performance.now();
+    function animLoop(now) {
+      const dt = Math.min((now - lastTs) / 1000, 0.1);
+      lastTs = now;
+      for (const [id, item] of Object.entries(animRegistry)) {
+        if (!item.canvas || !document.body.contains(item.canvas)) continue;
+        if (item.playing) {
+          const baseFreq = id === 'corrida_5k' ? 1.35 : (id === 'stomach_vacuum' ? 0.22 : 0.28);
+          item.phase = (item.phase + dt * baseFreq * item.speed) % 1;
+          const phaseText = renderExerciseCanvas(item.ctx, id, item.phase);
+          const badge = document.getElementById(`phase-${id}`);
+          if (badge && phaseText) badge.textContent = phaseText;
+        }
+      }
+      requestAnimationFrame(animLoop);
+    }
+
+    function toggleAnimPlay(id) {
+      const item = animRegistry[id];
+      if (!item) return;
+      item.playing = !item.playing;
+      const btn = document.getElementById(`play-${id}`);
+      if (btn) btn.textContent = item.playing ? '⏸ Pausar' : '▶ Play';
+    }
+
+    function toggleAnimSpeed(id) {
+      const item = animRegistry[id];
+      if (!item) return;
+      item.speed = item.speed === 1.0 ? 0.5 : 1.0;
+      const btn = document.getElementById(`speed-${id}`);
+      if (btn) btn.textContent = item.speed === 1.0 ? '1.0x' : '0.5x';
+    }
+
+    // =========================================================================
+    // 6. UI RENDERING & NAVIGATION
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'tab-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all bg-emerald-500 text-[#0B1120]'
+          : 'tab-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]';
+      });
+      if (tabName === 'running') registerCanvas('corrida_5k', document.getElementById('canvas-corrida_5k'));
+    }
+
+    function quickSwitch(type) {
+      currentViewType = type;
+      updateQuickPills();
+      renderWorkoutView();
+    }
+
+    function scrollToVacuum() {
+      document.getElementById('vacuumCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function updateQuickPills() {
+      const realToday = DAYS.find(d => d.idx === new Date().getDay());
+      document.getElementById('todayBadge').textContent = `Hoje: ${realToday.short} (${realToday.label})`;
+
+      ['A', 'B', 'RUN'].forEach(t => {
+        const btn = document.getElementById(`pill-${t}`);
+        const active = currentViewType === t;
+        btn.className = active
+          ? 'quick-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border border-emerald-500 bg-emerald-500 text-[#0B1120] transition-all shrink-0'
+          : 'quick-pill px-3.5 py-1.5 rounded-xl text-xs font-bold border border-[#1E2D4A] bg-[#0B1120] text-slate-300 hover:border-emerald-500/50 transition-all shrink-0';
+      });
+    }
+
+    function renderVacuumSets() {
+      const data = getTodayData();
+      if (!data.vacuum) data.vacuum = [false, false, false, false];
+      document.getElementById('vacuumSets').innerHTML = data.vacuum.map((done, i) => `
+        <button onclick="toggleVacuumSet(${i})" class="set-btn w-9 h-9 rounded-xl border text-xs font-bold ${
+          done ? 'done' : 'bg-[#0B1120] border-[#1E2D4A] text-slate-300 hover:border-sky-400'
+        }">S${i + 1}</button>`).join('');
+    }
+
+    function toggleVacuumSet(i) {
+      const data = getTodayData();
+      if (!data.vacuum) data.vacuum = [false, false, false, false];
+      data.vacuum[i] = !data.vacuum[i];
+      saveState();
+      renderVacuumSets();
+      if (data.vacuum[i]) playBeep(740, 0.1, 1);
+    }
+
+    function renderWorkoutView() {
+      const dayMeta = DAYS.find(d => d.type === currentViewType) || DAYS[0];
+      const colorMap = {
+        emerald: 'bg-emerald-500/15 text-emerald-400',
+        sky: 'bg-sky-500/15 text-sky-400',
+        amber: 'bg-amber-500/15 text-amber-400',
+        slate: 'bg-slate-700/40 text-slate-300'
+      };
+      const tag = document.getElementById('dayTypeTag');
+      tag.className = `inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider mb-1.5 ${colorMap[dayMeta.color]}`;
+      tag.textContent = dayMeta.label;
+      document.getElementById('dayTitle').textContent = dayMeta.title;
+      document.getElementById('daySubtitle').textContent = dayMeta.subtitle;
+
+      const container = document.getElementById('exerciseContainer');
+
+      if (currentViewType === 'RUN') {
+        updateProgressUI(0, 0);
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 text-center space-y-3 border-amber-500/30">
+            <div class="text-3xl">🏃‍♂️</div>
+            <h3 class="text-base font-extrabold text-white">Dia de Corrida 5 km</h3>
+            <p class="text-xs text-slate-400 max-w-md mx-auto">Abra a aba <strong>Corrida 5km</strong> para usar o Timer Intervalado de 8 tiros ou acompanhar a meta contínua.</p>
+            <button onclick="switchTab('running')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0B1120] text-xs font-black transition">
+              Abrir Painel da Corrida →
+            </button>
+          </div>`;
+        return;
+      }
+
+      if (currentViewType === 'REC' || currentViewType === 'REST') {
+        updateProgressUI(1, 1);
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-6 text-center space-y-2">
+            <div class="text-3xl">${currentViewType === 'REC' ? '🧘‍♂️' : '🔋'}</div>
+            <h3 class="text-base font-extrabold text-white">${dayMeta.title}</h3>
+            <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">${dayMeta.subtitle}</p>
+          </div>`;
+        return;
+      }
+
+      const list = EXERCISES[currentViewType];
+      const todayData = getTodayData();
+      let totalSets = 0, doneSets = 0;
+
+      container.innerHTML = list.map((ex, idx) => {
+        if (!todayData[ex.id]) todayData[ex.id] = Array(ex.sets).fill(false);
+        const setStates = todayData[ex.id];
+        totalSets += ex.sets;
+        doneSets += setStates.filter(Boolean).length;
+        const allDone = setStates.every(Boolean);
+
+        return `
+          <article class="glass-card rounded-2xl p-4 transition-all ${allDone ? 'border-emerald-500/50' : ''}">
+            <div class="flex flex-col sm:flex-row gap-4">
+              <!-- High-DPI Canvas Stage -->
+              <div class="canvas-stage rounded-xl w-full sm:w-64 h-48 shrink-0 relative overflow-hidden">
+                <canvas id="canvas-${ex.id}" class="w-full h-full block"></canvas>
+                <span id="phase-${ex.id}" class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#0B1120]/85 border border-[#1E2D4A] text-[10px] font-bold text-sky-400">Descida 3s</span>
+                <div class="absolute top-2 right-2 flex gap-1">
+                  <button onclick="toggleAnimPlay('${ex.id}')" id="play-${ex.id}" class="px-2 py-0.5 rounded-md bg-[#0B1120]/85 border border-[#1E2D4A] text-[10px] font-bold text-slate-200 hover:border-emerald-500">⏸ Pausar</button>
+                  <button onclick="toggleAnimSpeed('${ex.id}')" id="speed-${ex.id}" class="px-2 py-0.5 rounded-md bg-[#0B1120]/85 border border-[#1E2D4A] text-[10px] font-bold text-sky-400">1.0x</button>
+                </div>
+                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-[#0B1120]/85 border border-[#1E2D4A] text-[10px] font-bold text-emerald-400">${ex.muscle}</span>
+              </div>
+
+              <!-- Exercise Details -->
+              <div class="flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="text-sm sm:text-base font-extrabold text-white leading-snug">
+                      <span class="text-emerald-400 mr-1">${idx + 1}.</span>${ex.name}
+                    </h3>
+                    ${allDone ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 text-[10px] font-black shrink-0">✓ FEITO</span>' : ''}
+                  </div>
+                  <div class="flex flex-wrap gap-2 mt-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-[#0B1120] border border-[#1E2D4A] text-[11px] font-bold text-slate-200">${ex.sets} séries × ${ex.reps}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-[#0B1120] border border-[#1E2D4A] text-[11px] font-semibold text-sky-400">${ex.load}</span>
+                  </div>
+
+                  ${ex.hasPlankTimer ? `
+                    <div class="mt-2.5 flex items-center gap-2 bg-[#0B1120] p-2 rounded-xl border border-[#1E2D4A]">
+                      <span class="text-[11px] font-bold text-emerald-400">Prancha:</span>
+                      <span id="plankClock" class="text-sm font-black tabular-nums text-white">01:00</span>
+                      <button id="plankBtn" onclick="togglePlankTimer()" class="ml-auto px-3 py-1 rounded-lg bg-emerald-500 text-[#0B1120] text-[11px] font-black">Iniciar 60s</button>
+                    </div>` : ''}
+                </div>
+
+                <div class="mt-3 pt-3 border-t border-[#1E2D4A] flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-2">
+                    ${setStates.map((done, sIdx) => `
+                      <button onclick="toggleSet('${ex.id}', ${sIdx}, ${ex.rest})" class="set-btn w-10 h-10 rounded-xl border text-xs font-bold ${
+                        done ? 'done' : 'bg-[#0B1120] border-[#1E2D4A] text-slate-300 hover:border-emerald-400'
+                      }">S${sIdx + 1}</button>`).join('')}
+                  </div>
+                  <button onclick="toggleTip('${ex.id}')" class="text-[11px] font-semibold text-slate-400 hover:text-emerald-400 transition">Dica técnica ▾</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="tip-${ex.id}" class="hidden mt-3 pt-3 border-t border-[#1E2D4A]/70 text-xs text-slate-300 leading-relaxed bg-[#0B1120]/50 p-3 rounded-xl">
+              <strong class="text-emerald-400">Execução:</strong> ${ex.tip}
+            </div>
+          </article>`;
+      }).join('');
+
+      list.forEach(ex => registerCanvas(ex.id, document.getElementById(`canvas-${ex.id}`)));
+      updateProgressUI(doneSets, totalSets);
+    }
+
+    function toggleTip(id) {
+      const el = document.getElementById(`tip-${id}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function toggleSet(exId, setIdx, restSec) {
+      const todayData = getTodayData();
+      if (!todayData[exId]) return;
+      const newVal = !todayData[exId][setIdx];
+      todayData[exId][setIdx] = newVal;
+      saveState();
+      renderWorkoutView();
+      if (newVal) {
+        playBeep(660, 0.08, 1);
+        if (restSec > 0) startRestTimer(restSec);
+        checkWorkoutCompletion();
+      }
+    }
+
+    function updateProgressUI(done, total) {
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('dayProgressText').textContent = `${pct}%`;
+      document.getElementById('dayProgressBar').style.width = `${pct}%`;
+    }
+
+    function checkWorkoutCompletion() {
+      if (currentViewType !== 'A' && currentViewType !== 'B') return;
+      const todayData = getTodayData();
+      const allDone = EXERCISES[currentViewType].every(ex => todayData[ex.id] && todayData[ex.id].every(Boolean));
+      const todayKey = todayDateStr();
+      if (allDone && !state.completedDays.includes(todayKey)) {
+        state.completedDays.push(todayKey);
+        saveState();
+        document.getElementById('streakCount').textContent = state.completedDays.length;
+        playBeep(880, 0.15, 3);
+        showToast('🔥 Treino do dia 100% concluído!');
+      }
+    }
+
+    function renderSchedule() {
+      const realToday = new Date().getDay();
+      document.getElementById('scheduleList').innerHTML = DAYS.map(d => {
+        const isToday = d.idx === realToday;
+        const badge = d.type === 'A' ? 'bg-emerald-500/15 text-emerald-400' :
+                      d.type === 'B' ? 'bg-sky-500/15 text-sky-400' :
+                      d.type === 'RUN' ? 'bg-amber-500/15 text-amber-400' : 'bg-slate-700/40 text-slate-300';
+        return `
+          <div onclick="quickSwitch('${d.type}'); switchTab('today');" class="cursor-pointer flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0B1120] border ${isToday ? 'border-emerald-500' : 'border-[#1E2D4A]'} hover:border-emerald-500/50 transition">
+            <div>
+              <div class="text-xs font-extrabold text-white flex items-center gap-2">
+                ${d.name} ${isToday ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500 text-[#0B1120] text-[9px] font-black">HOJE</span>' : ''}
+              </div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${d.subtitle}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase shrink-0 ${badge}">${d.label}</span>
+          </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. TIMERS (REST, VACUUM, PLANK, RUNNING INTERVALS)
+    // =========================================================================
+    let restInterval = null, restTotal = 60, restLeft = 60;
+    function startRestTimer(seconds) {
+      clearInterval(restInterval);
+      restTotal = seconds; restLeft = seconds;
+      const bar = document.getElementById('restTimerBar');
+      bar.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+      updateRestUI();
+      restInterval = setInterval(() => {
+        restLeft--; updateRestUI();
+        if (restLeft <= 0) {
+          clearInterval(restInterval); playBeep(920, 0.2, 3);
+          showToast('⏱ Descanso finalizado! Próxima série.');
+          setTimeout(stopRestTimer, 1500);
+        }
+      }, 1000);
+    }
+    function addRestTime(sec) { restLeft += sec; restTotal = Math.max(restTotal, restLeft); updateRestUI(); }
+    function stopRestTimer() {
+      clearInterval(restInterval);
+      document.getElementById('restTimerBar').classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+    }
+    function updateRestUI() {
+      document.getElementById('restClock').textContent = `${restLeft}s`;
+      document.getElementById('restCircle').style.strokeDashoffset = (113.1 * (1 - restLeft / restTotal)).toFixed(1);
+    }
+
+    // Vacuum 4-Phase Timer (4s -> 4s -> 25s -> 10s)
+    let vacTimer = null, vacRunning = false, vacIdx = 0, vacLeft = 25;
+    const vacPhases = [
+      { label: '1. Inspirar fundo', sec: 4, color: 'text-slate-300' },
+      { label: '2. Expirar tudo', sec: 4, color: 'text-amber-400' },
+      { label: '3. Sugar & Segurar', sec: 25, color: 'text-sky-400' },
+      { label: '4. Relaxar', sec: 10, color: 'text-emerald-400' }
+    ];
+    function toggleVacuumTimer() {
+      const btn = document.getElementById('vacuumBtn');
+      if (vacRunning) {
+        clearInterval(vacTimer); vacRunning = false; btn.textContent = 'Iniciar Guia';
+        document.getElementById('vacuumPhase').textContent = 'Pausado'; return;
+      }
+      vacRunning = true; vacIdx = 0; vacLeft = vacPhases[0].sec; btn.textContent = 'Parar';
+      updateVacuumUI(); playBeep(600, 0.1, 1);
+      vacTimer = setInterval(() => {
+        vacLeft--;
+        if (vacLeft <= 0) {
+          vacIdx = (vacIdx + 1) % vacPhases.length;
+          vacLeft = vacPhases[vacIdx].sec;
+          playBeep(vacIdx === 2 ? 880 : 620, 0.15, vacIdx === 2 ? 2 : 1);
+        }
+        updateVacuumUI();
+      }, 1000);
+    }
+    function updateVacuumUI() {
+      const p = vacPhases[vacIdx];
+      const lbl = document.getElementById('vacuumPhase');
+      lbl.textContent = p.label;
+      lbl.className = `text-[10px] font-bold uppercase tracking-wider ${p.color}`;
+      document.getElementById('vacuumClock').textContent = `00:${String(vacLeft).padStart(2, '0')}`;
+    }
+
+    // Plank Timer
+    let plankTimer = null, plankLeft = 60, plankRunning = false;
+    function togglePlankTimer() {
+      const btn = document.getElementById('plankBtn');
+      if (plankRunning) {
+        clearInterval(plankTimer); plankRunning = false; plankLeft = 60;
+        if (btn) btn.textContent = 'Iniciar 60s';
+        const clk = document.getElementById('plankClock'); if (clk) clk.textContent = '01:00';
+        return;
+      }
+      plankRunning = true; plankLeft = 60; if (btn) btn.textContent = 'Parar';
+      playBeep(700, 0.1, 1);
+      plankTimer = setInterval(() => {
+        plankLeft--;
+        const clk = document.getElementById('plankClock');
+        if (clk) clk.textContent = `00:${String(plankLeft).padStart(2, '0')}`;
+        if (plankLeft <= 0) {
+          clearInterval(plankTimer); plankRunning = false;
+          if (btn) btn.textContent = 'Iniciar 60s';
+          playBeep(950, 0.2, 3); showToast('🔥 60s de Prancha concluídos!');
+        }
+      }, 1000);
+    }
+
+    // Running Intervals
+    function setRunWeek(mode) {
+      const isOdd = mode === 'odd';
+      document.getElementById('runWeekOdd').classList.toggle('hidden', !isOdd);
+      document.getElementById('runWeekEven').classList.toggle('hidden', isOdd);
+      document.getElementById('btnWeekOdd').className = isOdd ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-[#0B1120] transition' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+      document.getElementById('btnWeekEven').className = !isOdd ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-[#0B1120] transition' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+    }
+    const runSteps = [{ label: 'Aquecimento (Trote Leve)', sec: 300, round: 'Aquec.', color: 'text-emerald-400' }];
+    for (let i = 1; i <= 8; i++) {
+      runSteps.push({ label: `TIRO FORTE #${i} (Pace 5:00–5:20)`, sec: 90, round: `Tiro ${i} / 8`, color: 'text-amber-400' });
+      if (i < 8) runSteps.push({ label: 'Recuperação (Andar/Trotar)', sec: 90, round: `Desc. ${i} / 7`, color: 'text-sky-400' });
+    }
+    let runStepIdx = 0, runLeft = runSteps[0].sec, runTimer = null, runRunning = false;
+    function formatMMSS(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
+    function updateIntervalUI() {
+      const st = runSteps[runStepIdx];
+      document.getElementById('intervalRound').textContent = st.round;
+      const lbl = document.getElementById('intervalPhaseLabel');
+      lbl.textContent = st.label; lbl.className = `text-xs font-bold uppercase ${st.color}`;
+      document.getElementById('intervalClock').textContent = formatMMSS(runLeft);
+      document.getElementById('intervalProgressBar').style.width = `${(((runStepIdx + (1 - runLeft / st.sec)) / runSteps.length) * 100).toFixed(1)}%`;
+    }
+    function toggleIntervalTimer() {
+      const btn = document.getElementById('intervalStartBtn');
+      if (runRunning) { clearInterval(runTimer); runRunning = false; btn.textContent = 'Retomar'; return; }
+      runRunning = true; btn.textContent = 'Pausar'; playBeep(780, 0.12, 1);
+      runTimer = setInterval(() => {
+        runLeft--;
+        if (runLeft <= 0) {
+          if (runStepIdx < runSteps.length - 1) { runStepIdx++; runLeft = runSteps[runStepIdx].sec; playBeep(900, 0.18, 2); }
+          else { clearInterval(runTimer); runRunning = false; btn.textContent = 'Iniciar'; playBeep(980, 0.2, 3); showToast('🏁 Todos os 8 tiros concluídos!'); }
+        }
+        updateIntervalUI();
+      }, 1000);
+    }
+    function skipIntervalPhase() { if (runStepIdx < runSteps.length - 1) { runStepIdx++; runLeft = runSteps[runStepIdx].sec; updateIntervalUI(); } }
+    function resetIntervalTimer() { clearInterval(runTimer); runRunning = false; runStepIdx = 0; runLeft = runSteps[0].sec; document.getElementById('intervalStartBtn').textContent = 'Iniciar'; updateIntervalUI(); }
+
+    // =========================================================================
+    // 8. METRICS TRACKER
+    // =========================================================================
+    function saveMetric(e) {
+      e.preventDefault();
+      const date = document.getElementById('mDate').value;
+      const waist = parseFloat(document.getElementById('mWaist').value);
+      const pullups = parseInt(document.getElementById('mPullups').value, 10);
+      const runTime = document.getElementById('mRunTime').value.trim();
+      const [m, s] = runTime.split(':').map(Number);
+      const paceSec = Math.round((m * 60 + s) / 5);
+      state.metrics.unshift({ id: Date.now(), date, waist, pullups, runTime, paceSec });
+      saveState(); renderMetrics(); e.target.reset();
+      document.getElementById('mDate').value = todayDateStr();
+      showToast('📊 Medição salva com sucesso!');
+    }
+    function deleteMetric(id) { state.metrics = state.metrics.filter(m => m.id !== id); saveState(); renderMetrics(); }
+    function renderMetrics() {
+      const tbody = document.getElementById('metricsTableBody');
+      if (!state.metrics.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-slate-500">Nenhuma medição registrada ainda.</td></tr>`;
+        document.getElementById('bestPaceBadge').textContent = 'Sem registro';
+        document.getElementById('paceGoalBar').style.width = '5%';
+        return;
+      }
+      tbody.innerHTML = state.metrics.map(m => `
+        <tr class="text-slate-200">
+          <td class="py-2.5 pr-3 font-semibold">${m.date.split('-').reverse().join('/')}</td>
+          <td class="py-2.5 px-3">${m.waist} cm</td>
+          <td class="py-2.5 px-3 font-bold text-emerald-400">${m.pullups}</td>
+          <td class="py-2.5 px-3">${m.runTime}</td>
+          <td class="py-2.5 px-3 font-bold text-amber-400">${formatMMSS(m.paceSec)}/km</td>
+          <td class="py-2.5 pl-3 text-right"><button onclick="deleteMetric(${m.id})" class="text-rose-400 hover:text-rose-300 font-bold">✕</button></td>
+        </tr>`).join('');
+      const bestPace = Math.min(...state.metrics.map(m => m.paceSec));
+      document.getElementById('bestPaceBadge').textContent = `Melhor Pace: ${formatMMSS(bestPace)}/km`;
+      document.getElementById('paceGoalBar').style.width = `${Math.max(5, Math.min(100, ((450 - bestPace) / 150) * 100)).toFixed(1)}%`;
+    }
+
+    // =========================================================================
+    // 9. INIT
+    // =========================================================================
+    // 9. PWA STANDALONE (MANIFEST, OFFSCREEN PNG ICONS, SW & INSTALL PROMPT)
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    function createPwaIconPng(size) {
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#0b0f19';
+      ctx.fillRect(0, 0, size, size);
+
+      // Emerald outer ring
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = size * 0.065;
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size * 0.41, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Stylized dumbbell at upper center
+      const cy = size * 0.37;
+      ctx.fillStyle = '#06b6d4';
+      ctx.fillRect(size * 0.25, cy - size * 0.08, size * 0.08, size * 0.16);
+      ctx.fillRect(size * 0.67, cy - size * 0.08, size * 0.08, size * 0.16);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(size * 0.33, cy - size * 0.025, size * 0.34, size * 0.05);
+
+      // "6M" bold label
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = `900 ${Math.round(size * 0.25)}px Inter, system-ui, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('6M', size / 2, size * 0.66);
+
+      return c.toDataURL('image/png');
+    }
+
+    function initPWA() {
+      try {
+        const icon192 = createPwaIconPng(192);
+        const icon512 = createPwaIconPng(512);
+
+        const appleIcon = document.getElementById('apple-touch-icon');
+        if (appleIcon) appleIcon.href = icon192;
+
+        const manifestObj = {
+          name: 'Protocolo 6 Meses',
+          short_name: 'Treino 6M',
+          start_url: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#0b0f19',
+          theme_color: '#0b0f19',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+
+        const manifestEl = document.getElementById('pwa-manifest');
+        if (manifestEl) {
+          manifestEl.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+        }
+      } catch (e) {}
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const btn = document.getElementById('installAppBtn');
+        if (btn) btn.classList.remove('hidden');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        const btn = document.getElementById('installAppBtn');
+        if (btn) btn.classList.add('hidden');
+        showToast('📲 App instalado na tela inicial!');
+      });
+    }
+
+    async function triggerInstallPrompt() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 10. INIT
+    // =========================================================================
+    window.onload = function () {
+      initPWA();
+      document.getElementById('mDate').value = todayDateStr();
+      document.getElementById('streakCount').textContent = state.completedDays.length;
+      updateQuickPills();
+      renderVacuumSets();
+      renderWorkoutView();
+      renderSchedule();
+      renderMetrics();
+      updateIntervalUI();
+      registerCanvas('stomach_vacuum', document.getElementById('canvas-stomach_vacuum'));
+      requestAnimationFrame(animLoop);
+    };
+  </script>
+</body>
+</html>
