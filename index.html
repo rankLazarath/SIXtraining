@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>GREG &amp; NATH — Protocolo de Treino PWA</title>
+  <title>Protocolo 6 Meses — GREG &amp; NATH</title>
 
   <!-- PWA & Mobile App Meta Tags -->
   <meta name="mobile-web-app-capable" content="yes" />
@@ -23,7 +23,7 @@
   <style>
     :root {
       --accent: #10B981;
-      --accent-2: #06B6D4;
+      --accent-2: #38BDF8;
       --accent-soft: rgba(16, 185, 129, 0.16);
       --accent-glow: rgba(16, 185, 129, 0.42);
       --accent-text-on: #042117;
@@ -58,10 +58,8 @@
     .pwa-bottom-bar {
       bottom: max(12px, env(safe-area-inset-bottom));
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Mobile Horizontal Tabs Bar — Guaranteed Full Scroll */
+    /* Barra de Abas Horizontal — Scroll completo no mobile sem cortar a última guia */
     .tabs-nav {
       display: flex;
       flex-wrap: nowrap;
@@ -140,7 +138,7 @@
   <header class="pwa-header sticky top-0 z-30 bg-[#0b0f19]/95 backdrop-blur-md border-b border-[#1E2D4A]">
     <div class="max-w-3xl mx-auto px-4 pb-2.5 flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5 min-w-0">
-        <!-- Profile Switcher Icon Button (GREG <-> NATH) -->
+        <!-- Botão de Alternância de Perfil (GREG <-> NATH) -->
         <button id="profileSwitchBtn" type="button" title="Alternar entre GREG e NATH" aria-label="Alternar Perfil" class="profile-icon-btn relative w-11 h-11 rounded-xl flex items-center justify-center shrink-0 cursor-pointer">
           <svg id="profileIconSvg" class="w-5 h-5 text-[#042117]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -150,7 +148,7 @@
 
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 id="appTitle" class="text-sm sm:text-base font-black tracking-tight text-white truncate leading-tight">GREG — PROTOCOLO 6M</h1>
+            <h1 id="appTitle" class="text-sm sm:text-base font-black tracking-tight text-white truncate leading-tight">PROTOCOLO 6 MESES — GREG</h1>
             <span id="profilePill" class="px-1.5 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider accent-bg shrink-0">GREG</span>
           </div>
           <p id="appSubtitle" class="text-[10px] sm:text-xs text-slate-400 font-medium truncate">Barra Fixa • Halteres 12kg • Corrida 5K</p>
@@ -169,17 +167,23 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs (Fixed Mobile Horizontal Scroll) -->
+    <!-- Barra de Abas (6 abas com scroll horizontal completo no mobile) -->
     <div class="max-w-3xl mx-auto">
       <nav id="tabsNav" class="tabs-nav">
         <button type="button" data-tab="today" class="tab-btn active-tab px-3.5 py-2 rounded-xl text-xs border border-transparent transition-all">
           Treino do Dia
         </button>
+        <button type="button" data-tab="A" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
+          Treino A
+        </button>
+        <button type="button" data-tab="B" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
+          Treino B
+        </button>
+        <button type="button" id="tabBtnCardio" data-tab="cardio" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
+          Corrida 5km
+        </button>
         <button type="button" data-tab="schedule" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
           Cronograma
-        </button>
-        <button type="button" id="tabBtnCardio" data-tab="running" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
-          Corrida 5km
         </button>
         <button type="button" data-tab="goals" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
           Metas &amp; Evolução
@@ -191,19 +195,10 @@
   <!-- Main Content -->
   <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
 
-    <!-- ==================== TAB 1: TREINO DO DIA ==================== -->
-    <section id="tab-today" class="tab-panel space-y-4">
+    <!-- ==================== TAB: TREINO DO DIA / A / B ==================== -->
+    <section id="tab-workout" class="tab-panel space-y-4">
 
-      <!-- Quick View Switcher -->
-      <div class="glass-card rounded-2xl p-3 space-y-2.5">
-        <div class="flex items-center justify-between px-1 gap-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Acesso Rápido</span>
-          <span id="todayBadge" class="text-[11px] font-bold accent-text truncate"></span>
-        </div>
-        <div id="quickPillsContainer" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
-      </div>
-
-      <!-- Daily Stomach Vacuum Card (GREG only) -->
+      <!-- Card Diário do Stomach Vacuum (Exibido no Treino do Dia) -->
       <div id="vacuumCard" class="glass-card rounded-2xl p-4 border-l-4 border-l-cyan-400">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-start gap-3">
@@ -211,9 +206,9 @@
               <canvas id="canvas-stomach_vacuum" class="w-full h-full block"></canvas>
             </div>
             <div>
-              <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-400 text-[10px] font-extrabold uppercase tracking-wider">Matinal • Em Jejum</span>
+              <span id="vacuumBadge" class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-400 text-[10px] font-extrabold uppercase tracking-wider">Matinal • Em Jejum</span>
               <h2 class="text-sm sm:text-base font-extrabold text-white mt-1">Stomach Vacuum (4 × 25s)</h2>
-              <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">1. Inspirar 4s → 2. Soltar ar 4s → 3. Sugar umbigo 25s → 4. Relaxar 15s.</p>
+              <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">1. Inspirar 4s → 2. Soltar todo ar 4s → 3. Sugar umbigo 25s → 4. Relaxar 15s.</p>
             </div>
           </div>
 
@@ -234,11 +229,14 @@
         </div>
       </div>
 
-      <!-- Workout Header & Progress Bar -->
+      <!-- Cabeçalho do Treino & Barra de Progresso -->
       <div class="glass-card rounded-2xl p-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <span id="dayTypeTag" class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider mb-1.5"></span>
+            <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+              <span id="dayTypeTag" class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider"></span>
+              <span id="todayBadge" class="text-[11px] font-bold text-slate-400"></span>
+            </div>
             <h2 id="dayTitle" class="text-lg sm:text-xl font-black text-white"></h2>
             <p id="daySubtitle" class="text-xs text-slate-400 mt-0.5"></p>
           </div>
@@ -252,36 +250,20 @@
         </div>
       </div>
 
-      <!-- Exercise Cards Container -->
+      <!-- Lista de Exercícios -->
       <div id="exerciseContainer" class="space-y-4"></div>
     </section>
 
-    <!-- ==================== TAB 2: CRONOGRAMA ==================== -->
-    <section id="tab-schedule" class="tab-panel hidden space-y-4">
-      <div class="glass-card rounded-2xl p-4">
-        <h2 id="scheduleTitle" class="text-base font-black text-white">Cronograma Semanal Fixo</h2>
-        <p id="scheduleSubtitle" class="text-xs text-slate-400 mt-1">Toque em qualquer dia para abrir o treino correspondente.</p>
-        <div id="scheduleList" class="mt-4 space-y-2.5"></div>
-      </div>
+    <!-- ==================== TAB: CARDIO (CORRIDA 5KM GREG / CORDA & ESTEIRA NATH) ==================== -->
+    <section id="tab-cardio" class="tab-panel hidden space-y-4">
 
-      <div id="gregProgressionBox" class="glass-card rounded-2xl p-4 space-y-2.5">
-        <h3 class="text-xs font-black accent-text uppercase tracking-wider">Regras de Progressão (Halteres até 12kg)</h3>
-        <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
-          <li class="flex gap-2"><span class="accent-text font-black">1.</span><span><strong>Cadência controlada:</strong> Desça em 3 segundos, pause 1 segundo no ponto de maior alongamento e suba firme.</span></li>
-          <li class="flex gap-2"><span class="accent-text font-black">2.</span><span><strong>Descanso progressivo:</strong> Meses 1–2: 90s; Meses 3–4: 60s; Meses 5–6: 45s.</span></li>
-          <li class="flex gap-2"><span class="accent-text font-black">3.</span><span><strong>Pernas unilaterais:</strong> Búlgaro, Afundo e Panturrilha unilateral dobram a carga efetiva dos seus halteres de 12kg.</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: CORRIDA 5KM / CARDIO ==================== -->
-    <section id="tab-running" class="tab-panel hidden space-y-4">
-      <div class="glass-card rounded-2xl p-4 border-t-4 border-t-amber-500">
+      <!-- GREG: Corrida 5km -->
+      <div id="gregCardioPanel" class="glass-card rounded-2xl p-4 border-t-4 border-t-amber-500">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <span id="cardioBadge" class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 text-[10px] font-extrabold uppercase tracking-wider">Quarta-Feira • Progressão 5K</span>
-            <h2 id="cardioHeading" class="text-lg font-black text-white mt-1">Rumo ao Pace 5:00 / km</h2>
-            <p id="cardioSub" class="text-xs text-slate-400">Alterne Semana Ímpar (tiros) e Semana Par (5 km contínuos).</p>
+            <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 text-[10px] font-extrabold uppercase tracking-wider">Quarta-Feira • Progressão 5K</span>
+            <h2 class="text-lg font-black text-white mt-1">Rumo ao Pace 5:00 / km</h2>
+            <p class="text-xs text-slate-400">Alterne Semana Ímpar (tiros) e Semana Par (5 km contínuos).</p>
           </div>
           <div class="flex bg-[#0B1120] p-1 rounded-xl border border-[#1E2D4A] self-start">
             <button type="button" id="btnWeekOdd" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-[#0B1120] transition cursor-pointer">Semana Ímpar</button>
@@ -289,7 +271,6 @@
           </div>
         </div>
 
-        <!-- Running Canvas -->
         <div class="canvas-stage rounded-2xl overflow-hidden relative h-48 mb-4">
           <canvas id="canvas-corrida_5k" class="w-full h-full block"></canvas>
           <div class="absolute top-2.5 right-2.5 flex gap-1.5">
@@ -301,7 +282,7 @@
           </div>
         </div>
 
-        <!-- Odd Week -->
+        <!-- Semana Ímpar -->
         <div id="runWeekOdd" class="space-y-4">
           <div class="bg-[#0B1120] rounded-xl p-3.5 border border-[#1E2D4A]">
             <h3 class="text-sm font-extrabold text-amber-400">Tiros 8× (1m30s forte / 1m30s leve)</h3>
@@ -334,7 +315,7 @@
           </div>
         </div>
 
-        <!-- Even Week -->
+        <!-- Semana Par -->
         <div id="runWeekEven" class="hidden space-y-3">
           <div class="bg-[#0B1120] rounded-xl p-4 border border-[#1E2D4A]">
             <h3 class="text-sm font-extrabold text-amber-400">5 km Contínuos (Progressão 7:30 → 5:00/km)</h3>
@@ -361,12 +342,93 @@
           </div>
         </div>
       </div>
+
+      <!-- NATH: Corda & Esteira -->
+      <div id="nathCardioPanel" class="hidden space-y-4">
+        <!-- Cardio 1: Quarta — Corda Intervalada + Esteira -->
+        <div class="glass-card rounded-2xl p-4 border-t-4 border-t-rose-500 space-y-4">
+          <div>
+            <span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400 text-[10px] font-extrabold uppercase tracking-wider">Cardio 1 • Quarta-Feira (Metabólico)</span>
+            <h2 class="text-lg font-black text-white mt-1">Corda Intervalada + Esteira Inclinada</h2>
+            <p class="text-xs text-slate-400">10–15 min de Corda (40s pulando / 30s descansando) + 20 min de Esteira Inclinada (8–10%, 4.5–5.5 km/h).</p>
+          </div>
+
+          <!-- Canvas Pular Corda -->
+          <div class="canvas-stage rounded-2xl overflow-hidden relative h-48">
+            <canvas id="canvas-pular_corda" class="w-full h-full block"></canvas>
+            <div class="absolute top-2.5 right-2.5 flex gap-1.5">
+              <button type="button" data-action="toggle-play" data-anim="pular_corda" id="play-pular_corda" class="px-2.5 py-1 rounded-lg bg-[#0B1120]/85 border border-[#1E2D4A] text-[11px] font-bold text-white cursor-pointer">⏸ Pausar</button>
+              <button type="button" data-action="toggle-speed" data-anim="pular_corda" id="speed-pular_corda" class="px-2.5 py-1 rounded-lg bg-[#0B1120]/85 border border-[#1E2D4A] text-[11px] font-bold text-rose-400 cursor-pointer">1.0x</button>
+            </div>
+            <div class="absolute bottom-2.5 left-3 text-[11px] font-bold text-rose-400 bg-[#0B1120]/85 px-2.5 py-1 rounded-lg border border-[#1E2D4A]">
+              Saltos curtos na ponta dos pés • Cotovelos próximos ao corpo
+            </div>
+          </div>
+
+          <!-- Timer Interativo de Corda (40s / 30s) -->
+          <div class="bg-gradient-to-br from-[#131C31] to-[#0E1629] rounded-2xl p-4 border border-rose-500/35">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-rose-400">Timer Corda Intervalada (40s / 30s)</span>
+              <span id="ropeRound" class="text-xs font-bold text-slate-300">Round 1 / 12</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 my-2 flex-wrap">
+              <div>
+                <div id="ropePhaseLabel" class="text-xs font-bold text-rose-400 uppercase">PULAR CORDA (40s)</div>
+                <div id="ropeClock" class="text-4xl font-black tabular-nums text-white tracking-tight">00:40</div>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" id="ropeStartBtn" class="px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-black transition cursor-pointer">Iniciar</button>
+                <button type="button" id="ropeSkipBtn" class="px-3 py-2.5 rounded-xl bg-[#0B1120] border border-[#1E2D4A] text-slate-300 hover:text-white text-xs font-bold cursor-pointer">Pular ⏭</button>
+                <button type="button" id="ropeResetBtn" class="px-3 py-2.5 rounded-xl bg-[#0B1120] border border-[#1E2D4A] text-slate-400 hover:text-white text-xs font-bold cursor-pointer">↺</button>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-[#0B1120] rounded-full overflow-hidden mt-3">
+              <div id="ropeProgressBar" class="h-full bg-gradient-to-r from-rose-500 to-purple-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cardio 2: Sábado — Esteira Inclinada Contínua (Zona 2) -->
+        <div class="glass-card rounded-2xl p-4 border-t-4 border-t-purple-500 space-y-4">
+          <div>
+            <span class="px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-400 text-[10px] font-extrabold uppercase tracking-wider">Cardio 2 • Sábado (Contínuo / Zona 2)</span>
+            <h2 class="text-lg font-black text-white mt-1">Esteira Inclinada Contínua (35–45 min)</h2>
+            <p class="text-xs text-slate-400">Inclinação 8–12% em ritmo constante onde consiga falar frases curtas + 5 min opcionais de corda leve no final.</p>
+          </div>
+
+          <!-- Canvas Esteira Inclinada -->
+          <div class="canvas-stage rounded-2xl overflow-hidden relative h-48">
+            <canvas id="canvas-esteira_inclinada" class="w-full h-full block"></canvas>
+            <div class="absolute top-2.5 right-2.5 flex gap-1.5">
+              <button type="button" data-action="toggle-play" data-anim="esteira_inclinada" id="play-esteira_inclinada" class="px-2.5 py-1 rounded-lg bg-[#0B1120]/85 border border-[#1E2D4A] text-[11px] font-bold text-white cursor-pointer">⏸ Pausar</button>
+              <button type="button" data-action="toggle-speed" data-anim="esteira_inclinada" id="speed-esteira_inclinada" class="px-2.5 py-1 rounded-lg bg-[#0B1120]/85 border border-[#1E2D4A] text-[11px] font-bold text-purple-400 cursor-pointer">1.0x</button>
+            </div>
+            <div class="absolute bottom-2.5 left-3 text-[11px] font-bold text-purple-300 bg-[#0B1120]/85 px-2.5 py-1 rounded-lg border border-[#1E2D4A]">
+              Inclinação 8–12% • Sem segurar no corrimão para máxima queima
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== TAB 4: METAS & EVOLUÇÃO ==================== -->
+    <!-- ==================== TAB: CRONOGRAMA ==================== -->
+    <section id="tab-schedule" class="tab-panel hidden space-y-4">
+      <div class="glass-card rounded-2xl p-4">
+        <h2 class="text-base font-black text-white">Cronograma Semanal Fixo</h2>
+        <p class="text-xs text-slate-400 mt-1">Toque em qualquer dia para abrir o treino correspondente.</p>
+        <div id="scheduleList" class="mt-4 space-y-2.5"></div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 space-y-2.5">
+        <h3 class="text-xs font-black accent-text uppercase tracking-wider">Regras de Progressão</h3>
+        <ul id="progressionRulesList" class="text-xs text-slate-300 space-y-2 leading-relaxed"></ul>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: METAS & EVOLUÇÃO ==================== -->
     <section id="tab-goals" class="tab-panel hidden space-y-4">
 
-      <!-- GREG Goals Section -->
+      <!-- Metas GREG -->
       <div id="gregGoalsBlock" class="space-y-4">
         <div class="glass-card rounded-2xl p-4">
           <div class="flex items-center justify-between mb-2">
@@ -400,7 +462,7 @@
             <span class="text-[10px] font-black uppercase tracking-wider text-emerald-400">Meta 3 Meses</span>
             <h3 class="text-sm font-extrabold text-white mt-1">Queima Gordura Visceral</h3>
             <ul class="text-xs text-slate-400 mt-2 space-y-1.5">
-              <li>• Queda forte da gordura visceral; gomos surgindo.</li>
+              <li>• Queda drástica da gordura visceral; gomos surgindo.</li>
               <li>• Domínio dos halteres 12kg (descida 3s).</li>
               <li>• <strong class="text-white">Pace 5K:</strong> 5:45 – 6:00/km.</li>
             </ul>
@@ -417,14 +479,40 @@
         </div>
       </div>
 
-      <!-- NATH Goals Banner -->
-      <div id="nathGoalsBlock" class="hidden glass-card rounded-2xl p-4 border-t-2 border-t-rose-500">
-        <span class="text-[10px] font-black uppercase tracking-wider text-rose-400">Evolução da Nath</span>
-        <h2 class="text-base font-black text-white mt-1">Acompanhamento Pessoal</h2>
-        <p class="text-xs text-slate-400 mt-0.5">Registre suas medidas de cintura/quadril, peso ou cargas e observações de cada semana.</p>
+      <!-- Metas NATH -->
+      <div id="nathGoalsBlock" class="hidden space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-rose-400">
+            <span class="text-[10px] font-black uppercase tracking-wider text-rose-400">Meta 1 Mês</span>
+            <h3 class="text-sm font-extrabold text-white mt-1">Desinchaço &amp; Fôlego</h3>
+            <ul class="text-xs text-slate-400 mt-2 space-y-1.5">
+              <li>• Desinchaço visível e core mais firme ao toque.</li>
+              <li>• Fôlego bem maior na corda e esteira inclinada.</li>
+              <li>• Adaptação limpa às cargas dos halteres.</li>
+            </ul>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-purple-400">
+            <span class="text-[10px] font-black uppercase tracking-wider text-purple-400">Meta 3 Meses</span>
+            <h3 class="text-sm font-extrabold text-white mt-1">Medidas &amp; Glúteos Firmes</h3>
+            <ul class="text-xs text-slate-400 mt-2 space-y-1.5">
+              <li>• Queda de medidas na cintura e abdômen inferior.</li>
+              <li>• Glúteos mais firmes e empinados (Hip Thrust).</li>
+              <li>• Interno da coxa e braços mais rígidos.</li>
+            </ul>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-amber-400">
+            <span class="text-[10px] font-black uppercase tracking-wider text-amber-400">Meta 6 Meses</span>
+            <h3 class="text-sm font-extrabold text-white mt-1">Corpo Torneado &amp; Atlético</h3>
+            <ul class="text-xs text-slate-400 mt-2 space-y-1.5">
+              <li>• Redução expressiva da gordura subcutânea.</li>
+              <li>• Abdômen liso/marcado e pernas bem torneadas.</li>
+              <li>• Postura atlética com ombros desenhados.</li>
+            </ul>
+          </div>
+        </div>
       </div>
 
-      <!-- Evolution Form (Adapts to GREG or NATH) -->
+      <!-- Formulário de Evolução (Adapta-se a GREG ou NATH) -->
       <div class="glass-card rounded-2xl p-4">
         <h3 class="text-sm font-extrabold text-white mb-3">Registrar Evolução</h3>
         <form id="metricsForm" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -452,7 +540,7 @@
         </form>
       </div>
 
-      <!-- History Table -->
+      <!-- Histórico -->
       <div class="glass-card rounded-2xl p-4 overflow-x-auto">
         <h3 class="text-sm font-extrabold text-white mb-3">Histórico de Medições</h3>
         <table class="w-full text-left border-collapse text-xs">
@@ -496,32 +584,12 @@
   <!-- Toast Notification -->
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl text-xs font-extrabold shadow-xl opacity-0 -translate-y-4 pointer-events-none whitespace-nowrap"></div>
 
-  <!-- Import JSON Modal (NATH Profile) -->
-  <div id="importModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card rounded-2xl w-full max-w-lg p-5 border border-rose-500/40 space-y-3.5">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400 text-[10px] font-extrabold uppercase tracking-wider">NATH — MEU TREINO</span>
-          <h3 class="text-base font-black text-white mt-1">Importar JSON do Treino</h3>
-        </div>
-        <button type="button" id="closeModalBtn" class="w-8 h-8 rounded-xl bg-[#0B1120] border border-[#1E2D4A] text-slate-400 hover:text-white text-xs font-bold cursor-pointer">✕</button>
-      </div>
-      <p class="text-xs text-slate-400 leading-relaxed">Cole abaixo o JSON gerado pela IA da Nath. O cronograma, exercícios, séries e descansos serão carregados imediatamente.</p>
-      <textarea id="jsonImportInput" rows="8" placeholder='{"planName":"Treino da Nath","days":[...],"exercises":{"A":[...]}}' class="w-full p-3 rounded-xl bg-[#0B1120] border border-[#1E2D4A] text-xs font-mono text-rose-200 focus:outline-none focus:border-rose-500"></textarea>
-      <div id="jsonImportError" class="hidden text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></div>
-      <div class="flex items-center justify-end gap-2 pt-1">
-        <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-xl bg-[#0B1120] border border-[#1E2D4A] text-xs font-bold text-slate-300 cursor-pointer">Cancelar</button>
-        <button type="button" id="applyJsonBtn" class="px-5 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-purple-500 text-white text-xs font-black shadow-lg shadow-rose-500/25 cursor-pointer">Carregar Treino</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function () {
       'use strict';
 
       // =========================================================================
-      // 1. SAFE STORAGE & BROWSER API HELPERS (ZERO-CRASH GUARANTEE)
+      // 1. SAFE STORAGE & BROWSER API HELPERS
       // =========================================================================
       const memStore = {};
       function safeGet(key, fallback = null) {
@@ -536,180 +604,132 @@
         memStore[key] = val;
         try { window.localStorage.setItem(key, val); } catch (e) {}
       }
-      function safeCopyText(text) {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          return true;
-        } catch (e) {
-          return false;
-        }
-      }
 
       // =========================================================================
       // 2. COMPLETE WORKOUT DATA (GREG & NATH)
       // =========================================================================
-      const GREG_DAYS = [
-        { idx: 1, short: 'Seg', name: 'Segunda-feira', type: 'A', label: 'Treino A', title: 'Treino A — Superior + Core Rígido', subtitle: 'Costas, peito, ombros, braços e abdômen na barra', color: 'emerald' },
-        { idx: 2, short: 'Ter', name: 'Terça-feira', type: 'B', label: 'Treino B', title: 'Treino B — Inferior + Core Anti-extensão', subtitle: 'Pernas unilaterais com halteres 12kg + core blindado', color: 'sky' },
-        { idx: 3, short: 'Qua', name: 'Quarta-feira', type: 'RUN', label: 'Corrida 5K', title: 'Corrida 5 km — Progressão Pace 5:00/km', subtitle: 'Alternar Semana Ímpar (tiros) e Semana Par (5km contínuos)', color: 'amber' },
-        { idx: 4, short: 'Qui', name: 'Quinta-feira', type: 'REC', label: 'Recuperação', title: 'Recuperação Ativa + Stomach Vacuum', subtitle: 'Caminhada leve opcional e 4 séries de Stomach Vacuum em jejum', color: 'sky' },
-        { idx: 5, short: 'Sex', name: 'Sexta-feira', type: 'A', label: 'Treino A', title: 'Treino A — Superior + Core Rígido', subtitle: 'Repetir ficha A focando em superar repetições ou cadência', color: 'emerald' },
-        { idx: 6, short: 'Sáb', name: 'Sábado', type: 'B', label: 'Treino B', title: 'Treino B — Inferior + Core Anti-extensão', subtitle: 'Repetir ficha B com foco em controle excêntrico (3s)', color: 'sky' },
-        { idx: 0, short: 'Dom', name: 'Domingo', type: 'REST', label: 'Descanso Total', title: 'Descanso Total', subtitle: 'Recuperação muscular completa, sono e hidratação', color: 'slate' }
-      ];
-
-      const GREG_EXERCISES = {
-        A: [
-          { id: 'barra_fixa', anim: 'barra_fixa', name: 'Barra Fixa (Pegada Pronada)', muscle: 'Costas & Bíceps', sets: 4, reps: 'até 1–2 reps da falha', load: 'Peso corporal', rest: 90, tip: 'Pegada um pouco mais aberta que os ombros. Suba até o queixo passar a barra e desça controlando totalmente o peso sem balançar.' },
-          { id: 'flexao', anim: 'flexao', name: 'Flexão de Braço', muscle: 'Peitoral & Tríceps', sets: 4, reps: '12–20 reps', load: 'Peso corporal', rest: 60, tip: 'Corpo alinhado como uma prancha, abdômen travado. Desça o peito até quase tocar o chão. Para dificultar, eleve os pés ou desça em 3s.' },
-          { id: 'supino_chao', anim: 'supino_chao', name: 'Supino no Chão com Halteres', muscle: 'Peitoral & Tríceps', sets: 3, reps: '15 reps (pausa 1s)', load: '12 kg cada', rest: 60, tip: 'Deitado no colchonete com joelhos dobrados para cima e pés firmes no chão. Desça até os cotovelos encostarem no solo, pause 1s e empurre.' },
-          { id: 'desenvolvimento_ombros', anim: 'desenvolvimento_ombros', name: 'Desenvolvimento de Ombros', muscle: 'Deltoides', sets: 3, reps: '12–15 reps', load: '12 kg cada', rest: 60, tip: 'Em pé com abdômen firme. Empurre os halteres acima da cabeça sem arquear a lombar e desça até a altura das orelhas.' },
-          { id: 'elevacao_lateral', anim: 'elevacao_lateral', name: 'Elevação Lateral', muscle: 'Deltoide Lateral', sets: 4, reps: '15 reps', load: '6 a 10 kg cada', rest: 45, tip: 'Cotovelos levemente flexionados. Eleve os braços lateralmente até a altura dos ombros sem dar impulso com o tronco.' },
-          { id: 'rosca_direta', anim: 'rosca_direta', name: 'Rosca Direta com Halteres (Biset 1/2)', muscle: 'Bíceps', sets: 3, reps: '12–15 reps', load: '10–12 kg cada', rest: 0, tip: 'Cotovelos travados ao lado do tronco. Suba contraindo o bíceps e vá direto para o Tríceps Francês sem descanso.' },
-          { id: 'triceps_frances', anim: 'triceps_frances', name: 'Tríceps Francês com Halter (Biset 2/2)', muscle: 'Tríceps', sets: 3, reps: '12–15 reps', load: '12 kg', rest: 60, tip: 'Braços apontados para o teto ao lado das orelhas. Flexione apenas os cotovelos descendo o halter atrás da cabeça e estenda completo.' },
-          { id: 'abdominal_barra', anim: 'abdominal_barra', name: 'Abdominal na Barra (Elevação de Pernas)', muscle: 'Abdômen & Core', sets: 4, reps: '10–15 reps', load: 'Peso corporal', rest: 60, tip: 'Pendurado na barra, eleve as pernas contraindo o abdômen e encurtando a pelve. Desça devagar sem usar embalo.' }
-        ],
-        B: [
-          { id: 'agachamento_bulgaro', anim: 'agachamento_bulgaro', name: 'Agachamento Búlgaro', muscle: 'Quadríceps & Glúteos', sets: 4, reps: '10–12 reps / perna', load: '12 kg cada', rest: 75, tip: 'Peito do pé de trás apoiado no sofá/banco. Desça o joelho de trás em direção ao chão mantendo o tronco levemente inclinado à frente.' },
-          { id: 'stiff', anim: 'stiff', name: 'Stiff com Halteres', muscle: 'Posteriores & Glúteos', sets: 4, reps: '15 reps', load: '12 kg cada', rest: 60, tip: 'Joelhos semi-flexionados fixos e coluna reta. Empurre o quadril para trás descendo os halteres rente às pernas até alongar o posterior.' },
-          { id: 'afundo', anim: 'afundo', name: 'Afundo / Passada', muscle: 'Pernas Completo', sets: 3, reps: '12 reps / perna', load: '12 kg cada', rest: 60, tip: 'Passo largo à frente, flexione os dois joelhos até ~90°. Empurre o chão pelo calcanhar da perna da frente para subir.' },
-          { id: 'panturrilha_unilateral', anim: 'panturrilha_unilateral', name: 'Panturrilha Unilateral no Degrau', muscle: 'Panturrilhas', sets: 4, reps: '20 reps / perna', load: '12 kg', rest: 45, tip: 'Apoie a ponta do pé no degrau, alongue o calcanhar bem abaixo e suba até o pico máximo segurando 1 segundo no topo.' },
-          { id: 'prancha_avancada', anim: 'prancha_avancada', name: 'Prancha Avançada / com Carga', muscle: 'Core Anti-extensão', sets: 3, reps: '45–60s', load: 'Peso corporal', rest: 60, hasPlankTimer: true, tip: 'Antebraços no chão, glúteos e abdômen contraídos ao máximo. Para dificultar, avance os cotovelos à frente da linha dos ombros.' },
-          { id: 'abdominal_infra', anim: 'abdominal_infra', name: 'Abdominal Infra / Dragon Flag Adaptado', muscle: 'Abdômen Inferior', sets: 3, reps: '12 reps', load: 'Peso corporal', rest: 60, tip: 'Deitado de costas segurando em um apoio firme atrás da cabeça. Suba as pernas tirando o quadril do chão e desça em 3s sem tocar o solo.' }
-        ]
-      };
-
-      const NATH_SAMPLE_PLAN = {
-        planName: 'Treino Feminino Base — Em Casa',
-        days: [
-          { idx: 1, short: 'Seg', name: 'Segunda-feira', type: 'A', label: 'Treino A', title: 'Treino A — Glúteos & Inferior', subtitle: 'Foco em glúteos, posteriores e pernas', color: 'emerald' },
-          { idx: 2, short: 'Ter', name: 'Terça-feira', type: 'B', label: 'Treino B', title: 'Treino B — Superior & Core', subtitle: 'Postura, braços firmes e abdômen', color: 'sky' },
-          { idx: 3, short: 'Qua', name: 'Quarta-feira', type: 'RUN', label: 'Cardio', title: 'Cardio Moderado — 30 min', subtitle: 'Caminhada acelerada, trote leve ou bike', color: 'amber' },
-          { idx: 4, short: 'Qui', name: 'Quinta-feira', type: 'A', label: 'Treino A', title: 'Treino A — Glúteos & Inferior', subtitle: 'Repetir ficha A com controle na descida', color: 'emerald' },
-          { idx: 5, short: 'Sex', name: 'Sexta-feira', type: 'B', label: 'Treino B', title: 'Treino B — Superior & Core', subtitle: 'Repetir ficha B com foco em postura', color: 'sky' },
-          { idx: 6, short: 'Sáb', name: 'Sábado', type: 'REC', label: 'Mobilidade', title: 'Alongamento & Mobilidade', subtitle: '20 min de mobilidade de quadril e coluna', color: 'sky' },
-          { idx: 0, short: 'Dom', name: 'Domingo', type: 'REST', label: 'Descanso Total', title: 'Descanso Total', subtitle: 'Recuperação muscular completa', color: 'slate' }
-        ],
-        exercises: {
-          A: [
-            { id: 'n_bulgaro', anim: 'agachamento_bulgaro', name: 'Agachamento Búlgaro', muscle: 'Glúteos & Quadríceps', sets: 4, reps: '12 reps / perna', load: 'Peso corporal ou halteres', rest: 60, tip: 'Pé de trás apoiado no sofá/cadeira. Desça controlando o movimento e suba empurrando o calcanhar.' },
-            { id: 'n_stiff', anim: 'stiff', name: 'Stiff com Halteres', muscle: 'Posteriores & Glúteos', sets: 4, reps: '15 reps', load: 'Halteres leves/médios', rest: 60, tip: 'Coluna reta e joelhos levemente dobrados. Empurre o quadril para trás sentindo alongar o posterior.' },
-            { id: 'n_afundo', anim: 'afundo', name: 'Afundo Alternado', muscle: 'Pernas & Glúteos', sets: 3, reps: '12 reps / perna', load: 'Peso corporal ou halteres', rest: 60, tip: 'Tronco reto, desça até formar ~90° nos dois joelhos.' },
-            { id: 'n_panturrilha', anim: 'panturrilha_unilateral', name: 'Panturrilha no Degrau', muscle: 'Panturrilhas', sets: 3, reps: '20 reps / perna', load: 'Peso corporal', rest: 45, tip: 'Alongue bem embaixo e segure 1 segundo na ponta máxima do pé.' }
-          ],
-          B: [
-            { id: 'n_flexao', anim: 'flexao', name: 'Flexão de Braço (Inclinada ou Solo)', muscle: 'Peitoral & Tríceps', sets: 3, reps: '10–15 reps', load: 'Peso corporal', rest: 60, tip: 'Abdômen firme. Se necessário, apoie as mãos em um sofá ou joelhos no colchonete.' },
-            { id: 'n_desenv', anim: 'desenvolvimento_ombros', name: 'Desenvolvimento de Ombros', muscle: 'Ombros', sets: 3, reps: '12–15 reps', load: 'Halteres leves', rest: 60, tip: 'Empurre os halteres acima da cabeça sem arquear a lombar.' },
-            { id: 'n_lateral', anim: 'elevacao_lateral', name: 'Elevação Lateral', muscle: 'Deltoide Lateral', sets: 3, reps: '15 reps', load: 'Halteres leves', rest: 45, tip: 'Eleve até a altura dos ombros sem dar impulso com o corpo.' },
-            { id: 'n_triceps', anim: 'triceps_frances', name: 'Tríceps Francês', muscle: 'Tríceps', sets: 3, reps: '12–15 reps', load: '1 halter', rest: 45, tip: 'Braços apontados para o teto, flexione apenas o cotovelo descendo atrás da cabeça.' },
-            { id: 'n_prancha', anim: 'prancha_avancada', name: 'Prancha Isométrica', muscle: 'Core & Abdômen', sets: 3, reps: '40–60s', load: 'Isometria', rest: 60, hasPlankTimer: true, tip: 'Corpo reto, glúteos e abdômen firmes durante toda a contagem.' }
-          ]
-        }
-      };
-
-      const NATH_AI_PROMPT = `Gere o meu plano de treino em formato JSON puro (sem texto antes ou depois) seguindo exatamente esta estrutura para eu importar no meu app de treino:
-
-{
-  "planName": "Treino da Nath",
-  "days": [
-    { "idx": 1, "short": "Seg", "name": "Segunda-feira", "type": "A", "label": "Treino A", "title": "Treino A — Foco", "subtitle": "Resumo curto", "color": "emerald" },
-    { "idx": 2, "short": "Ter", "name": "Terça-feira", "type": "B", "label": "Treino B", "title": "Treino B — Foco", "subtitle": "Resumo curto", "color": "sky" },
-    { "idx": 3, "short": "Qua", "name": "Quarta-feira", "type": "RUN", "label": "Cardio", "title": "Cardio", "subtitle": "Resumo curto", "color": "amber" },
-    { "idx": 4, "short": "Qui", "name": "Quinta-feira", "type": "A", "label": "Treino A", "title": "Treino A — Foco", "subtitle": "Resumo curto", "color": "emerald" },
-    { "idx": 5, "short": "Sex", "name": "Sexta-feira", "type": "B", "label": "Treino B", "title": "Treino B — Foco", "subtitle": "Resumo curto", "color": "sky" },
-    { "idx": 6, "short": "Sáb", "name": "Sábado", "type": "REC", "label": "Mobilidade", "title": "Mobilidade", "subtitle": "Resumo curto", "color": "sky" },
-    { "idx": 0, "short": "Dom", "name": "Domingo", "type": "REST", "label": "Descanso", "title": "Descanso Total", "subtitle": "Recuperação", "color": "slate" }
-  ],
-  "exercises": {
-    "A": [
-      { "id": "ex_1", "anim": "agachamento_bulgaro", "name": "Nome do Exercício", "muscle": "Grupo Muscular", "sets": 4, "reps": "12 reps", "load": "Peso corporal", "rest": 60, "tip": "Dica curta de postura e execução." }
-    ],
-    "B": []
-  }
-}
-
-Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs se corresponder (ou "custom" para outros): barra_fixa, flexao, supino_chao, desenvolvimento_ombros, elevacao_lateral, rosca_direta, triceps_frances, abdominal_barra, agachamento_bulgaro, stiff, afundo, panturrilha_unilateral, prancha_avancada, abdominal_infra, corrida_5k.`;
-
-      // =========================================================================
-      // 3. PROFILE STATE MANAGEMENT (GREG & NATH)
-      // =========================================================================
-      const PROFILE_META = {
+      const PROFILES = {
         greg: {
-          storageKey: 'protocolo6m_greg_v4',
+          storageKey: 'protocolo6m_greg_v5',
           pill: 'GREG',
-          title: 'GREG — PROTOCOLO 6M',
+          title: 'PROTOCOLO 6 MESES — GREG',
           subtitle: 'Barra Fixa • Halteres 12kg • Corrida 5K',
-          cardioTab: 'Corrida 5km'
+          cardioTab: 'Corrida 5km',
+          vacuumBadge: 'Matinal • Em Jejum',
+          rules: [
+            '<strong>Cadência controlada:</strong> Desça em 3 segundos, pause 1 segundo no ponto de maior alongamento e suba firme.',
+            '<strong>Descanso progressivo:</strong> Meses 1–2: 90s; Meses 3–4: 60s; Meses 5–6: 45s.',
+            '<strong>Pernas unilaterais:</strong> Búlgaro, Afundo e Panturrilha unilateral dobram a carga efetiva dos seus halteres de 12kg.'
+          ],
+          days: [
+            { idx: 1, short: 'Seg', name: 'Segunda-feira', type: 'A', label: 'Treino A', title: 'Treino A — Superior & Core Rígido', subtitle: 'Costas, peito, ombros, braços e abdômen na barra', color: 'emerald' },
+            { idx: 2, short: 'Ter', name: 'Terça-feira', type: 'B', label: 'Treino B', title: 'Treino B — Inferior & Core Anti-Extensão', subtitle: 'Pernas unilaterais com halteres 12kg + core blindado', color: 'sky' },
+            { idx: 3, short: 'Qua', name: 'Quarta-feira', type: 'CARDIO', label: 'Corrida 5K', title: 'Corrida 5 km — Progressão Pace 5:00/km', subtitle: 'Alternar Semana Ímpar (tiros) e Semana Par (5km contínuos)', color: 'amber' },
+            { idx: 4, short: 'Qui', name: 'Quinta-feira', type: 'REC', label: 'Recuperação', title: 'Caminhada Leve + Stomach Vacuum', subtitle: 'Recuperação ativa e 4 séries de Stomach Vacuum em jejum', color: 'sky' },
+            { idx: 5, short: 'Sex', name: 'Sexta-feira', type: 'A', label: 'Treino A', title: 'Treino A — Superior & Core Rígido', subtitle: 'Repetir ficha A focando em superar repetições ou cadência', color: 'emerald' },
+            { idx: 6, short: 'Sáb', name: 'Sábado', type: 'B', label: 'Treino B', title: 'Treino B — Inferior & Core Anti-Extensão', subtitle: 'Repetir ficha B com foco em controle excêntrico (3s)', color: 'sky' },
+            { idx: 0, short: 'Dom', name: 'Domingo', type: 'REST', label: 'Descanso Total', title: 'Descanso Total', subtitle: 'Recuperação muscular completa, sono e hidratação', color: 'slate' }
+          ],
+          exercises: {
+            A: [
+              { id: 'barra_fixa', anim: 'barra_fixa', name: 'Barra Fixa (Pegada Pronada)', muscle: 'Costas & Bíceps', sets: 4, reps: 'até 1–2 reps antes da falha', load: 'Peso corporal', rest: 90, tip: 'Peito em direção à barra, escápulas encaixadas, desça controlando sem balançar.' },
+              { id: 'flexao', anim: 'flexao', name: 'Flexão de Braço', muscle: 'Peitoral & Tríceps', sets: 4, reps: '12–20 reps', load: 'Peso corporal (pés elevados p/ progredir)', rest: 60, tip: 'Corpo reto em prancha, cotovelos a 45° do tronco, desça em 3s quando ficar fácil.' },
+              { id: 'supino_chao', anim: 'supino_chao', name: 'Supino no Chão com Halteres', muscle: 'Peitoral & Tríceps', sets: 3, reps: '15 reps (pausa 1s)', load: '12 kg cada', rest: 60, tip: 'Joelhos flexionados com pés firmes no chão, encoste o cotovelo no chão por 1s antes de empurrar.' },
+              { id: 'desenvolvimento_ombros', anim: 'desenvolvimento_ombros', name: 'Desenvolvimento de Ombros', muscle: 'Deltoides', sets: 3, reps: '12–15 reps', load: '12 kg cada', rest: 60, tip: 'Em pé, abdômen contraído, empurre os halteres acima da cabeça sem arquear a lombar.' },
+              { id: 'elevacao_lateral', anim: 'elevacao_lateral', name: 'Elevação Lateral', muscle: 'Deltoide Lateral', sets: 4, reps: '15 reps', load: '6–10 kg cada', rest: 45, tip: 'Eleve até a altura dos ombros com leve flexão de cotovelo e segure a descida.' },
+              { id: 'rosca_direta', anim: 'rosca_direta', name: 'Rosca Direta com Halteres (Biset)', muscle: 'Bíceps', sets: 3, reps: '12–15 reps', load: '10–12 kg cada', rest: 0, tip: 'Cotovelos colados ao tronco, suba sem balançar a lombar. Vá direto para o Tríceps Francês.' },
+              { id: 'triceps_frances', anim: 'triceps_frances', name: 'Tríceps Francês com Halter (Biset)', muscle: 'Tríceps', sets: 3, reps: '12–15 reps', load: '10–12 kg', rest: 60, tip: 'Cotovelos apontados para o teto ao lado da cabeça; dobre e estenda apenas o antebraço atrás da nuca.' },
+              { id: 'abdominal_barra', anim: 'abdominal_barra', name: 'Abdominal na Barra (Elevação de Pernas)', muscle: 'Core & Infra', sets: 4, reps: '10–15 reps', load: 'Peso corporal', rest: 60, tip: 'Suba as pernas controlando o balanço e desça devagar sem soltar o corpo.' }
+            ],
+            B: [
+              { id: 'agachamento_bulgaro', anim: 'agachamento_bulgaro', name: 'Agachamento Búlgaro', muscle: 'Quadríceps & Glúteos', sets: 4, reps: '10–12 reps/perna', load: '12 kg cada', rest: 75, tip: 'Pé de trás no sofá/banco, pé da frente firme no chão; desça verticalmente sem o joelho afundar para dentro.' },
+              { id: 'stiff', anim: 'stiff', name: 'Stiff com Halteres', muscle: 'Posterior & Glúteos', sets: 4, reps: '15 reps', load: '12 kg cada', rest: 60, tip: 'Joelhos semiflexionados, quadril vai para trás mantendo a coluna reta e halteres rentes à perna.' },
+              { id: 'afundo', anim: 'afundo', name: 'Afundo / Passada', muscle: 'Quadríceps & Glúteos', sets: 3, reps: '12 reps/perna', load: '12 kg cada', rest: 60, tip: 'Passo largo, tronco ereto, desça até o joelho de trás quase tocar o chão.' },
+              { id: 'panturrilha_unilateral', anim: 'panturrilha_unilateral', name: 'Panturrilha Unilateral no Degrau', muscle: 'Panturrilhas', sets: 4, reps: '20 reps/lado', load: '12 kg', rest: 45, tip: 'Alongue bem o calcanhar abaixo do degrau e suba no pico máximo.' },
+              { id: 'prancha_avancada', anim: 'prancha_avancada', name: 'Prancha Avançada / com Carga', muscle: 'Core Anti-Extensão', sets: 3, reps: '45–60s', load: 'Peso corporal / anilha', rest: 45, hasPlankTimer: true, tip: 'Empurre os cotovelos levemente à frente dos ombros e contraia glúteos e abdômen.' },
+              { id: 'abdominal_infra', anim: 'abdominal_infra', name: 'Abdominal Infra / Dragon Flag Adaptado', muscle: 'Core & Infra', sets: 3, reps: '12 reps', load: 'Peso corporal', rest: 45, tip: 'Segure em um apoio firme atrás da cabeça, mantenha a lombar colada no chão ao descer as pernas.' }
+            ]
+          }
         },
         nath: {
-          storageKey: 'protocolo6m_nath_v4',
+          storageKey: 'protocolo6m_nath_v5',
           pill: 'NATH',
-          title: 'NATH — MEU TREINO',
-          subtitle: 'Plano Personalizado',
-          cardioTab: 'Cardio'
+          title: 'PROTOCOLO 6 MESES — NATH',
+          subtitle: 'Glúteos & Pernas • Superiores • Corda & Esteira',
+          cardioTab: 'Corda & Esteira',
+          vacuumBadge: 'Opcional • Em Jejum',
+          rules: [
+            '<strong>Foco na contração:</strong> Na Elevação Pélvica e no Stiff, segure 1 segundo no pico de contração do glúteo.',
+            '<strong>Superiores + Cintura Fina:</strong> Treinar costas e ombros 2x/semana cria postura atlética e destaca a linha da cintura.',
+            '<strong>Cardio inteligente:</strong> A esteira inclinada (8–12%) queima muitas calorias preservando a recuperação dos glúteos.'
+          ],
+          days: [
+            { idx: 1, short: 'Seg', name: 'Segunda-feira', type: 'A', label: 'Treino A', title: 'Treino A — Inferiores (Glúteos & Coxas) + Core', subtitle: 'Elevação pélvica, búlgaro, stiff, sumô, panturrilha e core', color: 'emerald' },
+            { idx: 2, short: 'Ter', name: 'Terça-feira', type: 'B', label: 'Treino B', title: 'Treino B — Superiores (Firmeza & Postura) + Core', subtitle: 'Costas, postura, ombros desenhados, braços firmes e oblíquos', color: 'sky' },
+            { idx: 3, short: 'Qua', name: 'Quarta-feira', type: 'CARDIO', label: 'Cardio 1', title: 'Cardio 1 — Corda Intervalada + Esteira Inclinada', subtitle: '10–15 min corda (40s/30s) + 20 min esteira inclinada (8–10%)', color: 'amber' },
+            { idx: 4, short: 'Qui', name: 'Quinta-feira', type: 'A', label: 'Treino A', title: 'Treino A — Inferiores (Glúteos & Coxas) + Core', subtitle: 'Repetir ficha A priorizando amplitude e controle na descida', color: 'emerald' },
+            { idx: 5, short: 'Sex', name: 'Sexta-feira', type: 'B', label: 'Treino B', title: 'Treino B — Superiores (Firmeza & Postura) + Core', subtitle: 'Repetir ficha B com foco em execução limpa e postura', color: 'sky' },
+            { idx: 6, short: 'Sáb', name: 'Sábado', type: 'CARDIO', label: 'Cardio 2', title: 'Cardio 2 — Esteira Inclinada Contínua (Zona 2)', subtitle: '35–45 min esteira inclinada (8–12%) + 5 min corda leve opcional', color: 'amber' },
+            { idx: 0, short: 'Dom', name: 'Domingo', type: 'REST', label: 'Descanso Total', title: 'Descanso Total', subtitle: 'Recuperação muscular completa, sono e hidratação', color: 'slate' }
+          ],
+          exercises: {
+            A: [
+              { id: 'elevacao_pelvica', anim: 'elevacao_pelvica', name: 'Elevação Pélvica (Hip Thrust)', muscle: 'Glúteos (Padrão Ouro)', sets: 4, reps: '12–15 reps (pausa 1s no topo)', load: '12–24 kg no quadril (c/ almofada)', rest: 60, tip: 'Apoie as escápulas no sofá/banco, queixo recolhido, empurre pelos calcanhares e contraia o glúteo 1s no topo.' },
+              { id: 'agachamento_bulgaro', anim: 'agachamento_bulgaro', name: 'Agachamento Búlgaro', muscle: 'Glúteos & Quadríceps', sets: 4, reps: '10–12 reps/perna', load: 'Halteres até 12 kg', rest: 60, tip: 'Tronco levemente inclinado para frente para maximizar o alongamento e ativação do glúteo.' },
+              { id: 'stiff', anim: 'stiff', name: 'Stiff com Halteres', muscle: 'Posterior & Base do Glúteo', sets: 4, reps: '12–15 reps', load: 'Halteres até 12 kg', rest: 60, tip: 'Desça devagar empurrando o quadril para trás, mantendo a coluna neutra e halteres colados na coxa.' },
+              { id: 'agachamento_sumo', anim: 'agachamento_sumo', name: 'Agachamento Sumô com Halter', muscle: 'Interno da Coxa & Glúteo', sets: 3, reps: '15 reps', load: '1 halter (12 kg)', rest: 60, tip: 'Pés bem afastados e pontas para fora (45°); desça abrindo os joelhos na direção dos pés.' },
+              { id: 'panturrilha_unilateral', anim: 'panturrilha_unilateral', name: 'Panturrilha Unilateral no Degrau', muscle: 'Panturrilhas', sets: 3, reps: '15–20 reps/lado', load: 'Peso corporal ou halter', rest: 45, tip: 'Amplitude completa descendo bem o calcanhar e segurando 1s no topo.' },
+              { id: 'abdominal_infra', anim: 'abdominal_infra', name: 'Abdominal Infra (Elevação de Pernas)', muscle: 'Abdômen Inferior', sets: 3, reps: '12–15 reps', load: 'Peso corporal', rest: 45, tip: 'Mantenha a lombar pressionada contra o colchonete durante toda a descida das pernas.' },
+              { id: 'prancha_avancada', anim: 'prancha_avancada', name: 'Prancha Isométrica', muscle: 'Core & Transverso', sets: 3, reps: '40–60s', load: 'Peso corporal', rest: 45, hasPlankTimer: true, tip: 'Abdômen sugado para dentro, glúteos contraídos e linha reta da cabeça aos calcanhares.' }
+            ],
+            B: [
+              { id: 'remada_serrote', anim: 'remada_serrote', name: 'Remada Unilateral (Serrote)', muscle: 'Costas & Postura', sets: 4, reps: '12 reps/lado', load: 'Halter (6–12 kg)', rest: 60, tip: 'Apoie mão e joelho no sofá/banco, coluna reta; puxe o halter em direção ao quadril fechando a escápula.' },
+              { id: 'flexao_inclinada', anim: 'flexao_inclinada', name: 'Flexão de Braço (Inclinada ou Joelhos)', muscle: 'Peitoral & Ombros', sets: 3, reps: '10–15 reps', load: 'Peso corporal no sofá', rest: 60, tip: 'Mãos apoiadas na borda firme do sofá, corpo alinhado em prancha, desça o peito até a borda.' },
+              { id: 'desenvolvimento_ombros', anim: 'desenvolvimento_ombros', name: 'Desenvolvimento de Ombros', muscle: 'Deltoides', sets: 3, reps: '12–15 reps', load: 'Halteres (4–8 kg)', rest: 60, tip: 'Suba os halteres acima da cabeça sem jogar a lombar para frente; desça controlando.' },
+              { id: 'elevacao_lateral', anim: 'elevacao_lateral', name: 'Elevação Lateral', muscle: 'Ombros (Efeito Cintura Fina)', sets: 3, reps: '15 reps', load: 'Halteres (3–6 kg)', rest: 45, tip: 'Eleve lateralmente até a linha dos ombros para desenhar os deltoides e destacar a cintura.' },
+              { id: 'triceps_frances', anim: 'triceps_frances', name: 'Tríceps Francês com Halter', muscle: 'Tríceps (Firmeza)', sets: 3, reps: '12–15 reps', load: '1 halter (6–10 kg)', rest: 45, tip: 'Braços travados ao lado das orelhas apontando para o teto; desça o halter atrás da nuca e estenda totalmente.' },
+              { id: 'rosca_direta', anim: 'rosca_direta', name: 'Rosca Direta / Alternada', muscle: 'Bíceps', sets: 3, reps: '12–15 reps', load: 'Halteres (4–8 kg)', rest: 45, tip: 'Cotovelos fixos junto ao corpo, foco na contração limpa do bíceps.' },
+              { id: 'abdominal_bicicleta', anim: 'abdominal_bicicleta', name: 'Abdominal Bicicleta (ou Dead Bug)', muscle: 'Oblíquos & Core', sets: 3, reps: '16–20 reps', load: 'Peso corporal', rest: 45, tip: 'Gire o tronco levando o cotovelo em direção ao joelho oposto enquanto estende a outra perna sem tocar o chão.' }
+            ]
+          }
         }
       };
 
+      // =========================================================================
+      // 3. STATE MANAGEMENT (SEPARATE PER PROFILE)
+      // =========================================================================
       const todayDateStr = () => new Date().toISOString().slice(0, 10);
       let activeProfile = safeGet('protocolo6m_active_profile', 'greg');
-      if (!PROFILE_META[activeProfile]) activeProfile = 'greg';
+      if (!PROFILES[activeProfile]) activeProfile = 'greg';
+      let activeTab = 'today';
 
       function loadState(profile) {
         try {
-          const raw = safeGet(PROFILE_META[profile].storageKey, null);
+          const raw = safeGet(PROFILES[profile].storageKey, null);
           if (raw) {
-            const parsed = JSON.parse(raw);
+            const p = JSON.parse(raw);
             return {
-              dailySets: parsed.dailySets || {},
-              completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays : [],
-              metrics: Array.isArray(parsed.metrics) ? parsed.metrics : [],
-              customPlan: parsed.customPlan || null
+              dailySets: p.dailySets || {},
+              completedDays: Array.isArray(p.completedDays) ? p.completedDays : [],
+              metrics: Array.isArray(p.metrics) ? p.metrics : []
             };
           }
         } catch (e) {}
-        return { dailySets: {}, completedDays: [], metrics: [], customPlan: null };
+        return { dailySets: {}, completedDays: [], metrics: [] };
       }
 
       let state = loadState(activeProfile);
-
       function saveState() {
-        try {
-          safeSet(PROFILE_META[activeProfile].storageKey, JSON.stringify(state));
-        } catch (e) {}
+        try { safeSet(PROFILES[activeProfile].storageKey, JSON.stringify(state)); } catch (e) {}
       }
-
       function getTodayData() {
         const k = todayDateStr();
         if (!state.dailySets[k]) state.dailySets[k] = {};
         return state.dailySets[k];
       }
 
-      function getActiveDays() {
-        if (activeProfile === 'nath' && state.customPlan && Array.isArray(state.customPlan.days) && state.customPlan.days.length) {
-          return state.customPlan.days;
-        }
-        return GREG_DAYS;
-      }
-
-      function getActiveExercises() {
-        if (activeProfile === 'nath' && state.customPlan && state.customPlan.exercises) {
-          return state.customPlan.exercises;
-        }
-        return GREG_EXERCISES;
-      }
-
-      let currentViewType = (getActiveDays().find(d => d.idx === new Date().getDay()) || getActiveDays()[0]).type;
-
       // =========================================================================
-      // 4. WEB AUDIO API & TOAST (SAFE WRAPPERS)
+      // 4. WEB AUDIO API & TOAST
       // =========================================================================
       let audioCtx = null;
       function playBeep(freq = 880, duration = 0.14, count = 1) {
@@ -750,7 +770,7 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
       }
 
       // =========================================================================
-      // 5. HiDPI CANVAS BIOMECHANICAL ANIMATION ENGINE (FK + SAFE 2-BONE IK)
+      // 5. HiDPI CANVAS BIOMECHANICAL ENGINE
       // =========================================================================
       const animRegistry = {};
       const LOGICAL_W = 300;
@@ -770,7 +790,8 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
         cyan: '#38BDF8',
         amber: '#F59E0B',
         orange: '#FB923C',
-        rose: '#F43F5E'
+        rose: '#F43F5E',
+        purple: '#A855F7'
       };
 
       function lerp(a, b, t) { return a + (b - a) * t; }
@@ -805,11 +826,8 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
 
       function drawRoundRect(ctx, x, y, w, h, r) {
         ctx.beginPath();
-        if (typeof ctx.roundRect === 'function') {
-          ctx.roundRect(x, y, w, h, r);
-        } else {
-          ctx.rect(x, y, w, h);
-        }
+        if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, w, h, r);
+        else ctx.rect(x, y, w, h);
       }
 
       function drawFloor(ctx, floorY) {
@@ -922,7 +940,7 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
         ctx.translate(ankle.x, ankle.y);
         ctx.rotate(deg2rad(angleDeg));
         ctx.scale(facingRight ? 1 : -1, 1);
-        ctx.fillStyle = isBack ? COL.shoeBack : COL.shoeFront;
+        ctx.fillStyle = isBack ? (activeProfile === 'nath' ? '#9D174D' : COL.shoeBack) : (activeProfile === 'nath' ? '#F43F5E' : COL.shoeFront);
         ctx.strokeStyle = COL.outline;
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -947,7 +965,7 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
       function drawSneakerFront(ctx, cx, cy) {
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.fillStyle = COL.shoeFront;
+        ctx.fillStyle = activeProfile === 'nath' ? '#F43F5E' : COL.shoeFront;
         ctx.strokeStyle = COL.outline;
         ctx.lineWidth = 1;
         drawRoundRect(ctx, -7, -3, 14, 7, 3);
@@ -973,7 +991,7 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
         drawRoundRect(ctx, -11, -2, 22, 4, 1.5);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = activeProfile === 'nath' ? '#EC4899' : '#06B6D4';
+        ctx.fillStyle = activeProfile === 'nath' ? '#F43F5E' : '#06B6D4';
         drawRoundRect(ctx, -14, -6.5, 5.5, 13, 1.8);
         ctx.fill();
         ctx.stroke();
@@ -1026,13 +1044,6 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
         ctx.lineTo(cx - 11, hipY);
         ctx.closePath();
         ctx.fill();
-        ctx.stroke();
-        ctx.strokeStyle = '#94A3B8';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(cx - 12, shY + 12);
-        ctx.quadraticCurveTo(cx - 6, shY + 15, cx, shY + 12);
-        ctx.quadraticCurveTo(cx + 6, shY + 15, cx + 12, shY + 12);
         ctx.stroke();
         ctx.fillStyle = COL.shortsFront;
         ctx.strokeStyle = COL.outline;
@@ -1093,40 +1104,26 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
         const floorY = 166;
         const { p, phase } = tempoProfile(t);
         const pulse = 0.24 + p * 0.44;
-        const hiCol = activeProfile === 'nath' ? COL.rose : COL.cyan;
+        const hiCol = activeProfile === 'nath' ? COL.rose : COL.emerald;
+        const hiCol2 = activeProfile === 'nath' ? COL.purple : COL.cyan;
         let livePhase = phase;
 
-        if (id === 'stomach_vacuum' || id === 'vacuum') {
+        if (id === 'stomach_vacuum') {
           const pull = lerp(0, 14, p);
           const chest = lerp(0, 3.5, p);
           livePhase = p > 0.7 ? 'Sugar & Segurar' : (p < 0.2 ? 'Inspirar' : 'Expirar');
           ctx.save();
           ctx.translate(65, 10);
-          ctx.strokeStyle = '#94A3B8';
-          ctx.lineWidth = 5;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(64, 38);
-          ctx.bezierCurveTo(60, 68, 60, 96, 66, 126);
-          ctx.stroke();
-          ctx.strokeStyle = COL.cyan;
-          ctx.lineWidth = 5;
-          ctx.beginPath();
-          ctx.moveTo(92, 38);
+          ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(64, 38); ctx.bezierCurveTo(60, 68, 60, 96, 66, 126); ctx.stroke();
+          ctx.strokeStyle = COL.cyan; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(92, 38);
           ctx.bezierCurveTo(106 + chest, 54, 102 + chest, 68, 94, 76);
-          ctx.bezierCurveTo(98 - pull, 88, 96 - pull, 106, 92, 122);
-          ctx.stroke();
-          ctx.fillStyle = COL.shortsFront;
-          ctx.strokeStyle = COL.outline;
-          ctx.lineWidth = 1.1;
-          drawRoundRect(ctx, 62, 120, 34, 20, 4);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = COL.cyan;
-          ctx.globalAlpha = pulse;
-          ctx.beginPath();
-          ctx.ellipse(80 - pull * 0.4, 96, 10 - pull * 0.2, 18, 0, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.bezierCurveTo(98 - pull, 88, 96 - pull, 106, 92, 122); ctx.stroke();
+          ctx.fillStyle = COL.shortsFront; ctx.strokeStyle = COL.outline; ctx.lineWidth = 1.1;
+          drawRoundRect(ctx, 62, 120, 34, 20, 4); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = COL.cyan; ctx.globalAlpha = pulse;
+          ctx.beginPath(); ctx.ellipse(80 - pull * 0.4, 96, 10 - pull * 0.2, 18, 0, 0, Math.PI * 2); ctx.fill();
           ctx.globalAlpha = 1;
           drawHeadSide(ctx, { x: 80, y: 24 }, true, 0);
           drawArmSide(ctx, { x: 76, y: 48 }, { x: 56, y: 80 }, { x: 76, y: 112 }, false);
@@ -1141,27 +1138,19 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           const handL = { x: 110, y: barY }, handR = { x: 190, y: barY };
           const elbL = solveIK(shL, handL, 29, 29, -1);
           const elbR = solveIK(shR, handR, 29, 29, 1);
-
-          ctx.strokeStyle = '#64748B';
-          ctx.lineWidth = 5.5;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(68, barY);
-          ctx.lineTo(232, barY);
-          ctx.stroke();
-
+          ctx.strokeStyle = '#64748B'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(68, barY); ctx.lineTo(232, barY); ctx.stroke();
           drawCapsule(ctx, { x: 142, y: hipY + 8 }, { x: 140, y: hipY + 38 }, 6.5, 4.8, COL.skinFront);
           drawCapsule(ctx, { x: 140, y: hipY + 38 }, { x: 148, y: hipY + 62 }, 4.8, 3.4, COL.skinFront);
           drawCapsule(ctx, { x: 158, y: hipY + 8 }, { x: 160, y: hipY + 38 }, 6.5, 4.8, COL.skinFront);
           drawCapsule(ctx, { x: 160, y: hipY + 38 }, { x: 152, y: hipY + 62 }, 4.8, 3.4, COL.skinFront);
-
           drawTorsoFront(ctx, 150, hipY, shY);
           drawMuscleGlow(ctx, { x: 136, y: shY + 8 }, { x: 138, y: shY + 26 }, 5, hiCol, pulse);
           drawMuscleGlow(ctx, { x: 164, y: shY + 8 }, { x: 162, y: shY + 26 }, 5, hiCol, pulse);
           drawArmSide(ctx, shL, elbL, handL, false);
           drawArmSide(ctx, shR, elbR, handR, false);
           drawHeadFront(ctx, 150, shY - 14);
-          drawDashedArrow(ctx, 218, 72, 218, 38, COL.emerald);
+          drawDashedArrow(ctx, 218, 72, 218, 38, hiCol);
         }
         else if (id === 'flexao') {
           drawFloor(ctx, floorY);
@@ -1173,15 +1162,37 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           const sh = fk(hip, 52, bodyAng);
           const head = fk(sh, 17, bodyAng - 3);
           const elbow = solveIK(sh, hand, 26, 26, 1);
-
           drawLegSide(ctx, hip, knee, ankle, true, true, 76);
           drawArmSide(ctx, { x: sh.x + 2, y: sh.y - 2 }, { x: elbow.x + 2, y: elbow.y - 2 }, { x: hand.x + 2, y: hand.y }, true);
           drawTorsoSide(ctx, hip, sh, true);
-          drawMuscleGlow(ctx, sh, { x: sh.x - 10, y: sh.y + 8 }, 6.5, COL.orange, pulse);
+          drawMuscleGlow(ctx, sh, { x: sh.x - 10, y: sh.y + 8 }, 6.5, hiCol, pulse);
           drawLegSide(ctx, hip, knee, ankle, false, true, 76);
           drawHeadSide(ctx, head, true, bodyAng + 12);
           drawArmSide(ctx, sh, elbow, hand, false);
-          drawDashedArrow(ctx, 236, 108, 236, 146, COL.orange);
+          drawDashedArrow(ctx, 236, 108, 236, 146, hiCol);
+        }
+        else if (id === 'flexao_inclinada') {
+          drawFloor(ctx, floorY);
+          const benchY = floorY - 46;
+          ctx.fillStyle = '#1E293B'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+          drawRoundRect(ctx, 198, benchY, 64, 46, 5); ctx.fill(); ctx.stroke();
+
+          const ankle = { x: 64, y: floorY - 6 };
+          const hand = { x: 204, y: benchY + 2 };
+          const bodyAng = lerp(-36, -21, p);
+          const knee = fk(ankle, 40, bodyAng);
+          const hip = fk(knee, 42, bodyAng);
+          const sh = fk(hip, 50, bodyAng);
+          const head = fk(sh, 16, bodyAng - 4);
+          const elbow = solveIK(sh, hand, 26, 26, 1);
+
+          drawLegSide(ctx, hip, knee, ankle, true, true, 66);
+          drawTorsoSide(ctx, hip, sh, true);
+          drawMuscleGlow(ctx, sh, { x: sh.x - 10, y: sh.y + 8 }, 6.5, hiCol, pulse);
+          drawLegSide(ctx, hip, knee, ankle, false, true, 66);
+          drawHeadSide(ctx, head, true, bodyAng + 12);
+          drawArmSide(ctx, sh, elbow, hand, false);
+          drawDashedArrow(ctx, 174, 70, 188, 96, hiCol);
         }
         else if (id === 'supino_chao') {
           drawFloor(ctx, floorY);
@@ -1189,18 +1200,17 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           const sh = { x: 108, y: floorY - 14 };
           const hip = { x: 158, y: floorY - 13 };
           const foot = { x: 222, y: floorY - 6 };
-          const knee = solveIK(hip, foot, 42, 42, -1); // Bent UPWARD above floorY
+          const knee = solveIK(hip, foot, 42, 42, -1); // Joelhos dobrados PARA CIMA acima do chão
           const elbow = { x: lerp(108, 98, p), y: lerp(floorY - 42, floorY - 9, p) };
           const hand = { x: lerp(108, 100, p), y: lerp(floorY - 72, floorY - 40, p) };
-
           drawLegSide(ctx, { x: hip.x + 3, y: hip.y }, { x: knee.x + 3, y: knee.y }, { x: foot.x + 3, y: foot.y }, true, true, 0);
           drawTorsoSide(ctx, hip, sh, true);
-          drawMuscleGlow(ctx, { x: 106, y: floorY - 20 }, { x: 124, y: floorY - 20 }, 6.5, COL.orange, pulse);
+          drawMuscleGlow(ctx, { x: 106, y: floorY - 20 }, { x: 124, y: floorY - 20 }, 6.5, hiCol, pulse);
           drawHeadSide(ctx, { x: 84, y: floorY - 15 }, true, -85);
           drawLegSide(ctx, hip, knee, foot, false, true, 0);
           drawArmSide(ctx, sh, elbow, hand, false);
           drawDumbbell(ctx, hand, 0, 1.0);
-          drawDashedArrow(ctx, 134, floorY - 42, 134, floorY - 74, COL.orange);
+          drawDashedArrow(ctx, 134, floorY - 42, 134, floorY - 74, hiCol);
         }
         else if (id === 'desenvolvimento_ombros') {
           drawFloor(ctx, floorY);
@@ -1213,17 +1223,14 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           const handR = fk(elbR, 23, fAngR);
           const elbL = { x: cx - (elbR.x - cx), y: elbR.y };
           const handL = { x: cx - (handR.x - cx), y: handR.y };
-
           drawCapsule(ctx, { x: cx - 8, y: hipY + 10 }, { x: cx - 10, y: 134 }, 6.8, 5.2, COL.skinFront);
           drawCapsule(ctx, { x: cx - 10, y: 134 }, { x: cx - 12, y: floorY - 5 }, 5.2, 3.6, COL.skinFront);
           drawSneakerFront(ctx, cx - 12, floorY - 4);
           drawCapsule(ctx, { x: cx + 8, y: hipY + 10 }, { x: cx + 10, y: 134 }, 6.8, 5.2, COL.skinFront);
           drawCapsule(ctx, { x: cx + 10, y: 134 }, { x: cx + 12, y: floorY - 5 }, 5.2, 3.6, COL.skinFront);
           drawSneakerFront(ctx, cx + 12, floorY - 4);
-
           drawTorsoFront(ctx, cx, hipY, shY);
-          ctx.save();
-          ctx.fillStyle = COL.orange; ctx.globalAlpha = pulse;
+          ctx.save(); ctx.fillStyle = hiCol; ctx.globalAlpha = pulse;
           ctx.beginPath(); ctx.arc(shL.x, shL.y, 8, 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.arc(shR.x, shR.y, 8, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
@@ -1232,7 +1239,7 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           drawArmSide(ctx, shR, elbR, handR, false);
           drawDumbbell(ctx, handL, 0, 0.85);
           drawDumbbell(ctx, handR, 0, 0.85);
-          drawDashedArrow(ctx, 224, 52, 224, 18, COL.orange);
+          drawDashedArrow(ctx, 224, 52, 224, 18, hiCol);
         }
         else if (id === 'elevacao_lateral') {
           drawFloor(ctx, floorY);
@@ -1244,17 +1251,14 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           const handR = fk(elbR, 24, uAngR - 12);
           const elbL = { x: cx - (elbR.x - cx), y: elbR.y };
           const handL = { x: cx - (handR.x - cx), y: handR.y };
-
           drawCapsule(ctx, { x: cx - 8, y: hipY + 10 }, { x: cx - 10, y: 134 }, 6.8, 5.2, COL.skinFront);
           drawCapsule(ctx, { x: cx - 10, y: 134 }, { x: cx - 12, y: floorY - 5 }, 5.2, 3.6, COL.skinFront);
           drawSneakerFront(ctx, cx - 12, floorY - 4);
           drawCapsule(ctx, { x: cx + 8, y: hipY + 10 }, { x: cx + 10, y: 134 }, 6.8, 5.2, COL.skinFront);
           drawCapsule(ctx, { x: cx + 10, y: 134 }, { x: cx + 12, y: floorY - 5 }, 5.2, 3.6, COL.skinFront);
           drawSneakerFront(ctx, cx + 12, floorY - 4);
-
           drawTorsoFront(ctx, cx, hipY, shY);
-          ctx.save();
-          ctx.fillStyle = COL.orange; ctx.globalAlpha = pulse;
+          ctx.save(); ctx.fillStyle = hiCol; ctx.globalAlpha = pulse;
           ctx.beginPath(); ctx.arc(shL.x, shL.y, 8, 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.arc(shR.x, shR.y, 8, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
@@ -1271,7 +1275,6 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           const elbow = { x: 148, y: 84 };
           const foreAng = lerp(-42, 82, p);
           const hand = fk(elbow, 26, foreAng);
-
           drawLegSide(ctx, { x: hip.x - 3, y: hip.y }, { x: knee.x - 3, y: knee.y }, { x: ankle.x - 3, y: ankle.y }, true, true, 0);
           drawTorsoSide(ctx, hip, sh, true);
           drawLegSide(ctx, hip, knee, ankle, false, true, 0);
@@ -1281,32 +1284,54 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           drawDumbbell(ctx, hand, foreAng + 90, 0.9);
         }
         else if (id === 'triceps_frances') {
+          // CORREÇÃO DEFINITIVA: Úmero travado para o teto, antebraço pivota ESTRITAMENTE atrás da cabeça
           drawFloor(ctx, floorY);
-          const hip = { x: 150, y: 102 }, sh = { x: 150, y: 62 };
-          const knee = { x: 152, y: 134 }, ankle = { x: 150, y: floorY - 6 };
-          const elbow = { x: 146, y: 31 }; // Locked straight up beside ear
-          const foreAng = lerp(-90, 145, p); // Hinges cleanly behind head
-          const hand = fk(elbow, 26, foreAng);
+          const hip = { x: 152, y: 104 }, sh = { x: 152, y: 64 };
+          const knee = { x: 154, y: 135 }, ankle = { x: 152, y: floorY - 6 };
+          const head = { x: 156, y: 47 };
 
+          // Úmero travado apontando para cima ao lado/ligeiramente atrás da orelha
+          const upperAng = -Math.PI / 2 - 0.08;
+          const elbow = {
+            x: sh.x + Math.cos(upperAng) * 30,
+            y: sh.y + Math.sin(upperAng) * 30
+          };
+
+          // Arco estrito ATRÁS DA CABEÇA: -238° (atrás da nuca) até -90° (estendido para o teto)
+          const smoothPhase = 0.5 - 0.5 * Math.cos(t * Math.PI * 2); // 0 -> 1 -> 0
+          const angleTop = -Math.PI * 0.5;
+          const angleBottom = -Math.PI * 1.32;
+          const forearmAngle = angleBottom + (angleTop - angleBottom) * smoothPhase;
+          const hand = {
+            x: elbow.x + Math.cos(forearmAngle) * 26,
+            y: elbow.y + Math.sin(forearmAngle) * 26
+          };
+          livePhase = smoothPhase > 0.7 ? 'Extensão Topo' : (smoothPhase < 0.25 ? 'Atrás da Nuca' : 'Subida / Descida');
+
+          // Camada de trás: perna traseira + antebraço & halter atrás da cabeça
           drawLegSide(ctx, { x: hip.x - 3, y: hip.y }, { x: knee.x - 3, y: knee.y }, { x: ankle.x - 3, y: ankle.y }, true, true, 0);
+          drawCapsule(ctx, elbow, hand, 4.2, 3.2, COL.skinFront);
+          drawDumbbell(ctx, hand, (forearmAngle * 180) / Math.PI + 90, 0.85);
+
+          // Corpo e cabeça na frente do antebraço quando está atrás da nuca
           drawTorsoSide(ctx, hip, sh, true);
           drawLegSide(ctx, hip, knee, ankle, false, true, 0);
-          drawHeadSide(ctx, { x: 154, y: 45 }, true, 0);
-          drawMuscleGlow(ctx, { x: sh.x - 3, y: sh.y }, { x: elbow.x - 3, y: elbow.y }, 5.5, COL.orange, pulse);
-          drawArmSide(ctx, sh, elbow, hand, false);
-          drawDumbbell(ctx, hand, foreAng, 0.9);
+          drawHeadSide(ctx, head, true, 0);
+
+          // Úmero travado + brilho no tríceps
+          drawMuscleGlow(ctx, { x: sh.x - 3, y: sh.y }, { x: elbow.x - 3, y: elbow.y }, 5.5, hiCol, 0.25 + smoothPhase * 0.45);
+          drawCapsule(ctx, sh, elbow, 5.2, 4.2, COL.skinFront);
+          drawDashedArrow(ctx, 112, 44, 128, 16, hiCol);
         }
         else if (id === 'abdominal_barra') {
           const barY = 18;
           ctx.strokeStyle = '#64748B'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
           ctx.beginPath(); ctx.moveTo(75, barY); ctx.lineTo(225, barY); ctx.stroke();
-
           const hand = { x: 132, y: barY }, sh = { x: 132, y: 56 };
           const hip = { x: lerp(138, 132, p), y: lerp(94, 98, p) };
           const legAng = lerp(-10, 88, p);
           const knee = fk(hip, 34, legAng);
           const ankle = fk(knee, 32, legAng + 6);
-
           drawArmSide(ctx, sh, { x: 132, y: 37 }, hand, true);
           drawLegSide(ctx, { x: hip.x - 2, y: hip.y }, { x: knee.x - 2, y: knee.y }, { x: ankle.x - 2, y: ankle.y }, true, true, legAng - 72);
           drawTorsoSide(ctx, hip, sh, true);
@@ -1315,12 +1340,242 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           drawLegSide(ctx, hip, knee, ankle, false, true, legAng - 72);
           drawArmSide(ctx, sh, { x: 132, y: 37 }, hand, false);
         }
+        else if (id === 'elevacao_pelvica') {
+          // NOVA ANIMAÇÃO NATH: Hip Thrust no sofá/banco com halter sobre o quadril
+          drawFloor(ctx, floorY);
+          const benchTopY = floorY - 46;
+          ctx.fillStyle = '#1E293B'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+          drawRoundRect(ctx, 36, benchTopY, 62, 46, 5); ctx.fill(); ctx.stroke();
+
+          const sh = { x: 96, y: benchTopY - 2 }; // Escápulas apoiadas na quina do banco
+          const foot = { x: 214, y: floorY - 5 };
+          const thrust = 1 - p; // 1 = topo (linha reta), 0 = baixo
+          const hip = { x: lerp(132, 146, thrust), y: lerp(floorY - 18, benchTopY + 2, thrust) };
+          const knee = solveIK(hip, foot, 46, 44, -1); // Joelho para cima
+          const head = { x: sh.x - 16, y: sh.y - 8 };
+          livePhase = thrust > 0.85 ? 'Contração 1s' : (thrust < 0.2 ? 'Base' : 'Empurrar');
+
+          drawLegSide(ctx, { x: hip.x + 3, y: hip.y }, { x: knee.x + 3, y: knee.y }, { x: foot.x + 3, y: foot.y }, true, true, 0);
+          drawTorsoSide(ctx, hip, sh, true);
+          drawMuscleGlow(ctx, { x: hip.x - 4, y: hip.y + 4 }, { x: hip.x + 12, y: hip.y + 4 }, 9, hiCol, 0.25 + thrust * 0.5);
+          drawHeadSide(ctx, head, true, -30);
+          drawLegSide(ctx, hip, knee, foot, false, true, 0);
+          drawArmSide(ctx, sh, { x: lerp(sh.x + 18, sh.x + 24, thrust), y: lerp(sh.y + 16, sh.y + 10, thrust) }, { x: hip.x, y: hip.y - 4 }, false);
+          drawDumbbell(ctx, { x: hip.x, y: hip.y - 6 }, 0, 1.0);
+          drawDashedArrow(ctx, 148, floorY - 26, 148, benchTopY - 12, hiCol);
+        }
+        else if (id === 'agachamento_sumo') {
+          // NOVA ANIMAÇÃO NATH: Vista frontal, pernas bem abertas, halter central
+          drawFloor(ctx, floorY);
+          const cx = 150;
+          const squat = p * 34;
+          const hipY = 92 + squat;
+          const shY = hipY - 40;
+          const footL = { x: cx - 44, y: floorY - 5 };
+          const footR = { x: cx + 44, y: floorY - 5 };
+          const kneeL = { x: lerp(cx - 28, cx - 46, p), y: lerp(128, 134, p) };
+          const kneeR = { x: lerp(cx + 28, cx + 46, p), y: lerp(128, 134, p) };
+
+          // Pernas abertas
+          drawCapsule(ctx, { x: cx - 10, y: hipY + 6 }, kneeL, 7.5, 5.5, COL.skinFront);
+          drawCapsule(ctx, kneeL, footL, 5.5, 3.8, COL.skinFront);
+          drawSneakerFront(ctx, footL.x, footL.y + 1);
+
+          drawCapsule(ctx, { x: cx + 10, y: hipY + 6 }, kneeR, 7.5, 5.5, COL.skinFront);
+          drawCapsule(ctx, kneeR, footR, 5.5, 3.8, COL.skinFront);
+          drawSneakerFront(ctx, footR.x, footR.y + 1);
+
+          drawMuscleGlow(ctx, { x: cx - 12, y: hipY + 12 }, kneeL, 6, hiCol, pulse);
+          drawMuscleGlow(ctx, { x: cx + 12, y: hipY + 12 }, kneeR, 6, hiCol, pulse);
+
+          drawTorsoFront(ctx, cx, hipY, shY);
+          drawHeadFront(ctx, cx, shY - 15);
+
+          // Braços estendidos segurando halter vertical no centro
+          const handC = { x: cx, y: hipY + 24 };
+          drawArmSide(ctx, { x: cx - 16, y: shY + 2 }, { x: cx - 10, y: hipY + 2 }, handC, false);
+          drawArmSide(ctx, { x: cx + 16, y: shY + 2 }, { x: cx + 10, y: hipY + 2 }, handC, false);
+          drawDumbbell(ctx, { x: cx, y: handC.y + 6 }, 90, 1.0);
+          drawDashedArrow(ctx, 224, 92, 224, 130, hiCol);
+        }
+        else if (id === 'remada_serrote') {
+          // NOVA ANIMAÇÃO NATH: Mão e joelho no banco, coluna horizontal reta, puxada unilateral
+          drawFloor(ctx, floorY);
+          const benchTopY = floorY - 46;
+          ctx.fillStyle = '#1E293B'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+          drawRoundRect(ctx, 84, benchTopY, 128, 12, 4); ctx.fill(); ctx.stroke();
+          drawRoundRect(ctx, 94, benchTopY + 12, 8, 34, 2); ctx.fill();
+          drawRoundRect(ctx, 194, benchTopY + 12, 8, 34, 2); ctx.fill();
+
+          const hip = { x: 112, y: benchTopY - 26 };
+          const sh = { x: 168, y: benchTopY - 28 };
+          const head = { x: 186, y: benchTopY - 30 };
+
+          // Perna de apoio no chão (atrás) + perna apoiada no banco
+          drawLegSide(ctx, hip, { x: 96, y: floorY - 36 }, { x: 86, y: floorY - 5 }, true, true, 0);
+          // Braço de apoio na frente do banco
+          drawArmSide(ctx, sh, { x: 174, y: benchTopY - 14 }, { x: 176, y: benchTopY }, true);
+
+          drawTorsoSide(ctx, hip, sh, true);
+          drawMuscleGlow(ctx, { x: hip.x + 12, y: hip.y - 2 }, { x: sh.x - 6, y: sh.y - 2 }, 7, hiCol, pulse);
+          drawHeadSide(ctx, head, true, 12);
+
+          // Perna dobrada apoiada sobre o banco
+          drawLegSide(ctx, hip, { x: 118, y: benchTopY - 4 }, { x: 88, y: benchTopY - 4 }, false, true, 80);
+
+          // Braço livre remando halter até o quadril
+          const pull = 1 - p;
+          const hand = { x: lerp(164, 134, pull), y: lerp(floorY - 24, benchTopY - 18, pull) };
+          const elbow = solveIK(sh, hand, 26, 26, -1);
+          drawArmSide(ctx, sh, elbow, hand, false);
+          drawDumbbell(ctx, hand, 0, 0.95);
+          drawDashedArrow(ctx, 166, floorY - 30, 144, benchTopY - 26, hiCol);
+        }
+        else if (id === 'abdominal_bicicleta') {
+          // NOVA ANIMAÇÃO NATH: Deitada no colchonete alternando cotovelo -> joelho oposto
+          drawFloor(ctx, floorY);
+          drawMat(ctx, 44, 256, floorY);
+          livePhase = 'Alternando Oblíquos';
+          const cycle = Math.sin(t * Math.PI * 2); // -1 a +1
+          const sh = { x: 108, y: floorY - 24 };
+          const hip = { x: 148, y: floorY - 12 };
+          const head = { x: 92, y: floorY - 34 };
+
+          // Perna traseira e dianteira alternando flexão/extensão
+          const l1Flex = (cycle + 1) / 2; // 0 = estendida, 1 = dobrada perto do peito
+          const l2Flex = 1 - l1Flex;
+
+          const k2 = { x: lerp(188, 146, l2Flex), y: lerp(floorY - 22, floorY - 42, l2Flex) };
+          const a2 = { x: lerp(228, 174, l2Flex), y: lerp(floorY - 20, floorY - 28, l2Flex) };
+          drawLegSide(ctx, hip, k2, a2, true, true, -35);
+
+          drawTorsoSide(ctx, hip, sh, true);
+          drawMuscleGlow(ctx, { x: 118, y: floorY - 22 }, { x: 142, y: floorY - 16 }, 7.5, hiCol, 0.3 + Math.abs(cycle) * 0.4);
+          drawHeadSide(ctx, head, true, -48);
+
+          const k1 = { x: lerp(188, 146, l1Flex), y: lerp(floorY - 22, floorY - 42, l1Flex) };
+          const a1 = { x: lerp(228, 174, l1Flex), y: lerp(floorY - 20, floorY - 28, l1Flex) };
+          drawLegSide(ctx, hip, k1, a1, false, true, -35);
+
+          // Braço com mão atrás da cabeça girando cotovelo em direção ao joelho
+          const elb = { x: lerp(108, 134, l1Flex), y: lerp(floorY - 38, floorY - 40, l1Flex) };
+          drawArmSide(ctx, sh, elb, { x: head.x - 2, y: head.y - 4 }, false);
+        }
+        else if (id === 'pular_corda') {
+          // NOVA ANIMAÇÃO NATH: Vista frontal pulando corda sincronizada
+          drawFloor(ctx, floorY);
+          livePhase = 'Ritmo 40s / 30s';
+          const a = t * Math.PI * 2;
+          // Salto quando a corda passa por baixo (sin(a) > 0)
+          const jump = Math.max(0, Math.sin(a)) * 16;
+          const cx = 150;
+          const hipY = 98 - jump;
+          const shY = hipY - 38;
+          const handL = { x: cx - 32, y: hipY - 4 + Math.cos(a) * 4 };
+          const handR = { x: cx + 32, y: hipY - 4 + Math.cos(a) * 4 };
+
+          // Corda passando por TRÁS (quando cos(a) < 0)
+          const ropeMidY = hipY + Math.sin(a) * 86;
+          if (Math.cos(a) < 0) {
+            ctx.save();
+            ctx.strokeStyle = hiCol;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(handL.x, handL.y);
+            ctx.quadraticCurveTo(cx, ropeMidY, handR.x, handR.y);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Pernas
+          drawCapsule(ctx, { x: cx - 7, y: hipY + 10 }, { x: cx - 9, y: hipY + 36 }, 6.5, 5, COL.skinFront);
+          drawCapsule(ctx, { x: cx - 9, y: hipY + 36 }, { x: cx - 9, y: floorY - 5 - jump }, 5, 3.5, COL.skinFront);
+          drawSneakerFront(ctx, cx - 9, floorY - 4 - jump);
+
+          drawCapsule(ctx, { x: cx + 7, y: hipY + 10 }, { x: cx + 9, y: hipY + 36 }, 6.5, 5, COL.skinFront);
+          drawCapsule(ctx, { x: cx + 9, y: hipY + 36 }, { x: cx + 9, y: floorY - 5 - jump }, 5, 3.5, COL.skinFront);
+          drawSneakerFront(ctx, cx + 9, floorY - 4 - jump);
+
+          drawTorsoFront(ctx, cx, hipY, shY);
+          drawHeadFront(ctx, cx, shY - 14);
+          drawArmSide(ctx, { x: cx - 17, y: shY + 2 }, { x: cx - 22, y: hipY - 14 }, handL, false);
+          drawArmSide(ctx, { x: cx + 17, y: shY + 2 }, { x: cx + 22, y: hipY - 14 }, handR, false);
+
+          // Corda passando pela FRENTE (quando cos(a) >= 0)
+          if (Math.cos(a) >= 0) {
+            ctx.save();
+            ctx.strokeStyle = hiCol;
+            ctx.lineWidth = 2.8;
+            ctx.beginPath();
+            ctx.moveTo(handL.x, handL.y);
+            ctx.quadraticCurveTo(cx, ropeMidY, handR.x, handR.y);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+        else if (id === 'esteira_inclinada') {
+          // NOVA ANIMAÇÃO NATH: Esteira inclinada (~12°) com caminhada firme
+          livePhase = 'Inclinação 8–12%';
+          const a = t * Math.PI * 2;
+          const incDeg = -11; // Subindo para a direita
+          const rad = deg2rad(incDeg);
+
+          // Base e lona da esteira inclinada
+          ctx.save();
+          ctx.translate(150, 152);
+          ctx.rotate(rad);
+          ctx.fillStyle = '#1E293B'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.6;
+          drawRoundRect(ctx, -96, 0, 192, 12, 5); ctx.fill(); ctx.stroke();
+
+          // Faixas da lona correndo para trás
+          const beltOff = (t * 240) % 28;
+          ctx.strokeStyle = hiCol2; ctx.lineWidth = 2; ctx.globalAlpha = 0.65;
+          for (let bx = 86 - beltOff; bx > -90; bx -= 28) {
+            ctx.beginPath(); ctx.moveTo(bx, 3); ctx.lineTo(bx - 10, 3); ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+          ctx.restore();
+
+          // Coluna e painel da esteira à direita
+          ctx.strokeStyle = '#64748B'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(234, 136); ctx.lineTo(222, 62); ctx.lineTo(240, 56); ctx.stroke();
+          ctx.fillStyle = '#0F172A'; ctx.strokeStyle = hiCol2; ctx.lineWidth = 1.4;
+          drawRoundRect(ctx, 214, 48, 28, 16, 4); ctx.fill(); ctx.stroke();
+
+          // Atleta caminhando firme subindo a inclinação
+          const bob = Math.abs(Math.sin(a)) * -3.5;
+          const hip = { x: 142, y: 92 + bob };
+          const sh = { x: 149, y: 52 + bob };
+          const head = { x: 154, y: 35 + bob };
+
+          const l1Thigh = 90 - Math.sin(a) * 26;
+          const l1Knee = fk(hip, 31, l1Thigh);
+          const l1Ankle = fk(l1Knee, 30, l1Thigh + Math.max(4, Math.cos(a) * 26 + 14));
+
+          const l2Thigh = 90 - Math.sin(a + Math.PI) * 26;
+          const l2Knee = fk(hip, 31, l2Thigh);
+          const l2Ankle = fk(l2Knee, 30, l2Thigh + Math.max(4, Math.cos(a + Math.PI) * 26 + 14));
+
+          const a1Ang = 90 + Math.sin(a) * 28;
+          const a1Elb = fk(sh, 20, a1Ang);
+          const a1Hand = fk(a1Elb, 18, a1Ang - 72);
+
+          const a2Ang = 90 + Math.sin(a + Math.PI) * 28;
+          const a2Elb = fk(sh, 20, a2Ang);
+          const a2Hand = fk(a2Elb, 18, a2Ang - 72);
+
+          drawArmSide(ctx, sh, a2Elb, a2Hand, true);
+          drawLegSide(ctx, hip, l2Knee, l2Ankle, true, true, incDeg);
+          drawTorsoSide(ctx, hip, sh, true);
+          drawHeadSide(ctx, head, true, 6);
+          drawLegSide(ctx, hip, l1Knee, l1Ankle, false, true, incDeg);
+          drawArmSide(ctx, sh, a1Elb, a1Hand, false);
+        }
         else if (id === 'agachamento_bulgaro') {
           drawFloor(ctx, floorY);
           const benchTopY = floorY - 40;
           ctx.fillStyle = '#1E293B'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
           drawRoundRect(ctx, 198, benchTopY, 54, 40, 4); ctx.fill(); ctx.stroke();
-
           const footF = { x: 102, y: floorY - 5 };
           const footR = { x: 206, y: benchTopY - 4 };
           const hip = { x: lerp(146, 154, p), y: lerp(90, 122, p) };
@@ -1329,10 +1584,8 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           const kneeF = solveIK(hip, footF, 40, 40, 1);
           const kneeR = solveIK(hip, footR, 40, 40, 1);
           kneeR.y = Math.min(kneeR.y, floorY - 12);
-
           const handF = { x: sh.x - 2, y: sh.y + 38 };
           const handB = { x: sh.x + 5, y: sh.y + 38 };
-
           drawArmSide(ctx, sh, { x: sh.x + 4, y: sh.y + 19 }, handB, true);
           drawDumbbell(ctx, handB, 0, 0.85);
           drawLegSide(ctx, hip, kneeR, footR, true, false, -30);
@@ -1353,7 +1606,6 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           const sh = fk(hip, 44, torsoAng);
           const head = fk(sh, 16, torsoAng);
           const hand = { x: sh.x + 2, y: sh.y + 40 };
-
           drawLegSide(ctx, { x: hip.x - 3, y: hip.y }, { x: knee.x - 3, y: knee.y }, { x: ankle.x - 3, y: ankle.y }, true, true, 0);
           drawTorsoSide(ctx, hip, sh, true);
           drawLegSide(ctx, hip, knee, ankle, false, true, 0);
@@ -1373,7 +1625,6 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           const kneeR = solveIK(hip, footR, 40, 40, -1);
           kneeR.y = Math.min(kneeR.y, floorY - 10);
           const handF = { x: 149, y: sh.y + 38 };
-
           drawLegSide(ctx, hip, kneeR, footR, true, true, 40);
           drawTorsoSide(ctx, hip, sh, true);
           drawHeadSide(ctx, head, true, 0);
@@ -1389,14 +1640,12 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           drawRoundRect(ctx, 104, stepY, 64, 22, 3); ctx.fill(); ctx.stroke();
           ctx.strokeStyle = '#64748B'; ctx.lineWidth = 4;
           ctx.beginPath(); ctx.moveTo(204, 30); ctx.lineTo(204, floorY); ctx.stroke();
-
           const lift = lerp(-14, 10, p);
           const ankle = { x: 158, y: stepY - 5 + lift };
           const knee = { x: 160, y: ankle.y - 34 };
           const hip = { x: 158, y: knee.y - 36 };
           const sh = { x: 158, y: hip.y - 38 };
           const head = { x: 160, y: sh.y - 15 };
-
           drawLegSide(ctx, hip, { x: 146, y: knee.y + 4 }, { x: 128, y: ankle.y - 8 }, true, true, 25);
           drawArmSide(ctx, sh, { x: 182, y: sh.y + 12 }, { x: 204, y: sh.y + 8 }, true);
           drawTorsoSide(ctx, hip, sh, true);
@@ -1419,7 +1668,6 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           const head = { x: 216, y: floorY - 30 + breath };
           const elbow = { x: 212, y: floorY - 6 };
           const hand = { x: 238, y: floorY - 6 };
-
           drawLegSide(ctx, hip, knee, ankle, true, true, 78);
           drawTorsoSide(ctx, hip, sh, true);
           drawMuscleGlow(ctx, hip, sh, 8.5, hiCol, 0.35 + Math.abs(Math.sin(t * Math.PI * 2)) * 0.35);
@@ -1432,13 +1680,11 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           drawMat(ctx, 48, 252, floorY);
           ctx.fillStyle = '#334155';
           drawRoundRect(ctx, 44, floorY - 42, 12, 42, 2); ctx.fill();
-
           const sh = { x: 106, y: floorY - 12 };
           const hip = { x: 152, y: floorY - 12 - (1 - p) * 10 };
           const legAng = lerp(-86, -10, p);
           const knee = fk(hip, 36, legAng);
           const ankle = fk(knee, 34, legAng);
-
           drawLegSide(ctx, { x: hip.x - 2, y: hip.y }, { x: knee.x - 2, y: knee.y }, { x: ankle.x - 2, y: ankle.y }, true, true, legAng - 72);
           drawTorsoSide(ctx, hip, sh, true);
           drawMuscleGlow(ctx, { x: 126, y: floorY - 16 }, { x: 146, y: floorY - 16 }, 7, hiCol, pulse);
@@ -1454,32 +1700,24 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           const hip = { x: 146, y: 96 + bounce };
           const sh = { x: 156, y: 56 + bounce };
           const head = { x: 162, y: 39 + bounce };
-
           const l1Thigh = 90 - Math.sin(a) * 40;
           const l1Knee = fk(hip, 32, l1Thigh);
           const l1Ankle = fk(l1Knee, 30, l1Thigh + Math.max(10, Math.cos(a) * 52 + 34));
-
           const l2Thigh = 90 - Math.sin(a + Math.PI) * 40;
           const l2Knee = fk(hip, 32, l2Thigh);
           const l2Ankle = fk(l2Knee, 30, l2Thigh + Math.max(10, Math.cos(a + Math.PI) * 52 + 34));
-
           const a1Ang = 90 + Math.sin(a) * 42;
           const a1Elb = fk(sh, 20, a1Ang);
           const a1Hand = fk(a1Elb, 18, a1Ang - 82);
-
           const a2Ang = 90 + Math.sin(a + Math.PI) * 42;
           const a2Elb = fk(sh, 20, a2Ang);
           const a2Hand = fk(a2Elb, 18, a2Ang - 82);
-
           const off = (t * 300) % 42;
-          ctx.strokeStyle = COL.amber;
-          ctx.lineWidth = 2;
-          ctx.globalAlpha = 0.5;
+          ctx.strokeStyle = COL.amber; ctx.lineWidth = 2; ctx.globalAlpha = 0.5;
           for (let gx = -off; gx < LOGICAL_W; gx += 42) {
             ctx.beginPath(); ctx.moveTo(gx, floorY + 7); ctx.lineTo(gx + 18, floorY + 7); ctx.stroke();
           }
           ctx.globalAlpha = 1;
-
           drawArmSide(ctx, sh, a2Elb, a2Hand, true);
           drawLegSide(ctx, hip, l2Knee, l2Ankle, true, true, 12);
           drawTorsoSide(ctx, hip, sh, true);
@@ -1487,35 +1725,7 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           drawLegSide(ctx, hip, l1Knee, l1Ankle, false, true, 12);
           drawArmSide(ctx, sh, a1Elb, a1Hand, false);
         }
-        else {
-          // Custom athletic squat/pulse fallback
-          drawFloor(ctx, floorY);
-          livePhase = 'Execução Guiada';
-          const cx = 150;
-          const squat = p * 18;
-          const shY = 58 + squat;
-          const hipY = 98 + squat;
-          const shL = { x: cx - 17, y: shY }, shR = { x: cx + 17, y: shY };
-          const armAng = lerp(70, -25, p);
-          const elbR = fk(shR, 23, armAng);
-          const handR = fk(elbR, 22, armAng - 20);
-          const elbL = { x: cx - (elbR.x - cx), y: elbR.y };
-          const handL = { x: cx - (handR.x - cx), y: handR.y };
-          const kneeY = 132 + squat * 0.45;
 
-          drawCapsule(ctx, { x: cx - 8, y: hipY + 10 }, { x: cx - 14, y: kneeY }, 6.8, 5.2, COL.skinFront);
-          drawCapsule(ctx, { x: cx - 14, y: kneeY }, { x: cx - 14, y: floorY - 5 }, 5.2, 3.6, COL.skinFront);
-          drawSneakerFront(ctx, cx - 14, floorY - 4);
-          drawCapsule(ctx, { x: cx + 8, y: hipY + 10 }, { x: cx + 14, y: kneeY }, 6.8, 5.2, COL.skinFront);
-          drawCapsule(ctx, { x: cx + 14, y: kneeY }, { x: cx + 14, y: floorY - 5 }, 5.2, 3.6, COL.skinFront);
-          drawSneakerFront(ctx, cx + 14, floorY - 4);
-
-          drawTorsoFront(ctx, cx, hipY, shY);
-          drawMuscleGlow(ctx, { x: cx, y: shY + 12 }, { x: cx, y: hipY - 4 }, 11, hiCol, pulse);
-          drawHeadFront(ctx, cx, shY - 15);
-          drawArmSide(ctx, shL, elbL, handL, false);
-          drawArmSide(ctx, shR, elbR, handR, false);
-        }
         return livePhase;
       }
 
@@ -1547,7 +1757,10 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
         for (const [id, item] of Object.entries(animRegistry)) {
           if (!item.canvas || !document.body.contains(item.canvas)) continue;
           if (item.playing) {
-            const baseFreq = item.animType === 'corrida_5k' ? 1.35 : (item.animType === 'stomach_vacuum' ? 0.22 : 0.28);
+            const baseFreq = (item.animType === 'corrida_5k' || item.animType === 'pular_corda') ? 1.45 :
+                             (item.animType === 'esteira_inclinada' ? 1.05 :
+                             (item.animType === 'abdominal_bicicleta' ? 0.65 :
+                             (item.animType === 'stomach_vacuum' ? 0.22 : 0.28)));
             item.phase = (item.phase + dt * baseFreq * item.speed) % 1;
             const phaseText = renderExerciseCanvas(item.ctx, item.animType, item.phase);
             const badge = document.getElementById(`phase-${id}`);
@@ -1558,23 +1771,23 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
       }
 
       // =========================================================================
-      // 6. PROFILE THEME & UI RENDERING
+      // 6. PROFILE THEME & VIEW RENDERING
       // =========================================================================
       function applyProfileTheme() {
-        const meta = PROFILE_META[activeProfile];
+        const prof = PROFILES[activeProfile];
         document.documentElement.setAttribute('data-profile', activeProfile);
         document.body.setAttribute('data-profile', activeProfile);
-        document.getElementById('appTitle').textContent = meta.title;
-        document.getElementById('profilePill').textContent = meta.pill;
-        document.getElementById('appSubtitle').textContent = (activeProfile === 'nath' && state.customPlan && state.customPlan.planName)
-          ? state.customPlan.planName
-          : meta.subtitle;
-        document.getElementById('tabBtnCardio').textContent = meta.cardioTab;
-        document.getElementById('vacuumCard').classList.toggle('hidden', activeProfile === 'nath');
-        document.getElementById('gregProgressionBox').classList.toggle('hidden', activeProfile === 'nath');
-        document.getElementById('gregGoalsBlock').classList.toggle('hidden', activeProfile === 'nath');
-        document.getElementById('nathGoalsBlock').classList.toggle('hidden', activeProfile !== 'nath');
+        document.getElementById('appTitle').textContent = prof.title;
+        document.getElementById('profilePill').textContent = prof.pill;
+        document.getElementById('appSubtitle').textContent = prof.subtitle;
+        document.getElementById('tabBtnCardio').textContent = prof.cardioTab;
+        document.getElementById('vacuumBadge').textContent = prof.vacuumBadge;
         document.getElementById('streakCount').textContent = state.completedDays.length;
+
+        document.getElementById('gregCardioPanel').classList.toggle('hidden', activeProfile !== 'greg');
+        document.getElementById('nathCardioPanel').classList.toggle('hidden', activeProfile !== 'nath');
+        document.getElementById('gregGoalsBlock').classList.toggle('hidden', activeProfile !== 'greg');
+        document.getElementById('nathGoalsBlock').classList.toggle('hidden', activeProfile !== 'nath');
 
         const svg = document.getElementById('profileIconSvg');
         if (activeProfile === 'nath') {
@@ -1587,14 +1800,19 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           svg.classList.add('text-[#042117]');
         }
 
-        // Update Evolution Form Labels
+        // Regras de progressão
+        document.getElementById('progressionRulesList').innerHTML = prof.rules.map((r, i) =>
+          `<li class="flex gap-2"><span class="accent-text font-black">${i + 1}.</span><span>${r}</span></li>`
+        ).join('');
+
+        // Labels do formulário de evolução
         if (activeProfile === 'nath') {
-          document.getElementById('mField1Label').textContent = 'Cintura / Quadril (cm)';
-          document.getElementById('mField1').placeholder = 'Ex: 72 / 98';
-          document.getElementById('mField2Label').textContent = 'Peso / Carga';
-          document.getElementById('mField2').placeholder = 'Ex: 60kg ou 8kg';
-          document.getElementById('mField3Label').textContent = 'Observações';
-          document.getElementById('mField3').placeholder = 'Ex: Treino excelente';
+          document.getElementById('mField1Label').textContent = 'Cintura (cm)';
+          document.getElementById('mField1').placeholder = 'Ex: 72.5';
+          document.getElementById('mField2Label').textContent = 'Quadril (cm)';
+          document.getElementById('mField2').placeholder = 'Ex: 98.0';
+          document.getElementById('mField3Label').textContent = 'Min. Corda/Esteira';
+          document.getElementById('mField3').placeholder = 'Ex: 35 min';
         } else {
           document.getElementById('mField1Label').textContent = 'Cintura (cm)';
           document.getElementById('mField1').placeholder = 'Ex: 88.5';
@@ -1609,11 +1827,9 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
         activeProfile = activeProfile === 'greg' ? 'nath' : 'greg';
         safeSet('protocolo6m_active_profile', activeProfile);
         state = loadState(activeProfile);
-        const days = getActiveDays();
-        currentViewType = (days.find(d => d.idx === new Date().getDay()) || days[0]).type;
         applyProfileTheme();
-        updateQuickPills();
-        renderWorkoutView();
+        renderVacuumSets();
+        switchTab(activeTab);
         renderSchedule();
         renderMetrics();
         playBeep(activeProfile === 'nath' ? 780 : 640, 0.08, 1);
@@ -1621,43 +1837,41 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
       }
 
       function switchTab(tabName) {
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        const panel = document.getElementById(`tab-${tabName}`);
-        if (panel) panel.classList.remove('hidden');
+        activeTab = tabName;
         document.querySelectorAll('.tab-btn').forEach(btn => {
           const active = btn.dataset.tab === tabName;
           btn.className = active
             ? 'tab-btn active-tab px-3.5 py-2 rounded-xl text-xs border border-transparent transition-all'
             : 'tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]';
         });
-        if (tabName === 'running') {
-          registerCanvas('corrida_5k', document.getElementById('canvas-corrida_5k'), 'corrida_5k');
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+
+        if (tabName === 'today' || tabName === 'A' || tabName === 'B') {
+          document.getElementById('tab-workout').classList.remove('hidden');
+          document.getElementById('vacuumCard').classList.toggle('hidden', tabName !== 'today');
+          const prof = PROFILES[activeProfile];
+          const realToday = prof.days.find(d => d.idx === new Date().getDay()) || prof.days[0];
+          const viewType = tabName === 'today' ? realToday.type : tabName;
+          renderWorkoutView(viewType, realToday);
+          if (tabName === 'today') {
+            registerCanvas('stomach_vacuum', document.getElementById('canvas-stomach_vacuum'), 'stomach_vacuum');
+          }
+        } else if (tabName === 'cardio') {
+          document.getElementById('tab-cardio').classList.remove('hidden');
+          if (activeProfile === 'greg') {
+            registerCanvas('corrida_5k', document.getElementById('canvas-corrida_5k'), 'corrida_5k');
+          } else {
+            registerCanvas('pular_corda', document.getElementById('canvas-pular_corda'), 'pular_corda');
+            registerCanvas('esteira_inclinada', document.getElementById('canvas-esteira_inclinada'), 'esteira_inclinada');
+          }
+        } else if (tabName === 'schedule') {
+          document.getElementById('tab-schedule').classList.remove('hidden');
+          renderSchedule();
+        } else if (tabName === 'goals') {
+          document.getElementById('tab-goals').classList.remove('hidden');
+          renderMetrics();
         }
-      }
-
-      function updateQuickPills() {
-        const days = getActiveDays();
-        const realToday = days.find(d => d.idx === new Date().getDay()) || days[0];
-        document.getElementById('todayBadge').textContent = `Hoje: ${realToday.short} (${realToday.label})`;
-
-        const container = document.getElementById('quickPillsContainer');
-        const exercisesMap = getActiveExercises();
-        const keys = Object.keys(exercisesMap);
-
-        const pills = [{ type: 'TODAY', label: 'Hoje' }];
-        keys.forEach(k => pills.push({ type: k, label: `Treino ${k}` }));
-        pills.push({ type: 'RUN', label: activeProfile === 'nath' ? 'Cardio' : 'Corrida 5K' });
-
-        container.innerHTML = pills.map(p => {
-          const isTodayBtn = p.type === 'TODAY';
-          const targetType = isTodayBtn ? realToday.type : p.type;
-          const active = !isTodayBtn && currentViewType === targetType;
-          return `<button type="button" data-quick="${targetType}" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all shrink-0 cursor-pointer ${
-            active ? 'accent-bg border-transparent' : 'border-[#1E2D4A] bg-[#0B1120] text-slate-300 hover:text-white'
-          }">${p.label}</button>`;
-        }).join('') + (activeProfile === 'nath'
-          ? `<button type="button" data-action="open-import" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border border-rose-500/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 transition-all shrink-0 cursor-pointer">📥 JSON</button>`
-          : '');
       }
 
       function renderVacuumSets() {
@@ -1675,45 +1889,11 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
         document.getElementById('dayProgressBar').style.width = `${pct}%`;
       }
 
-      function renderWorkoutView() {
+      function renderWorkoutView(viewType, realToday) {
+        const prof = PROFILES[activeProfile];
+        const dayMeta = prof.days.find(d => d.type === viewType) || prof.days[0];
         const container = document.getElementById('exerciseContainer');
 
-        // NATH Empty State
-        if (activeProfile === 'nath' && !state.customPlan) {
-          const tag = document.getElementById('dayTypeTag');
-          tag.className = 'inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider mb-1.5 bg-rose-500/15 text-rose-400';
-          tag.textContent = 'Aguardando plano da IA da Nath';
-          document.getElementById('dayTitle').textContent = 'Espaço de Treino da Nath';
-          document.getElementById('daySubtitle').textContent = 'Importe o JSON da sua IA, copie o prompt pronto ou carregue o exemplo base.';
-          updateProgressUI(0, 0);
-
-          container.innerHTML = `
-            <div class="glass-card rounded-2xl p-6 text-center space-y-4 border-rose-500/30">
-              <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-rose-500/20 to-purple-500/20 border border-rose-500/40 flex items-center justify-center text-2xl">✨</div>
-              <div class="space-y-1.5">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 text-[10px] font-extrabold uppercase tracking-wider">Aguardando plano da IA da Nath</span>
-                <h3 class="text-base font-black text-white">Pronto para receber seus exercícios</h3>
-                <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
-                  Copie o prompt abaixo, envie para a sua IA gerar seu plano em JSON e cole aqui para ativar todas as fichas, séries e cronômetros.
-                </p>
-              </div>
-              <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
-                <button type="button" data-action="open-import" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-purple-500 text-white text-xs font-black transition shadow-lg shadow-rose-500/25 cursor-pointer">
-                  📥 Importar JSON do Treino
-                </button>
-                <button type="button" data-action="load-nath-sample" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#0B1120] border border-rose-500/40 hover:bg-rose-500/10 text-rose-300 text-xs font-extrabold transition cursor-pointer">
-                  ⚡ Carregar Exemplo Base
-                </button>
-                <button type="button" data-action="copy-nath-prompt" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#0B1120] border border-[#1E2D4A] hover:border-purple-400 text-slate-200 text-xs font-extrabold transition cursor-pointer">
-                  📋 Copiar Prompt para IA
-                </button>
-              </div>
-            </div>`;
-          return;
-        }
-
-        const days = getActiveDays();
-        const dayMeta = days.find(d => d.type === currentViewType) || days[0];
         const colorMap = {
           emerald: activeProfile === 'nath' ? 'bg-rose-500/15 text-rose-400' : 'bg-emerald-500/15 text-emerald-400',
           sky: activeProfile === 'nath' ? 'bg-purple-500/15 text-purple-400' : 'bg-cyan-500/15 text-cyan-400',
@@ -1721,51 +1901,42 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           slate: 'bg-slate-700/40 text-slate-300'
         };
         const tag = document.getElementById('dayTypeTag');
-        tag.className = `inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider mb-1.5 ${colorMap[dayMeta.color] || colorMap.emerald}`;
+        tag.className = `inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${colorMap[dayMeta.color] || colorMap.emerald}`;
         tag.textContent = dayMeta.label;
+        document.getElementById('todayBadge').textContent = `Hoje: ${realToday.short} (${realToday.label})`;
         document.getElementById('dayTitle').textContent = dayMeta.title;
         document.getElementById('daySubtitle').textContent = dayMeta.subtitle;
 
-        if (currentViewType === 'RUN') {
+        if (viewType === 'CARDIO') {
           updateProgressUI(0, 0);
           container.innerHTML = `
             <div class="glass-card rounded-2xl p-5 text-center space-y-3 border-amber-500/30">
-              <div class="text-3xl">🏃‍♂️</div>
-              <h3 class="text-base font-extrabold text-white">${activeProfile === 'nath' ? 'Dia de Cardio' : 'Dia de Corrida 5 km'}</h3>
-              <p class="text-xs text-slate-400 max-w-md mx-auto">Abra a aba <strong>${PROFILE_META[activeProfile].cardioTab}</strong> para usar o timer intervalado e acompanhar sua evolução.</p>
-              <button type="button" data-action="goto-running" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0B1120] text-xs font-black transition cursor-pointer">
-                Abrir Painel de ${PROFILE_META[activeProfile].cardioTab} →
+              <div class="text-3xl">${activeProfile === 'nath' ? '🔥' : '🏃‍♂️'}</div>
+              <h3 class="text-base font-extrabold text-white">${dayMeta.title}</h3>
+              <p class="text-xs text-slate-400 max-w-md mx-auto">${dayMeta.subtitle}</p>
+              <button type="button" data-action="goto-cardio" class="px-5 py-2.5 rounded-xl accent-bg text-xs font-black transition cursor-pointer">
+                Abrir Painel ${prof.cardioTab} →
               </button>
             </div>`;
           return;
         }
 
-        if (currentViewType === 'REC' || currentViewType === 'REST') {
+        if (viewType === 'REC' || viewType === 'REST') {
           updateProgressUI(1, 1);
           container.innerHTML = `
             <div class="glass-card rounded-2xl p-6 text-center space-y-2">
-              <div class="text-3xl">${currentViewType === 'REC' ? '🧘' : '🔋'}</div>
+              <div class="text-3xl">${viewType === 'REC' ? '🧘' : '🔋'}</div>
               <h3 class="text-base font-extrabold text-white">${dayMeta.title}</h3>
               <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">${dayMeta.subtitle}</p>
             </div>`;
           return;
         }
 
-        const exercisesMap = getActiveExercises();
-        const list = exercisesMap[currentViewType] || [];
+        const list = prof.exercises[viewType] || [];
         const todayData = getTodayData();
         let totalSets = 0, doneSets = 0;
 
-        const nathToolbar = activeProfile === 'nath' ? `
-          <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-[11px] flex-wrap">
-            <span class="text-rose-200 font-semibold">Plano: <strong>${state.customPlan.planName || 'Personalizado'}</strong></span>
-            <div class="flex items-center gap-3">
-              <button type="button" data-action="open-import" class="text-rose-400 hover:text-rose-300 font-extrabold cursor-pointer">Editar / Importar JSON</button>
-              <button type="button" data-action="clear-nath-plan" class="text-slate-400 hover:text-rose-400 font-bold cursor-pointer">Limpar Plano</button>
-            </div>
-          </div>` : '';
-
-        container.innerHTML = nathToolbar + list.map((ex, idx) => {
+        container.innerHTML = list.map((ex, idx) => {
           if (!Array.isArray(todayData[ex.id]) || todayData[ex.id].length !== ex.sets) {
             todayData[ex.id] = Array(ex.sets).fill(false);
           }
@@ -1777,7 +1948,6 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           return `
             <article class="glass-card rounded-2xl p-4 transition-all ${allDone ? 'accent-border' : ''}">
               <div class="flex flex-col sm:flex-row gap-4">
-                <!-- HiDPI Canvas Stage -->
                 <div class="canvas-stage rounded-xl w-full sm:w-64 h-48 shrink-0 relative overflow-hidden">
                   <canvas id="canvas-${ex.id}" class="w-full h-full block"></canvas>
                   <span id="phase-${ex.id}" class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#0B1120]/85 border border-[#1E2D4A] text-[10px] font-bold text-cyan-400">Descida 3s</span>
@@ -1788,7 +1958,6 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
                   <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-[#0B1120]/85 border border-[#1E2D4A] text-[10px] font-bold accent-text">${ex.muscle}</span>
                 </div>
 
-                <!-- Exercise Info -->
                 <div class="flex-1 flex flex-col justify-between">
                   <div>
                     <div class="flex items-start justify-between gap-2">
@@ -1799,7 +1968,7 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
                     </div>
                     <div class="flex flex-wrap gap-2 mt-2">
                       <span class="px-2.5 py-1 rounded-lg bg-[#0B1120] border border-[#1E2D4A] text-[11px] font-bold text-slate-200">${ex.sets} séries × ${ex.reps}</span>
-                      <span class="px-2.5 py-1 rounded-lg bg-[#0B1120] border border-[#1E2D4A] text-[11px] font-semibold text-cyan-400">${ex.load || 'Peso corporal'}</span>
+                      <span class="px-2.5 py-1 rounded-lg bg-[#0B1120] border border-[#1E2D4A] text-[11px] font-semibold text-cyan-400">${ex.load}</span>
                     </div>
 
                     ${ex.hasPlankTimer ? `
@@ -1813,7 +1982,7 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
                   <div class="mt-3 pt-3 border-t border-[#1E2D4A] flex items-center justify-between gap-2 flex-wrap">
                     <div class="flex items-center gap-2">
                       ${setStates.map((done, sIdx) => `
-                        <button type="button" data-set-ex="${ex.id}" data-set-idx="${sIdx}" data-set-rest="${ex.rest || 60}" class="set-btn w-10 h-10 rounded-xl border text-xs font-bold ${
+                        <button type="button" data-set-ex="${ex.id}" data-set-idx="${sIdx}" data-set-rest="${ex.rest}" data-view-type="${viewType}" class="set-btn w-10 h-10 rounded-xl border text-xs font-bold ${
                           done ? 'done' : 'bg-[#0B1120] border-[#1E2D4A] text-slate-300 hover:border-slate-400'
                         }">S${sIdx + 1}</button>`).join('')}
                     </div>
@@ -1823,7 +1992,7 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
               </div>
 
               <div id="tip-${ex.id}" class="hidden mt-3 pt-3 border-t border-[#1E2D4A]/70 text-xs text-slate-300 leading-relaxed bg-[#0B1120]/50 p-3 rounded-xl">
-                <strong class="accent-text">Execução:</strong> ${ex.tip || 'Mantenha a postura alinhada e controle a respiração.'}
+                <strong class="accent-text">Execução:</strong> ${ex.tip}
               </div>
             </article>`;
         }).join('');
@@ -1832,29 +2001,29 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
         updateProgressUI(doneSets, totalSets);
       }
 
-      function checkWorkoutCompletion() {
-        const exercisesMap = getActiveExercises();
-        if (!exercisesMap[currentViewType]) return;
+      function checkWorkoutCompletion(viewType) {
+        const list = PROFILES[activeProfile].exercises[viewType];
+        if (!list) return;
         const todayData = getTodayData();
-        const allDone = exercisesMap[currentViewType].every(ex => todayData[ex.id] && todayData[ex.id].every(Boolean));
+        const allDone = list.every(ex => todayData[ex.id] && todayData[ex.id].every(Boolean));
         const todayKey = todayDateStr();
         if (allDone && !state.completedDays.includes(todayKey)) {
           state.completedDays.push(todayKey);
           saveState();
           document.getElementById('streakCount').textContent = state.completedDays.length;
           playBeep(880, 0.15, 3);
-          showToast('🔥 Treino do dia 100% concluído!');
+          showToast('🔥 Treino 100% concluído!');
         }
       }
 
       function renderSchedule() {
         const realToday = new Date().getDay();
-        const days = getActiveDays();
+        const days = PROFILES[activeProfile].days;
         document.getElementById('scheduleList').innerHTML = days.map(d => {
           const isToday = d.idx === realToday;
           const badge = d.type === 'A' ? (activeProfile === 'nath' ? 'bg-rose-500/15 text-rose-400' : 'bg-emerald-500/15 text-emerald-400') :
                         d.type === 'B' ? (activeProfile === 'nath' ? 'bg-purple-500/15 text-purple-400' : 'bg-cyan-500/15 text-cyan-400') :
-                        d.type === 'RUN' ? 'bg-amber-500/15 text-amber-400' : 'bg-slate-700/40 text-slate-300';
+                        d.type === 'CARDIO' ? 'bg-amber-500/15 text-amber-400' : 'bg-slate-700/40 text-slate-300';
           return `
             <div data-schedule-type="${d.type}" class="cursor-pointer flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0B1120] border ${isToday ? 'accent-border' : 'border-[#1E2D4A]'} hover:border-slate-500 transition">
               <div>
@@ -1869,21 +2038,17 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
       }
 
       // =========================================================================
-      // 7. TIMERS (REST, VACUUM, PLANK, RUNNING INTERVALS)
+      // 7. TIMERS (REST, VACUUM, PLANK, GREG RUN INTERVALS, NATH ROPE INTERVALS)
       // =========================================================================
       let restInterval = null, restTotal = 60, restLeft = 60, restPaused = false;
-
       function updateRestUI() {
         document.getElementById('restClock').textContent = `${restLeft}s`;
         document.getElementById('restCircle').style.strokeDashoffset = (113.1 * (1 - restLeft / Math.max(1, restTotal))).toFixed(1);
         document.getElementById('restPauseBtn').textContent = restPaused ? '▶' : '⏸';
       }
-
       function startRestTimer(seconds) {
         clearInterval(restInterval);
-        restTotal = seconds;
-        restLeft = seconds;
-        restPaused = false;
+        restTotal = seconds; restLeft = seconds; restPaused = false;
         const bar = document.getElementById('restTimerBar');
         bar.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
         updateRestUI();
@@ -1899,14 +2064,13 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           }
         }, 1000);
       }
-
       function stopRestTimer() {
         clearInterval(restInterval);
         restPaused = false;
         document.getElementById('restTimerBar').classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
       }
 
-      // Vacuum 4-Phase Timer (4s -> 4s -> 25s -> 15s)
+      // Vacuum 4-Phase Timer
       let vacTimer = null, vacRunning = false, vacIdx = 0, vacLeft = 25;
       const vacPhases = [
         { label: '1. Inspirar fundo', sec: 4, color: 'text-slate-300' },
@@ -1924,18 +2088,11 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
       function toggleVacuumTimer() {
         const btn = document.getElementById('vacuumBtn');
         if (vacRunning) {
-          clearInterval(vacTimer);
-          vacRunning = false;
-          btn.textContent = 'Iniciar Guia';
-          document.getElementById('vacuumPhase').textContent = 'Pausado';
-          return;
+          clearInterval(vacTimer); vacRunning = false; btn.textContent = 'Iniciar Guia';
+          document.getElementById('vacuumPhase').textContent = 'Pausado'; return;
         }
-        vacRunning = true;
-        vacIdx = 0;
-        vacLeft = vacPhases[0].sec;
-        btn.textContent = 'Parar';
-        updateVacuumUI();
-        playBeep(600, 0.1, 1);
+        vacRunning = true; vacIdx = 0; vacLeft = vacPhases[0].sec; btn.textContent = 'Parar';
+        updateVacuumUI(); playBeep(600, 0.1, 1);
         vacTimer = setInterval(() => {
           vacLeft--;
           if (vacLeft <= 0) {
@@ -1953,33 +2110,28 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
         const btn = document.getElementById('plankBtn');
         const clk = document.getElementById('plankClock');
         if (plankRunning) {
-          clearInterval(plankTimer);
-          plankRunning = false;
-          plankLeft = 60;
-          if (btn) btn.textContent = 'Iniciar 60s';
-          if (clk) clk.textContent = '01:00';
-          return;
+          clearInterval(plankTimer); plankRunning = false; plankLeft = 60;
+          if (btn) btn.textContent = 'Iniciar 60s'; if (clk) clk.textContent = '01:00'; return;
         }
-        plankRunning = true;
-        plankLeft = 60;
-        if (btn) btn.textContent = 'Parar';
-        playBeep(700, 0.1, 1);
+        plankRunning = true; plankLeft = 60;
+        if (btn) btn.textContent = 'Parar'; playBeep(700, 0.1, 1);
         plankTimer = setInterval(() => {
           plankLeft--;
           const c = document.getElementById('plankClock');
           if (c) c.textContent = `00:${String(plankLeft).padStart(2, '0')}`;
           if (plankLeft <= 0) {
-            clearInterval(plankTimer);
-            plankRunning = false;
-            const b = document.getElementById('plankBtn');
-            if (b) b.textContent = 'Iniciar 60s';
-            playBeep(950, 0.2, 3);
-            showToast('🔥 60s de Prancha concluídos!');
+            clearInterval(plankTimer); plankRunning = false;
+            const b = document.getElementById('plankBtn'); if (b) b.textContent = 'Iniciar 60s';
+            playBeep(950, 0.2, 3); showToast('🔥 60s de Prancha concluídos!');
           }
         }, 1000);
       }
 
-      // Running Intervals
+      function formatMMSS(sec) {
+        return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      }
+
+      // GREG Running Interval Timer (8 tiros 1m30s / 1m30s)
       function setRunWeek(mode) {
         const isOdd = mode === 'odd';
         document.getElementById('runWeekOdd').classList.toggle('hidden', !isOdd);
@@ -1987,28 +2139,39 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
         document.getElementById('btnWeekOdd').className = isOdd ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-[#0B1120] transition cursor-pointer' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer';
         document.getElementById('btnWeekEven').className = !isOdd ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-[#0B1120] transition cursor-pointer' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer';
       }
-
       const runSteps = [{ label: 'Aquecimento (Trote Leve)', sec: 300, round: 'Aquec.', color: 'text-emerald-400' }];
       for (let i = 1; i <= 8; i++) {
         runSteps.push({ label: `TIRO FORTE #${i} (Pace 5:00–5:20)`, sec: 90, round: `Tiro ${i} / 8`, color: 'text-amber-400' });
         if (i < 8) runSteps.push({ label: 'Recuperação (Andar/Trotar)', sec: 90, round: `Desc. ${i} / 7`, color: 'text-cyan-400' });
       }
       let runStepIdx = 0, runLeft = runSteps[0].sec, runTimer = null, runRunning = false;
-      function formatMMSS(sec) {
-        return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-      }
       function updateIntervalUI() {
         const st = runSteps[runStepIdx];
         document.getElementById('intervalRound').textContent = st.round;
         const lbl = document.getElementById('intervalPhaseLabel');
-        lbl.textContent = st.label;
-        lbl.className = `text-xs font-bold uppercase ${st.color}`;
+        lbl.textContent = st.label; lbl.className = `text-xs font-bold uppercase ${st.color}`;
         document.getElementById('intervalClock').textContent = formatMMSS(runLeft);
         document.getElementById('intervalProgressBar').style.width = `${(((runStepIdx + (1 - runLeft / st.sec)) / runSteps.length) * 100).toFixed(1)}%`;
       }
 
+      // NATH Jump Rope Interval Timer (12 rounds: 40s pulando / 30s descansando)
+      const ropeSteps = [];
+      for (let i = 1; i <= 12; i++) {
+        ropeSteps.push({ label: `PULAR CORDA (40s)`, sec: 40, round: `Round ${i} / 12`, color: 'text-rose-400' });
+        if (i < 12) ropeSteps.push({ label: `DESCANSAR (30s)`, sec: 30, round: `Descanso ${i} / 11`, color: 'text-purple-400' });
+      }
+      let ropeStepIdx = 0, ropeLeft = ropeSteps[0].sec, ropeTimer = null, ropeRunning = false;
+      function updateRopeUI() {
+        const st = ropeSteps[ropeStepIdx];
+        document.getElementById('ropeRound').textContent = st.round;
+        const lbl = document.getElementById('ropePhaseLabel');
+        lbl.textContent = st.label; lbl.className = `text-xs font-bold uppercase ${st.color}`;
+        document.getElementById('ropeClock').textContent = formatMMSS(ropeLeft);
+        document.getElementById('ropeProgressBar').style.width = `${(((ropeStepIdx + (1 - ropeLeft / st.sec)) / ropeSteps.length) * 100).toFixed(1)}%`;
+      }
+
       // =========================================================================
-      // 8. METRICS TRACKER (INDEPENDENT FOR GREG & NATH)
+      // 8. METRICS TRACKER
       // =========================================================================
       function renderMetrics() {
         const thead = document.getElementById('metricsTableHead');
@@ -2017,9 +2180,9 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
         if (activeProfile === 'nath') {
           thead.innerHTML = `
             <th class="py-2 pr-3">Data</th>
-            <th class="py-2 px-3">Cintura/Quadril</th>
-            <th class="py-2 px-3">Peso/Carga</th>
-            <th class="py-2 px-3">Observações</th>
+            <th class="py-2 px-3">Cintura</th>
+            <th class="py-2 px-3">Quadril</th>
+            <th class="py-2 px-3">Corda/Esteira</th>
             <th class="py-2 pl-3 text-right">Ação</th>`;
           if (!state.metrics.length) {
             tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-500">Nenhuma medição registrada ainda.</td></tr>`;
@@ -2028,9 +2191,9 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           tbody.innerHTML = state.metrics.map(m => `
             <tr class="text-slate-200">
               <td class="py-2.5 pr-3 font-semibold">${m.date.split('-').reverse().join('/')}</td>
-              <td class="py-2.5 px-3">${m.f1}</td>
-              <td class="py-2.5 px-3 font-bold text-rose-400">${m.f2}</td>
-              <td class="py-2.5 px-3 text-slate-300">${m.f3}</td>
+              <td class="py-2.5 px-3">${m.f1} cm</td>
+              <td class="py-2.5 px-3 font-bold text-rose-400">${m.f2} cm</td>
+              <td class="py-2.5 px-3 text-purple-300 font-semibold">${m.f3}</td>
               <td class="py-2.5 pl-3 text-right"><button type="button" data-del-metric="${m.id}" class="text-rose-400 hover:text-rose-300 font-bold cursor-pointer">✕</button></td>
             </tr>`).join('');
           return;
@@ -2070,48 +2233,9 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
       }
 
       // =========================================================================
-      // 9. NATH JSON MODAL HELPERS
-      // =========================================================================
-      function openImportModal() {
-        const modal = document.getElementById('importModal');
-        const err = document.getElementById('jsonImportError');
-        err.classList.add('hidden');
-        document.getElementById('jsonImportInput').value = state.customPlan ? JSON.stringify(state.customPlan, null, 2) : '';
-        modal.classList.remove('hidden');
-      }
-      function closeImportModal() {
-        document.getElementById('importModal').classList.add('hidden');
-      }
-      function applyImportedJson() {
-        const raw = document.getElementById('jsonImportInput').value.trim();
-        const err = document.getElementById('jsonImportError');
-        try {
-          const parsed = JSON.parse(raw);
-          if (!parsed.days || !Array.isArray(parsed.days) || !parsed.exercises || typeof parsed.exercises !== 'object') {
-            throw new Error('O JSON precisa conter as chaves "days" (lista) e "exercises" (objeto).');
-          }
-          state.customPlan = parsed;
-          saveState();
-          const days = getActiveDays();
-          currentViewType = (days.find(d => d.idx === new Date().getDay()) || days[0]).type;
-          closeImportModal();
-          applyProfileTheme();
-          updateQuickPills();
-          renderWorkoutView();
-          renderSchedule();
-          playBeep(880, 0.12, 2);
-          showToast('✨ Plano da Nath importado!');
-        } catch (e) {
-          err.textContent = 'JSON inválido: ' + e.message;
-          err.classList.remove('hidden');
-        }
-      }
-
-      // =========================================================================
-      // 10. SAFE PWA SETUP
+      // 9. SAFE PWA SETUP
       // =========================================================================
       let deferredInstallPrompt = null;
-
       function createPwaIconPng(size) {
         const c = document.createElement('canvas');
         c.width = size; c.height = size;
@@ -2139,7 +2263,7 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           if (appleIcon) appleIcon.href = icon192;
 
           const manifestObj = {
-            name: 'GREG & NATH — Treino 6M',
+            name: 'Protocolo 6 Meses — GREG & NATH',
             short_name: 'Treino 6M',
             start_url: './',
             display: 'standalone',
@@ -2177,38 +2301,31 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
       }
 
       // =========================================================================
-      // 11. EVENT DELEGATION & BINDINGS (100% RELIABLE)
+      // 10. EVENT DELEGATION & BINDINGS
       // =========================================================================
       function bindEvents() {
         document.getElementById('profileSwitchBtn').addEventListener('click', toggleProfile);
 
         document.getElementById('installAppBtn').addEventListener('click', async () => {
           if (!deferredInstallPrompt) return;
-          try {
-            deferredInstallPrompt.prompt();
-            await deferredInstallPrompt.userChoice;
-          } catch (e) {}
+          try { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; } catch (e) {}
           deferredInstallPrompt = null;
           document.getElementById('installAppBtn').classList.add('hidden');
         });
 
-        // Top Navigation Tabs
         document.getElementById('tabsNav').addEventListener('click', (e) => {
           const btn = e.target.closest('[data-tab]');
           if (btn) switchTab(btn.dataset.tab);
         });
 
-        // Vacuum Timer
         document.getElementById('vacuumBtn').addEventListener('click', toggleVacuumTimer);
 
-        // Running Week Toggle & Interval Timer
+        // GREG Running Controls
         document.getElementById('btnWeekOdd').addEventListener('click', () => setRunWeek('odd'));
         document.getElementById('btnWeekEven').addEventListener('click', () => setRunWeek('even'));
         document.getElementById('intervalStartBtn').addEventListener('click', () => {
           const btn = document.getElementById('intervalStartBtn');
-          if (runRunning) {
-            clearInterval(runTimer); runRunning = false; btn.textContent = 'Retomar'; return;
-          }
+          if (runRunning) { clearInterval(runTimer); runRunning = false; btn.textContent = 'Retomar'; return; }
           runRunning = true; btn.textContent = 'Pausar'; playBeep(780, 0.12, 1);
           runTimer = setInterval(() => {
             runLeft--;
@@ -2232,20 +2349,37 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           updateIntervalUI();
         });
 
-        // Rest Timer Bar Controls
-        document.getElementById('restPauseBtn').addEventListener('click', () => {
-          restPaused = !restPaused;
-          updateRestUI();
+        // NATH Jump Rope Controls (40s / 30s)
+        document.getElementById('ropeStartBtn').addEventListener('click', () => {
+          const btn = document.getElementById('ropeStartBtn');
+          if (ropeRunning) { clearInterval(ropeTimer); ropeRunning = false; btn.textContent = 'Retomar'; return; }
+          ropeRunning = true; btn.textContent = 'Pausar'; playBeep(820, 0.12, 1);
+          ropeTimer = setInterval(() => {
+            ropeLeft--;
+            if (ropeLeft <= 0) {
+              if (ropeStepIdx < ropeSteps.length - 1) {
+                ropeStepIdx++; ropeLeft = ropeSteps[ropeStepIdx].sec; playBeep(900, 0.16, 2);
+              } else {
+                clearInterval(ropeTimer); ropeRunning = false; btn.textContent = 'Iniciar';
+                playBeep(980, 0.2, 3); showToast('🔥 Corda intervalada concluída!');
+              }
+            }
+            updateRopeUI();
+          }, 1000);
         });
-        document.getElementById('restAddBtn').addEventListener('click', () => {
-          restLeft += 15; restTotal = Math.max(restTotal, restLeft); updateRestUI();
+        document.getElementById('ropeSkipBtn').addEventListener('click', () => {
+          if (ropeStepIdx < ropeSteps.length - 1) { ropeStepIdx++; ropeLeft = ropeSteps[ropeStepIdx].sec; updateRopeUI(); }
         });
-        document.getElementById('restCloseBtn').addEventListener('click', stopRestTimer);
+        document.getElementById('ropeResetBtn').addEventListener('click', () => {
+          clearInterval(ropeTimer); ropeRunning = false; ropeStepIdx = 0; ropeLeft = ropeSteps[0].sec;
+          document.getElementById('ropeStartBtn').textContent = 'Iniciar';
+          updateRopeUI();
+        });
 
-        // Import Modal Controls
-        document.getElementById('closeModalBtn').addEventListener('click', closeImportModal);
-        document.getElementById('cancelModalBtn').addEventListener('click', closeImportModal);
-        document.getElementById('applyJsonBtn').addEventListener('click', applyImportedJson);
+        // Rest Timer Controls
+        document.getElementById('restPauseBtn').addEventListener('click', () => { restPaused = !restPaused; updateRestUI(); });
+        document.getElementById('restAddBtn').addEventListener('click', () => { restLeft += 15; restTotal = Math.max(restTotal, restLeft); updateRestUI(); });
+        document.getElementById('restCloseBtn').addEventListener('click', stopRestTimer);
 
         // Metrics Form
         document.getElementById('metricsForm').addEventListener('submit', (e) => {
@@ -2267,18 +2401,8 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
           showToast('📊 Medição salva com sucesso!');
         });
 
-        // Global Delegated Click Handler for Dynamic Buttons
+        // Global Delegated Clicks
         document.body.addEventListener('click', (e) => {
-          // Quick Pills
-          const qBtn = e.target.closest('[data-quick]');
-          if (qBtn) {
-            currentViewType = qBtn.dataset.quick;
-            updateQuickPills();
-            renderWorkoutView();
-            return;
-          }
-
-          // Vacuum Set Checkboxes
           const vBtn = e.target.closest('[data-vacuum-set]');
           if (vBtn) {
             const idx = parseInt(vBtn.dataset.vacuumSet, 10);
@@ -2291,44 +2415,40 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
             return;
           }
 
-          // Exercise Set Buttons (S1-S4)
           const sBtn = e.target.closest('[data-set-ex]');
           if (sBtn) {
             const exId = sBtn.dataset.setEx;
             const sIdx = parseInt(sBtn.dataset.setIdx, 10);
             const restSec = parseInt(sBtn.dataset.setRest, 10) || 60;
+            const viewType = sBtn.dataset.viewType;
             const todayData = getTodayData();
             if (!todayData[exId]) return;
             const newVal = !todayData[exId][sIdx];
             todayData[exId][sIdx] = newVal;
             saveState();
-            renderWorkoutView();
+            const prof = PROFILES[activeProfile];
+            const realToday = prof.days.find(d => d.idx === new Date().getDay()) || prof.days[0];
+            renderWorkoutView(viewType, realToday);
             if (newVal) {
               playBeep(660, 0.08, 1);
               if (restSec > 0) startRestTimer(restSec);
-              checkWorkoutCompletion();
+              checkWorkoutCompletion(viewType);
             }
             return;
           }
 
-          // Rest Timer Presets
           const pBtn = e.target.closest('[data-rest-preset]');
-          if (pBtn) {
-            startRestTimer(parseInt(pBtn.dataset.restPreset, 10));
-            return;
-          }
+          if (pBtn) { startRestTimer(parseInt(pBtn.dataset.restPreset, 10)); return; }
 
-          // Schedule Day Click
           const schItem = e.target.closest('[data-schedule-type]');
           if (schItem) {
-            currentViewType = schItem.dataset.scheduleType;
-            updateQuickPills();
-            renderWorkoutView();
-            switchTab('today');
+            const t = schItem.dataset.scheduleType;
+            if (t === 'A' || t === 'B') switchTab(t);
+            else if (t === 'CARDIO') switchTab('cardio');
+            else switchTab('today');
             return;
           }
 
-          // Delete Metric
           const delM = e.target.closest('[data-del-metric]');
           if (delM) {
             const id = Number(delM.dataset.delMetric);
@@ -2338,7 +2458,6 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
             return;
           }
 
-          // Named Actions
           const actBtn = e.target.closest('[data-action]');
           if (!actBtn) return;
           const action = actBtn.dataset.action;
@@ -2362,51 +2481,24 @@ Regras: Use idx de 0 (Domingo) a 6 (Sábado). No campo "anim", use um destes IDs
             if (tipEl) tipEl.classList.toggle('hidden');
           } else if (action === 'toggle-plank') {
             togglePlankTimer();
-          } else if (action === 'goto-running') {
-            switchTab('running');
-          } else if (action === 'open-import') {
-            openImportModal();
-          } else if (action === 'load-nath-sample') {
-            state.customPlan = JSON.parse(JSON.stringify(NATH_SAMPLE_PLAN));
-            saveState();
-            const days = getActiveDays();
-            currentViewType = (days.find(d => d.idx === new Date().getDay()) || days[0]).type;
-            applyProfileTheme();
-            updateQuickPills();
-            renderWorkoutView();
-            renderSchedule();
-            playBeep(820, 0.12, 2);
-            showToast('✨ Exemplo base da Nath carregado!');
-          } else if (action === 'clear-nath-plan') {
-            state.customPlan = null;
-            saveState();
-            applyProfileTheme();
-            updateQuickPills();
-            renderWorkoutView();
-            renderSchedule();
-            showToast('Plano da Nath removido.');
-          } else if (action === 'copy-nath-prompt') {
-            const ok = safeCopyText(NATH_AI_PROMPT);
-            showToast(ok ? '📋 Prompt copiado! Cole na IA da Nath.' : 'Erro ao copiar prompt.');
+          } else if (action === 'goto-cardio') {
+            switchTab('cardio');
           }
         });
       }
 
       // =========================================================================
-      // 12. IMMEDIATE INITIALIZATION ON DOMContentLoaded
+      // 11. INITIALIZATION
       // =========================================================================
       function initApp() {
         bindEvents();
         initPWA();
         applyProfileTheme();
         document.getElementById('mDate').value = todayDateStr();
-        updateQuickPills();
         renderVacuumSets();
-        renderWorkoutView();
-        renderSchedule();
-        renderMetrics();
         updateIntervalUI();
-        registerCanvas('stomach_vacuum', document.getElementById('canvas-stomach_vacuum'), 'stomach_vacuum');
+        updateRopeUI();
+        switchTab('today');
         requestAnimationFrame(animLoop);
       }
 
