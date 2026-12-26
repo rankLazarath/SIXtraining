@@ -34,6 +34,20 @@
     };
   </script>
   <style>
+    :root {
+      --accent: #10B981;
+      --accent-2: #38BDF8;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-glow: rgba(16, 185, 129, 0.42);
+      --accent-text-on: #05261C;
+    }
+    html[data-profile="wife"], body[data-profile="wife"] {
+      --accent: #EC4899;
+      --accent-2: #A855F7;
+      --accent-soft: rgba(236, 72, 153, 0.16);
+      --accent-glow: rgba(236, 72, 153, 0.42);
+      --accent-text-on: #FFFFFF;
+    }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       background-color: #0b0f19;
@@ -47,12 +61,55 @@
     }
     .pwa-header {
       padding-top: max(12px, env(safe-area-inset-top));
+      overflow: visible;
     }
     .pwa-bottom-bar {
       bottom: max(12px, env(safe-area-inset-bottom));
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Fixed Mobile Horizontal Tabs Bar */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: center;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      width: 100%;
+      max-width: 100vw;
+      box-sizing: border-box;
+      gap: 8px;
+      padding: 6px 16px 8px 16px;
+    }
+    .tabs-nav::-webkit-scrollbar { display: none; }
+    .tabs-nav::after {
+      content: '';
+      flex: 0 0 20px;
+      height: 1px;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+    .tab-btn.active-tab {
+      background: var(--accent);
+      color: var(--accent-text-on);
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+
+    .profile-icon-btn {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      box-shadow: 0 8px 20px var(--accent-soft);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .profile-icon-btn:active {
+      transform: scale(0.92);
+    }
 
     .glass-card {
       background: linear-gradient(180deg, #131C31 0%, #0F172A 100%);
@@ -67,27 +124,41 @@
       transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .set-btn.done {
-      background: #10B981;
-      border-color: #10B981;
-      color: #05261C;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text-on);
       font-weight: 800;
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.42);
+      box-shadow: 0 0 14px var(--accent-glow);
     }
-    #toast { transition: transform 0.25s ease, opacity 0.25s ease; }
+    .accent-bg { background: var(--accent); color: var(--accent-text-on); }
+    .accent-text { color: var(--accent); }
+    .accent-bar { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    #toast {
+      background: var(--accent);
+      color: var(--accent-text-on);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-300">
+<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-300" data-profile="greg">
 
   <!-- Top Sticky Header -->
   <header class="pwa-header sticky top-0 z-30 bg-[#0b0f19]/95 backdrop-blur-md border-b border-[#1E2D4A]">
-    <div class="max-w-3xl mx-auto px-4 pb-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-sky-400 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
-          <svg class="w-5 h-5 text-[#0B1120]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+    <div class="max-w-3xl mx-auto px-4 pb-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Profile Switcher Icon Button -->
+        <button id="profileSwitchBtn" onclick="toggleProfile()" title="Alternar Perfil (Meu Treino / Treino Dela)" aria-label="Alternar Perfil" class="profile-icon-btn relative w-10 h-10 rounded-xl flex items-center justify-center shrink-0 cursor-pointer">
+          <svg id="profileIconSvg" class="w-5 h-5 text-[#0B1120]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
+          <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#0B1120] border border-slate-600 text-[9px] font-black text-white flex items-center justify-center leading-none shadow">⇄</span>
+        </button>
+        <div class="min-w-0">
+          <h1 id="appTitle" class="text-sm sm:text-base font-black tracking-tight text-white truncate leading-tight">PROTOCOLO 6 MESES</h1>
+          <p id="appSubtitle" class="text-[10px] sm:text-xs text-slate-400 font-medium truncate">Barra Fixa • Halteres 12kg • Corrida 5K</p>
         </div>
-        <div>
+      </div>
+
       <div class="flex items-center gap-2 shrink-0">
         <button id="installAppBtn" onclick="triggerInstallPrompt()" class="hidden px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/25 text-[11px] font-extrabold transition">
           ⬇ Instalar App
@@ -100,21 +171,23 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
-    <nav class="max-w-3xl mx-auto px-4 pb-2.5 flex gap-1.5 overflow-x-auto no-scrollbar">
-      <button onclick="switchTab('today')" data-tab="today" class="tab-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all bg-emerald-500 text-[#0B1120]">
-        Treino do Dia
-      </button>
-      <button onclick="switchTab('schedule')" data-tab="schedule" class="tab-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
-        Cronograma
-      </button>
-      <button onclick="switchTab('running')" data-tab="running" class="tab-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
-        Corrida 5km
-      </button>
-      <button onclick="switchTab('goals')" data-tab="goals" class="tab-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
-        Metas &amp; Evolução
-      </button>
-    </nav>
+    <!-- Navigation Tabs (Fixed Mobile Scroll) -->
+    <div class="max-w-3xl mx-auto">
+      <nav class="tabs-nav">
+        <button onclick="switchTab('today')" data-tab="today" class="tab-btn active-tab px-3.5 py-2 rounded-xl text-xs border border-transparent transition-all">
+          Treino do Dia
+        </button>
+        <button onclick="switchTab('schedule')" data-tab="schedule" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
+          Cronograma
+        </button>
+        <button id="tabBtnCardio" onclick="switchTab('running')" data-tab="running" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
+          Corrida 5km
+        </button>
+        <button onclick="switchTab('goals')" data-tab="goals" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]">
+          Metas &amp; Evolução
+        </button>
+      </nav>
+    </div>
   </header>
 
   <!-- Main Content -->
@@ -125,11 +198,11 @@
 
       <!-- Quick Pill Switcher + Auto-Detected Day -->
       <div class="glass-card rounded-2xl p-3 space-y-2.5">
-        <div class="flex items-center justify-between px-1">
+        <div class="flex items-center justify-between px-1 gap-2">
           <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Acesso Rápido</span>
-          <span id="todayBadge" class="text-[11px] font-bold text-emerald-400"></span>
+          <span id="todayBadge" class="text-[11px] font-bold accent-text truncate"></span>
         </div>
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+        <div id="quickPillsContainer" class="flex gap-1.5 overflow-x-auto no-scrollbar">
           <button onclick="quickSwitch('A')" id="pill-A" class="quick-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all shrink-0">Treino A</button>
           <button onclick="quickSwitch('B')" id="pill-B" class="quick-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all shrink-0">Treino B</button>
           <button onclick="quickSwitch('RUN')" id="pill-RUN" class="quick-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all shrink-0">Corrida 5K</button>
@@ -137,7 +210,7 @@
         </div>
       </div>
 
-      <!-- Daily Stomach Vacuum Card -->
+      <!-- Daily Stomach Vacuum Card (Greg only) -->
       <div id="vacuumCard" class="glass-card rounded-2xl p-4 border-l-4 border-l-sky-400">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-start gap-3">
@@ -177,12 +250,12 @@
             <p id="daySubtitle" class="text-xs text-slate-400 mt-0.5"></p>
           </div>
           <div class="text-right shrink-0">
-            <div id="dayProgressText" class="text-lg font-black text-emerald-400 tabular-nums">0%</div>
+            <div id="dayProgressText" class="text-lg font-black accent-text tabular-nums">0%</div>
             <div class="text-[10px] text-slate-400 font-semibold">Concluído</div>
           </div>
         </div>
         <div class="mt-3 w-full h-2.5 bg-[#0B1120] rounded-full overflow-hidden border border-[#1E2D4A]">
-          <div id="dayProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div id="dayProgressBar" class="h-full accent-bar rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
@@ -421,57 +494,207 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-emerald-500 text-[#0B1120] text-xs font-extrabold shadow-xl opacity-0 -translate-y-4 pointer-events-none"></div>
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl text-xs font-extrabold shadow-xl opacity-0 -translate-y-4 pointer-events-none whitespace-nowrap"></div>
+
+  <!-- Import JSON Modal (Wife Profile) -->
+  <div id="importModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-lg p-5 border border-pink-500/40 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="px-2 py-0.5 rounded-md bg-pink-500/15 text-pink-400 text-[10px] font-extrabold uppercase tracking-wider">Treino Dela</span>
+          <h3 class="text-base font-black text-white mt-1">Importar JSON do Treino</h3>
+        </div>
+        <button onclick="closeImportModal()" class="w-8 h-8 rounded-xl bg-[#0B1120] border border-[#1E2D4A] text-slate-400 hover:text-white text-xs font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">Cole abaixo o JSON gerado pela IA dela. O cronograma, exercícios, séries e descansos serão carregados na hora.</p>
+      <textarea id="jsonImportInput" rows="8" placeholder='{"planName":"Treino Em Casa","days":[...],"exercises":{"A":[...]}}' class="w-full p-3 rounded-xl bg-[#0B1120] border border-[#1E2D4A] text-xs font-mono text-pink-200 focus:outline-none focus:border-pink-500 select-text"></textarea>
+      <div id="jsonImportError" class="hidden text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button onclick="closeImportModal()" class="px-4 py-2 rounded-xl bg-[#0B1120] border border-[#1E2D4A] text-xs font-bold text-slate-300">Cancelar</button>
+        <button onclick="applyImportedJson()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 text-white text-xs font-black shadow-lg shadow-pink-500/25">Carregar Treino</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     // =========================================================================
-    // 1. WORKOUT DATA & SCHEDULE
+    // 2. STATE & PERSISTENCE (DUAL PROFILE: 'greg' & 'wife')
     // =========================================================================
-    const DAYS = [
-      { idx: 1, short: 'Seg', name: 'Segunda-feira', type: 'A', label: 'Treino A', title: 'Treino A — Superior + Core Rígido', subtitle: 'Costas, Peitoral, Ombros, Braços e Elevação de Pernas na Barra', color: 'emerald' },
-      { idx: 2, short: 'Ter', name: 'Terça-feira', type: 'B', label: 'Treino B', title: 'Treino B — Inferior + Core Anti-Extensão', subtitle: 'Pernas Unilaterais com Halteres 12kg, Prancha e Infra', color: 'sky' },
-      { idx: 3, short: 'Qua', name: 'Quarta-feira', type: 'RUN', label: 'Corrida 5K', title: 'Corrida 5 km — Progressão Pace 5:00/km', subtitle: 'Alterne Semana Ímpar (8 tiros) e Semana Par (5 km contínuos)', color: 'amber' },
-      { idx: 4, short: 'Qui', name: 'Quinta-feira', type: 'REC', label: 'Descanso + Vacuum', title: 'Descanso Ativo + Stomach Vacuum', subtitle: 'Caminhada leve opcional (20–30 min), mobilidade e hidratação', color: 'sky' },
-      { idx: 5, short: 'Sex', name: 'Sexta-feira', type: 'A', label: 'Treino A', title: 'Treino A — Superior + Core Rígido', subtitle: 'Repetir ficha de Segunda buscando manter ou superar as repetições', color: 'emerald' },
-      { idx: 6, short: 'Sáb', name: 'Sábado', type: 'B', label: 'Treino B', title: 'Treino B — Inferior + Core Anti-Extensão', subtitle: 'Repetir ficha de Terça com controle total na descida', color: 'sky' },
-      { idx: 0, short: 'Dom', name: 'Domingo', type: 'REST', label: 'Descanso Total', title: 'Descanso Total', subtitle: 'Recuperação muscular completa, sono de qualidade e proteína em dia', color: 'slate' }
-    ];
-
-    const EXERCISES = {
-      A: [
-        { id: 'barra_fixa', name: 'Barra Fixa (Pegada Pronada)', muscle: 'Dorsais & Bíceps', sets: 4, reps: '1–2 reps antes da falha', load: 'Peso corporal', rest: 90, tip: 'Pegada aberta pronada. Suba até o queixo passar a barra puxando os cotovelos para baixo em direção às costelas; desça em 3s.' },
-        { id: 'flexao', name: 'Flexão de Braço', muscle: 'Peitoral & Tríceps', sets: 4, reps: '12–20 reps', load: 'Peso corporal', rest: 60, tip: 'Corpo rígido em linha reta da cabeça aos calcanhares. Desça o peito próximo ao chão com cotovelos a ~45° e empurre até estender.' },
-        { id: 'supino_chao', name: 'Supino no Chão com Halteres', muscle: 'Peitoral & Tríceps', sets: 3, reps: '15 reps (pausa 1s)', load: '12 kg cada', rest: 60, tip: 'Deitado no colchonete com joelhos dobrados para cima e pés firmes no chão. Encoste os cotovelos no chão, pause 1s e empurre verticalmente.' },
-        { id: 'desenvolvimento_ombros', name: 'Desenvolvimento de Ombros', muscle: 'Deltoides', sets: 3, reps: '12–15 reps', load: '12 kg cada', rest: 60, tip: 'Em pé, core travado e pés firmes. Comece com os halteres na altura das orelhas e empurre acima da cabeça sem arquear a lombar.' },
-        { id: 'elevacao_lateral', name: 'Elevação Lateral', muscle: 'Deltoide Lateral', sets: 4, reps: '15 reps', load: '6 a 10 kg cada', rest: 45, tip: 'Eleve os braços lateralmente até 90° (altura dos ombros) mantendo leve flexão nos cotovelos; segure 1s no topo e desça devagar.' },
-        { id: 'rosca_direta', name: 'Biset 1/2 — Rosca Direta', muscle: 'Bíceps', sets: 3, reps: '12–15 reps (sem descanso)', load: '12 kg cada', rest: 0, tip: 'Mantenha o braço (úmero) travado verticalmente ao lado do tronco. Apenas o antebraço gira subindo o halter até o ombro.' },
-        { id: 'triceps_frances', name: 'Biset 2/2 — Tríceps Francês', muscle: 'Tríceps', sets: 3, reps: '12–15 reps', load: '12 kg (1 halter)', rest: 60, tip: 'Braço apontado reto para o teto ao lado da orelha. Flexione apenas o cotovelo descendo o halter atrás da cabeça e estenda totalmente.' },
-        { id: 'abdominal_barra', name: 'Abdominal na Barra (Elevação de Pernas)', muscle: 'Core / Reto Abdominal', sets: 4, reps: '10–15 reps', load: 'Peso corporal', rest: 60, tip: 'Suspenso na barra com braços estendidos, eleve as pernas unidas acima da horizontal enrolando levemente a pelve e desça sem balançar.' }
-      ],
-      B: [
-        { id: 'agachamento_bulgaro', name: 'Agachamento Búlgaro (Unilateral)', muscle: 'Quadríceps & Glúteos', sets: 4, reps: '10–12 reps / perna', load: '12 kg cada', rest: 90, tip: 'Pé da frente firme no chão, peito do pé de trás no banco. Desça o quadril verticalmente com leve inclinação do tronco à frente (~15°).' },
-        { id: 'stiff', name: 'Stiff com Halteres', muscle: 'Posteriores & Glúteos', sets: 4, reps: '15 reps', load: '12 kg cada', rest: 60, tip: 'Joelhos com leve flexão fixa (~15°). Empurre o quadril para trás mantendo a coluna reta enquanto os halteres deslizam rente às pernas.' },
-        { id: 'afundo', name: 'Afundo / Passada', muscle: 'Quadríceps & Glúteos', sets: 3, reps: '12 reps / perna', load: '12 kg cada', rest: 60, tip: 'Tronco ereto. Desça verticalmente até formar ~90° nos dois joelhos (joelho de trás quase tocando o chão) e suba empurrando o calcanhar.' },
-        { id: 'panturrilha_unilateral', name: 'Panturrilha Unilateral no Degrau', muscle: 'Panturrilhas', sets: 4, reps: '20 reps / perna', load: '12 kg (1 mão)', rest: 45, tip: 'Ponta do pé na borda do degrau. Desça o calcanhar abaixo da linha do degrau para alongar bem e suba ao máximo segurando 1s no topo.' },
-        { id: 'prancha_avancada', name: 'Prancha Avançada', muscle: 'Core Anti-Extensão', sets: 3, reps: '45–60 segundos', load: 'Isometria', rest: 60, hasPlankTimer: true, tip: 'Antebraços posicionados levemente à frente dos ombros (long-lever plank). Contraia abdômen e glúteos mantendo linha reta perfeita.' },
-        { id: 'abdominal_infra', name: 'Abdominal Infra / Dragon Flag', muscle: 'Core Inferior', sets: 3, reps: '12 reps', load: 'Peso corporal', rest: 60, tip: 'Deitado segurando apoio firme atrás da cabeça. Suba as pernas estendidas até 90° elevando levemente o quadril e desça em 3 segundos.' }
-      ]
+    const PROFILE_META = {
+      greg: {
+        storageKey: 'protocolo6m_canvas_v3',
+        title: 'PROTOCOLO 6 MESES',
+        subtitle: 'Barra Fixa • Halteres 12kg • Corrida 5K',
+        cardioTab: 'Corrida 5km'
+      },
+      wife: {
+        storageKey: 'protocolo6m_wife_v1',
+        title: 'TREINO DELA',
+        subtitle: 'Plano Personalizado • Em Casa',
+        cardioTab: 'Cardio'
+      }
     };
 
-    // =========================================================================
-    // 2. STATE & PERSISTENCE
-    // =========================================================================
-    const STORAGE_KEY = 'protocolo6m_canvas_v3';
-    const todayDateStr = () => new Date().toISOString().slice(0, 10);
-    let state = loadState();
-    let currentViewType = DAYS.find(d => d.idx === new Date().getDay()).type;
+    const WIFE_SAMPLE_PLAN = {
+      planName: 'Treino Feminino Base — Em Casa',
+      days: [
+        { idx: 1, short: 'Seg', name: 'Segunda-feira', type: 'A', label: 'Treino A', title: 'Treino A — Glúteos & Pernas', subtitle: 'Foco em membros inferiores com halteres e peso corporal', color: 'emerald' },
+        { idx: 2, short: 'Ter', name: 'Terça-feira', type: 'B', label: 'Treino B', title: 'Treino B — Superiores & Core', subtitle: 'Postura, braços firmes e estabilidade abdominal', color: 'sky' },
+        { idx: 3, short: 'Qua', name: 'Quarta-feira', type: 'RUN', label: 'Cardio', title: 'Cardio Moderado — 30 min', subtitle: 'Caminhada acelerada, trote leve ou bike', color: 'amber' },
+        { idx: 4, short: 'Qui', name: 'Quinta-feira', type: 'A', label: 'Treino A', title: 'Treino A — Glúteos & Pernas', subtitle: 'Repetir ficha A mantendo controle na descida', color: 'emerald' },
+        { idx: 5, short: 'Sex', name: 'Sexta-feira', type: 'B', label: 'Treino B', title: 'Treino B — Superiores & Core', subtitle: 'Repetir ficha B com foco em postura', color: 'sky' },
+        { idx: 6, short: 'Sáb', name: 'Sábado', type: 'REC', label: 'Mobilidade', title: 'Alongamento & Mobilidade', subtitle: '20 min de mobilidade de quadril e coluna', color: 'sky' },
+        { idx: 0, short: 'Dom', name: 'Domingo', type: 'REST', label: 'Descanso Total', title: 'Descanso Total', subtitle: 'Recuperação muscular completa', color: 'slate' }
+      ],
+      exercises: {
+        A: [
+          { id: 'w_bulgaro', anim: 'agachamento_bulgaro', name: 'Agachamento Búlgaro', muscle: 'Glúteos & Quadríceps', sets: 4, reps: '12 reps / perna', load: 'Peso corporal ou halteres', rest: 60, tip: 'Pé de trás apoiado no sofá/cadeira. Desça controlando o movimento e suba empurrando o calcanhar.' },
+          { id: 'w_stiff', anim: 'stiff', name: 'Stiff com Halteres', muscle: 'Posteriores & Glúteos', sets: 4, reps: '15 reps', load: 'Halteres leves/médios', rest: 60, tip: 'Coluna reta e joelhos levemente dobrados. Empurre o quadril para trás sentindo alongar o posterior.' },
+          { id: 'w_afundo', anim: 'afundo', name: 'Afundo Alternado', muscle: 'Pernas & Glúteos', sets: 3, reps: '12 reps / perna', load: 'Peso corporal ou halteres', rest: 60, tip: 'Tronco reto, desça até formar 90° nos dois joelhos.' },
+          { id: 'w_panturrilha', anim: 'panturrilha_unilateral', name: 'Panturrilha no Degrau', muscle: 'Panturrilhas', sets: 3, reps: '20 reps / perna', load: 'Peso corporal', rest: 45, tip: 'Alongue bem embaixo e segure 1 segundo na ponta máxima do pé.' }
+        ],
+        B: [
+          { id: 'w_flexao', anim: 'flexao', name: 'Flexão de Braço (Inclinada ou Solo)', muscle: 'Peitoral & Tríceps', sets: 3, reps: '10–15 reps', load: 'Peso corporal', rest: 60, tip: 'Mantenha o abdômen contraído. Se necessário, apoie as mãos em um sofá ou joelhos no colchonete.' },
+          { id: 'w_desenv', anim: 'desenvolvimento_ombros', name: 'Desenvolvimento de Ombros', muscle: 'Ombros', sets: 3, reps: '12–15 reps', load: 'Halteres leves', rest: 60, tip: 'Empurre os halteres acima da cabeça sem arquear a lombar.' },
+          { id: 'w_lateral', anim: 'elevacao_lateral', name: 'Elevação Lateral', muscle: 'Deltoide Lateral', sets: 3, reps: '15 reps', load: 'Halteres leves', rest: 45, tip: 'Eleve até a altura dos ombros sem dar impulso com o corpo.' },
+          { id: 'w_triceps', anim: 'triceps_frances', name: 'Tríceps Francês', muscle: 'Tríceps', sets: 3, reps: '12–15 reps', load: '1 halter', rest: 45, tip: 'Braços apontados para o teto, flexione apenas o cotovelo descendo atrás da cabeça.' },
+          { id: 'w_prancha', anim: 'prancha_avancada', name: 'Prancha Isométrica', muscle: 'Core & Abdômen', sets: 3, reps: '40–60 segundos', load: 'Isometria', rest: 60, hasPlankTimer: true, tip: 'Corpo reto, glúteos e abdômen firmes durante toda a contagem.' }
+        ]
+      }
+    };
 
-    function loadState() {
+    const todayDateStr = () => new Date().toISOString().slice(0, 10);
+    let activeProfile = localStorage.getItem('protocolo6m_active_profile') || 'greg';
+    if (!PROFILE_META[activeProfile]) activeProfile = 'greg';
+    let state = loadState(activeProfile);
+    let currentViewType = getActiveDays().find(d => d.idx === new Date().getDay())?.type || 'A';
+
+    function loadState(profile = activeProfile) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(PROFILE_META[profile].storageKey);
         if (raw) return JSON.parse(raw);
       } catch (e) {}
-      return { dailySets: {}, completedDays: [], metrics: [] };
+      return { dailySets: {}, completedDays: [], metrics: [], customPlan: null };
+    }
+    function saveState() {
+      try { localStorage.setItem(PROFILE_META[activeProfile].storageKey, JSON.stringify(state)); } catch (e) {}
+    }
+    function getTodayData() {
+      const k = todayDateStr();
+      if (!state.dailySets[k]) state.dailySets[k] = {};
+      return state.dailySets[k];
+    }
+    function getActiveDays() {
+      if (activeProfile === 'wife' && state.customPlan && Array.isArray(state.customPlan.days) && state.customPlan.days.length) {
+        return state.customPlan.days;
+      }
+      return DAYS;
+    }
+    function getActiveExercises() {
+      if (activeProfile === 'wife' && state.customPlan && state.customPlan.exercises) {
+        return state.customPlan.exercises;
+      }
+      return EXERCISES;
+    }
+
+    function applyProfileTheme() {
+      const meta = PROFILE_META[activeProfile];
+      document.documentElement.setAttribute('data-profile', activeProfile);
+      document.body.setAttribute('data-profile', activeProfile);
+      document.getElementById('appTitle').textContent = meta.title;
+      document.getElementById('appSubtitle').textContent = (activeProfile === 'wife' && state.customPlan?.planName)
+        ? state.customPlan.planName
+        : meta.subtitle;
+      document.getElementById('tabBtnCardio').textContent = meta.cardioTab;
+      document.getElementById('vacuumCard').classList.toggle('hidden', activeProfile === 'wife');
+      document.getElementById('streakCount').textContent = state.completedDays.length;
+
+      const svg = document.getElementById('profileIconSvg');
+      if (activeProfile === 'wife') {
+        svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />';
+        svg.classList.remove('text-[#0B1120]');
+        svg.classList.add('text-white');
+      } else {
+        svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />';
+        svg.classList.remove('text-white');
+        svg.classList.add('text-[#0B1120]');
+      }
+    }
+
+    function toggleProfile() {
+      activeProfile = activeProfile === 'greg' ? 'wife' : 'greg';
+      localStorage.setItem('protocolo6m_active_profile', activeProfile);
+      state = loadState(activeProfile);
+      const todayDay = getActiveDays().find(d => d.idx === new Date().getDay());
+      currentViewType = todayDay ? todayDay.type : 'A';
+      applyProfileTheme();
+      updateQuickPills();
+      renderWorkoutView();
+      renderSchedule();
+      renderMetrics();
+      playBeep(activeProfile === 'wife' ? 780 : 640, 0.08, 1);
+      showToast(activeProfile === 'wife' ? '💗 Perfil ativo: Treino Dela' : '⚡ Perfil ativo: Meu Treino');
+    }
+
+    // Wife JSON Import & Sample Plan Helpers
+    function openImportModal() {
+      const modal = document.getElementById('importModal');
+      const err = document.getElementById('jsonImportError');
+      err.classList.add('hidden');
+      if (state.customPlan) {
+        document.getElementById('jsonImportInput').value = JSON.stringify(state.customPlan, null, 2);
+      } else {
+        document.getElementById('jsonImportInput').value = '';
+      }
+      modal.classList.remove('hidden');
+    }
+    function closeImportModal() {
+      document.getElementById('importModal').classList.add('hidden');
+    }
+    function applyImportedJson() {
+      const raw = document.getElementById('jsonImportInput').value.trim();
+      const err = document.getElementById('jsonImportError');
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.days || !Array.isArray(parsed.days) || !parsed.exercises || typeof parsed.exercises !== 'object') {
+          throw new Error('O JSON precisa conter as chaves "days" (lista) e "exercises" (objeto).');
+        }
+        state.customPlan = parsed;
+        saveState();
+        const todayDay = getActiveDays().find(d => d.idx === new Date().getDay());
+        currentViewType = todayDay ? todayDay.type : Object.keys(parsed.exercises)[0] || 'A';
+        closeImportModal();
+        applyProfileTheme();
+        updateQuickPills();
+        renderWorkoutView();
+        renderSchedule();
+        playBeep(880, 0.12, 2);
+        showToast('✨ Plano importado com sucesso!');
+      } catch (e) {
+        err.textContent = 'JSON inválido: ' + e.message;
+        err.classList.remove('hidden');
+      }
+    }
+    function loadWifeSamplePlan() {
+      state.customPlan = JSON.parse(JSON.stringify(WIFE_SAMPLE_PLAN));
+      saveState();
+      const todayDay = getActiveDays().find(d => d.idx === new Date().getDay());
+      currentViewType = todayDay ? todayDay.type : 'A';
+      applyProfileTheme();
+      updateQuickPills();
+      renderWorkoutView();
+      renderSchedule();
+      playBeep(820, 0.12, 2);
+      showToast('✨ Exemplo base carregado!');
+    }
+    function clearWifePlan() {
+      state.customPlan = null;
+      saveState();
+      applyProfileTheme();
+      updateQuickPills();
+      renderWorkoutView();
+      renderSchedule();
+      showToast('Plano removido. Aguardando novo JSON.');
     }
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -1334,11 +1557,42 @@
         drawArmSide(ctx, sh, a1Elb, a1Hand, false);
       }
 
+      // 17. FALLBACK BIOMECHANICAL ANIMATION (For custom JSON exercises without dedicated animation)
+      else {
+        drawFloor(ctx, floorY);
+        livePhase = 'Execução Guiada';
+        const cx = 150;
+        const squat = p * 18;
+        const shY = 58 + squat;
+        const hipY = 98 + squat;
+        const shL = { x: cx - 17, y: shY }, shR = { x: cx + 17, y: shY };
+        const armAng = lerp(70, -25, p);
+        const elbR = fk(shR, 23, armAng);
+        const handR = fk(elbR, 22, armAng - 20);
+        const elbL = { x: cx - (elbR.x - cx), y: elbR.y };
+        const handL = { x: cx - (handR.x - cx), y: handR.y };
+        const kneeY = 132 + squat * 0.45;
+        const accentCol = activeProfile === 'wife' ? '#EC4899' : COL.cyan;
+
+        drawCapsule(ctx, { x: cx - 8, y: hipY + 10 }, { x: cx - 14, y: kneeY }, 6.8, 5.2, COL.skinFront);
+        drawCapsule(ctx, { x: cx - 14, y: kneeY }, { x: cx - 14, y: floorY - 5 }, 5.2, 3.6, COL.skinFront);
+        drawSneakerFront(ctx, cx - 14, floorY - 4);
+        drawCapsule(ctx, { x: cx + 8, y: hipY + 10 }, { x: cx + 14, y: kneeY }, 6.8, 5.2, COL.skinFront);
+        drawCapsule(ctx, { x: cx + 14, y: kneeY }, { x: cx + 14, y: floorY - 5 }, 5.2, 3.6, COL.skinFront);
+        drawSneakerFront(ctx, cx + 14, floorY - 4);
+
+        drawTorsoFront(ctx, cx, hipY, shY);
+        drawMuscleGlow(ctx, { x: cx, y: shY + 12 }, { x: cx, y: hipY - 4 }, 11, accentCol, pulse);
+        drawHeadFront(ctx, cx, shY - 15);
+        drawArmSide(ctx, shL, elbL, handL, false);
+        drawArmSide(ctx, shR, elbR, handR, false);
+      }
+
       return livePhase;
     }
 
     // High-DPI Canvas Setup & Master Animation Loop
-    function registerCanvas(id, canvasEl) {
+    function registerCanvas(id, canvasEl, animType = null) {
       if (!canvasEl) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       canvasEl.width = LOGICAL_W * dpr;
@@ -1350,11 +1604,12 @@
       animRegistry[id] = {
         canvas: canvasEl,
         ctx,
+        animType: animType || id,
         playing: ex ? ex.playing : true,
         speed: ex ? ex.speed : 1.0,
         phase: ex ? ex.phase : 0
       };
-      renderExerciseCanvas(ctx, id, animRegistry[id].phase);
+      renderExerciseCanvas(ctx, animRegistry[id].animType, animRegistry[id].phase);
     }
 
     let lastTs = performance.now();
@@ -1364,9 +1619,9 @@
       for (const [id, item] of Object.entries(animRegistry)) {
         if (!item.canvas || !document.body.contains(item.canvas)) continue;
         if (item.playing) {
-          const baseFreq = id === 'corrida_5k' ? 1.35 : (id === 'stomach_vacuum' ? 0.22 : 0.28);
+          const baseFreq = item.animType === 'corrida_5k' ? 1.35 : (item.animType === 'stomach_vacuum' ? 0.22 : 0.28);
           item.phase = (item.phase + dt * baseFreq * item.speed) % 1;
-          const phaseText = renderExerciseCanvas(item.ctx, id, item.phase);
+          const phaseText = renderExerciseCanvas(item.ctx, item.animType, item.phase);
           const badge = document.getElementById(`phase-${id}`);
           if (badge && phaseText) badge.textContent = phaseText;
         }
@@ -1399,8 +1654,8 @@
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const active = btn.dataset.tab === tabName;
         btn.className = active
-          ? 'tab-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all bg-emerald-500 text-[#0B1120]'
-          : 'tab-btn flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]';
+          ? 'tab-btn active-tab px-3.5 py-2 rounded-xl text-xs border border-transparent transition-all'
+          : 'tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white bg-[#131C31] border border-[#1E2D4A]';
       });
       if (tabName === 'running') registerCanvas('corrida_5k', document.getElementById('canvas-corrida_5k'));
     }
@@ -1416,16 +1671,39 @@
     }
 
     function updateQuickPills() {
-      const realToday = DAYS.find(d => d.idx === new Date().getDay());
+      const days = getActiveDays();
+      const realToday = days.find(d => d.idx === new Date().getDay()) || days[0];
       document.getElementById('todayBadge').textContent = `Hoje: ${realToday.short} (${realToday.label})`;
 
-      ['A', 'B', 'RUN'].forEach(t => {
-        const btn = document.getElementById(`pill-${t}`);
-        const active = currentViewType === t;
-        btn.className = active
-          ? 'quick-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border border-emerald-500 bg-emerald-500 text-[#0B1120] transition-all shrink-0'
-          : 'quick-pill px-3.5 py-1.5 rounded-xl text-xs font-bold border border-[#1E2D4A] bg-[#0B1120] text-slate-300 hover:border-emerald-500/50 transition-all shrink-0';
-      });
+      const container = document.getElementById('quickPillsContainer');
+      const exercisesMap = getActiveExercises();
+      const keys = Object.keys(exercisesMap);
+
+      if (activeProfile === 'wife') {
+        const pills = keys.map(k => ({ type: k, label: `Treino ${k}` }));
+        pills.push({ type: 'RUN', label: 'Cardio' });
+        container.innerHTML = pills.map(p => {
+          const active = currentViewType === p.type;
+          return `<button onclick="quickSwitch('${p.type}')" class="quick-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all shrink-0 ${
+            active ? 'accent-bg border-transparent' : 'border-[#1E2D4A] bg-[#0B1120] text-slate-300 hover:border-pink-500/50'
+          }">${p.label}</button>`;
+        }).join('') + `
+          <button onclick="openImportModal()" class="quick-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border border-pink-500/40 bg-pink-500/10 text-pink-300 hover:bg-pink-500/20 transition-all shrink-0">📥 JSON</button>`;
+        return;
+      }
+
+      const gregPills = [
+        { type: 'A', label: 'Treino A' },
+        { type: 'B', label: 'Treino B' },
+        { type: 'RUN', label: 'Corrida 5K' }
+      ];
+      container.innerHTML = gregPills.map(p => {
+        const active = currentViewType === p.type;
+        return `<button onclick="quickSwitch('${p.type}')" class="quick-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all shrink-0 ${
+          active ? 'accent-bg border-transparent' : 'border-[#1E2D4A] bg-[#0B1120] text-slate-300 hover:border-emerald-500/50'
+        }">${p.label}</button>`;
+      }).join('') + `
+        <button onclick="scrollToVacuum()" class="quick-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border border-sky-500/40 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20 transition-all shrink-0">Vacuum</button>`;
     }
 
     function renderVacuumSets() {
@@ -1447,30 +1725,62 @@
     }
 
     function renderWorkoutView() {
-      const dayMeta = DAYS.find(d => d.type === currentViewType) || DAYS[0];
+      const container = document.getElementById('exerciseContainer');
+
+      // Wife Empty State (Awaiting AI JSON Plan)
+      if (activeProfile === 'wife' && !state.customPlan) {
+        const tag = document.getElementById('dayTypeTag');
+        tag.className = 'inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider mb-1.5 bg-pink-500/15 text-pink-400';
+        tag.textContent = 'Aguardando plano da IA';
+        document.getElementById('dayTitle').textContent = 'Bem-vinda ao seu espaço de treino!';
+        document.getElementById('daySubtitle').textContent = 'Importe o JSON gerado pela sua IA ou carregue o exemplo base para testar agora.';
+        updateProgressUI(0, 0);
+
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-6 text-center space-y-4 border-pink-500/30">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-pink-500/20 to-purple-500/20 border border-pink-500/40 flex items-center justify-center text-2xl">✨</div>
+            <div class="space-y-1.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-400 text-[10px] font-extrabold uppercase tracking-wider">Status: Aguardando plano da IA</span>
+              <h3 class="text-base font-black text-white">Pronto para receber seus exercícios</h3>
+              <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+                Assim que você definir seus treinos com a sua IA, basta colar o JSON aqui para gerar todas as fichas, séries, cronômetros e animações automaticamente.
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
+              <button onclick="openImportModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 hover:opacity-95 text-white text-xs font-black transition shadow-lg shadow-pink-500/25">
+                📥 Importar JSON do Treino
+              </button>
+              <button onclick="loadWifeSamplePlan()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#0B1120] border border-pink-500/40 hover:bg-pink-500/10 text-pink-300 text-xs font-extrabold transition">
+                ⚡ Carregar Exemplo Base
+              </button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const days = getActiveDays();
+      const dayMeta = days.find(d => d.type === currentViewType) || days[0];
       const colorMap = {
-        emerald: 'bg-emerald-500/15 text-emerald-400',
-        sky: 'bg-sky-500/15 text-sky-400',
+        emerald: activeProfile === 'wife' ? 'bg-pink-500/15 text-pink-400' : 'bg-emerald-500/15 text-emerald-400',
+        sky: activeProfile === 'wife' ? 'bg-purple-500/15 text-purple-400' : 'bg-sky-500/15 text-sky-400',
         amber: 'bg-amber-500/15 text-amber-400',
         slate: 'bg-slate-700/40 text-slate-300'
       };
       const tag = document.getElementById('dayTypeTag');
-      tag.className = `inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider mb-1.5 ${colorMap[dayMeta.color]}`;
+      tag.className = `inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider mb-1.5 ${colorMap[dayMeta.color] || colorMap.emerald}`;
       tag.textContent = dayMeta.label;
       document.getElementById('dayTitle').textContent = dayMeta.title;
       document.getElementById('daySubtitle').textContent = dayMeta.subtitle;
-
-      const container = document.getElementById('exerciseContainer');
 
       if (currentViewType === 'RUN') {
         updateProgressUI(0, 0);
         container.innerHTML = `
           <div class="glass-card rounded-2xl p-5 text-center space-y-3 border-amber-500/30">
             <div class="text-3xl">🏃‍♂️</div>
-            <h3 class="text-base font-extrabold text-white">Dia de Corrida 5 km</h3>
-            <p class="text-xs text-slate-400 max-w-md mx-auto">Abra a aba <strong>Corrida 5km</strong> para usar o Timer Intervalado de 8 tiros ou acompanhar a meta contínua.</p>
+            <h3 class="text-base font-extrabold text-white">${activeProfile === 'wife' ? 'Dia de Cardio' : 'Dia de Corrida 5 km'}</h3>
+            <p class="text-xs text-slate-400 max-w-md mx-auto">Abra a aba <strong>${PROFILE_META[activeProfile].cardioTab}</strong> para acompanhar seu treino aeróbico e cronômetro.</p>
             <button onclick="switchTab('running')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0B1120] text-xs font-black transition">
-              Abrir Painel da Corrida →
+              Abrir Painel de Cardio →
             </button>
           </div>`;
         return;
@@ -1480,18 +1790,28 @@
         updateProgressUI(1, 1);
         container.innerHTML = `
           <div class="glass-card rounded-2xl p-6 text-center space-y-2">
-            <div class="text-3xl">${currentViewType === 'REC' ? '🧘‍♂️' : '🔋'}</div>
+            <div class="text-3xl">${currentViewType === 'REC' ? '🧘‍♀️' : '🔋'}</div>
             <h3 class="text-base font-extrabold text-white">${dayMeta.title}</h3>
             <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">${dayMeta.subtitle}</p>
           </div>`;
         return;
       }
 
-      const list = EXERCISES[currentViewType];
+      const exercisesMap = getActiveExercises();
+      const list = exercisesMap[currentViewType] || [];
       const todayData = getTodayData();
       let totalSets = 0, doneSets = 0;
 
-      container.innerHTML = list.map((ex, idx) => {
+      const wifeBanner = activeProfile === 'wife' ? `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-pink-500/10 border border-pink-500/25 text-[11px]">
+          <span class="text-pink-300 font-semibold">Plano ativo: <strong>${state.customPlan.planName || 'Personalizado'}</strong></span>
+          <div class="flex gap-2">
+            <button onclick="openImportModal()" class="text-pink-400 hover:text-pink-300 font-extrabold">Editar JSON</button>
+            <button onclick="clearWifePlan()" class="text-slate-400 hover:text-rose-400 font-bold">Limpar</button>
+          </div>
+        </div>` : '';
+
+      container.innerHTML = wifeBanner + list.map((ex, idx) => {
         if (!todayData[ex.id]) todayData[ex.id] = Array(ex.sets).fill(false);
         const setStates = todayData[ex.id];
         totalSets += ex.sets;
@@ -1509,7 +1829,7 @@
                   <button onclick="toggleAnimPlay('${ex.id}')" id="play-${ex.id}" class="px-2 py-0.5 rounded-md bg-[#0B1120]/85 border border-[#1E2D4A] text-[10px] font-bold text-slate-200 hover:border-emerald-500">⏸ Pausar</button>
                   <button onclick="toggleAnimSpeed('${ex.id}')" id="speed-${ex.id}" class="px-2 py-0.5 rounded-md bg-[#0B1120]/85 border border-[#1E2D4A] text-[10px] font-bold text-sky-400">1.0x</button>
                 </div>
-                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-[#0B1120]/85 border border-[#1E2D4A] text-[10px] font-bold text-emerald-400">${ex.muscle}</span>
+                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-[#0B1120]/85 border border-[#1E2D4A] text-[10px] font-bold accent-text">${ex.muscle}</span>
               </div>
 
               <!-- Exercise Details -->
@@ -1517,42 +1837,42 @@
                 <div>
                   <div class="flex items-start justify-between gap-2">
                     <h3 class="text-sm sm:text-base font-extrabold text-white leading-snug">
-                      <span class="text-emerald-400 mr-1">${idx + 1}.</span>${ex.name}
+                      <span class="accent-text mr-1">${idx + 1}.</span>${ex.name}
                     </h3>
                     ${allDone ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 text-[10px] font-black shrink-0">✓ FEITO</span>' : ''}
                   </div>
                   <div class="flex flex-wrap gap-2 mt-2">
                     <span class="px-2.5 py-1 rounded-lg bg-[#0B1120] border border-[#1E2D4A] text-[11px] font-bold text-slate-200">${ex.sets} séries × ${ex.reps}</span>
-                    <span class="px-2.5 py-1 rounded-lg bg-[#0B1120] border border-[#1E2D4A] text-[11px] font-semibold text-sky-400">${ex.load}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-[#0B1120] border border-[#1E2D4A] text-[11px] font-semibold text-sky-400">${ex.load || 'Peso corporal'}</span>
                   </div>
 
                   ${ex.hasPlankTimer ? `
                     <div class="mt-2.5 flex items-center gap-2 bg-[#0B1120] p-2 rounded-xl border border-[#1E2D4A]">
-                      <span class="text-[11px] font-bold text-emerald-400">Prancha:</span>
+                      <span class="text-[11px] font-bold accent-text">Prancha:</span>
                       <span id="plankClock" class="text-sm font-black tabular-nums text-white">01:00</span>
-                      <button id="plankBtn" onclick="togglePlankTimer()" class="ml-auto px-3 py-1 rounded-lg bg-emerald-500 text-[#0B1120] text-[11px] font-black">Iniciar 60s</button>
+                      <button id="plankBtn" onclick="togglePlankTimer()" class="ml-auto px-3 py-1 rounded-lg accent-bg text-[11px] font-black">Iniciar 60s</button>
                     </div>` : ''}
                 </div>
 
                 <div class="mt-3 pt-3 border-t border-[#1E2D4A] flex items-center justify-between gap-2 flex-wrap">
                   <div class="flex items-center gap-2">
                     ${setStates.map((done, sIdx) => `
-                      <button onclick="toggleSet('${ex.id}', ${sIdx}, ${ex.rest})" class="set-btn w-10 h-10 rounded-xl border text-xs font-bold ${
+                      <button onclick="toggleSet('${ex.id}', ${sIdx}, ${ex.rest || 60})" class="set-btn w-10 h-10 rounded-xl border text-xs font-bold ${
                         done ? 'done' : 'bg-[#0B1120] border-[#1E2D4A] text-slate-300 hover:border-emerald-400'
                       }">S${sIdx + 1}</button>`).join('')}
                   </div>
-                  <button onclick="toggleTip('${ex.id}')" class="text-[11px] font-semibold text-slate-400 hover:text-emerald-400 transition">Dica técnica ▾</button>
+                  <button onclick="toggleTip('${ex.id}')" class="text-[11px] font-semibold text-slate-400 hover:text-white transition">Dica técnica ▾</button>
                 </div>
               </div>
             </div>
 
             <div id="tip-${ex.id}" class="hidden mt-3 pt-3 border-t border-[#1E2D4A]/70 text-xs text-slate-300 leading-relaxed bg-[#0B1120]/50 p-3 rounded-xl">
-              <strong class="text-emerald-400">Execução:</strong> ${ex.tip}
+              <strong class="accent-text">Execução:</strong> ${ex.tip || 'Mantenha a postura alinhada e controle a respiração.'}
             </div>
           </article>`;
       }).join('');
 
-      list.forEach(ex => registerCanvas(ex.id, document.getElementById(`canvas-${ex.id}`)));
+      list.forEach(ex => registerCanvas(ex.id, document.getElementById(`canvas-${ex.id}`), ex.anim || ex.id));
       updateProgressUI(doneSets, totalSets);
     }
 
@@ -1582,9 +1902,10 @@
     }
 
     function checkWorkoutCompletion() {
-      if (currentViewType !== 'A' && currentViewType !== 'B') return;
+      const exercisesMap = getActiveExercises();
+      if (!exercisesMap[currentViewType]) return;
       const todayData = getTodayData();
-      const allDone = EXERCISES[currentViewType].every(ex => todayData[ex.id] && todayData[ex.id].every(Boolean));
+      const allDone = exercisesMap[currentViewType].every(ex => todayData[ex.id] && todayData[ex.id].every(Boolean));
       const todayKey = todayDateStr();
       if (allDone && !state.completedDays.includes(todayKey)) {
         state.completedDays.push(todayKey);
@@ -1597,16 +1918,17 @@
 
     function renderSchedule() {
       const realToday = new Date().getDay();
-      document.getElementById('scheduleList').innerHTML = DAYS.map(d => {
+      const days = getActiveDays();
+      document.getElementById('scheduleList').innerHTML = days.map(d => {
         const isToday = d.idx === realToday;
-        const badge = d.type === 'A' ? 'bg-emerald-500/15 text-emerald-400' :
-                      d.type === 'B' ? 'bg-sky-500/15 text-sky-400' :
+        const badge = d.type === 'A' ? (activeProfile === 'wife' ? 'bg-pink-500/15 text-pink-400' : 'bg-emerald-500/15 text-emerald-400') :
+                      d.type === 'B' ? (activeProfile === 'wife' ? 'bg-purple-500/15 text-purple-400' : 'bg-sky-500/15 text-sky-400') :
                       d.type === 'RUN' ? 'bg-amber-500/15 text-amber-400' : 'bg-slate-700/40 text-slate-300';
         return `
           <div onclick="quickSwitch('${d.type}'); switchTab('today');" class="cursor-pointer flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0B1120] border ${isToday ? 'border-emerald-500' : 'border-[#1E2D4A]'} hover:border-emerald-500/50 transition">
             <div>
               <div class="text-xs font-extrabold text-white flex items-center gap-2">
-                ${d.name} ${isToday ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500 text-[#0B1120] text-[9px] font-black">HOJE</span>' : ''}
+                ${d.name} ${isToday ? '<span class="px-1.5 py-0.5 rounded accent-bg text-[9px] font-black">HOJE</span>' : ''}
               </div>
               <div class="text-[11px] text-slate-400 mt-0.5">${d.subtitle}</div>
             </div>
@@ -1883,6 +2205,7 @@
     // =========================================================================
     window.onload = function () {
       initPWA();
+      applyProfileTheme();
       document.getElementById('mDate').value = todayDateStr();
       document.getElementById('streakCount').textContent = state.completedDays.length;
       updateQuickPills();
